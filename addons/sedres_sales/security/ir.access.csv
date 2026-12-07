@@ -1,0 +1,20 @@
+id,name,model_id,group_id/id,operation,domain
+access_sedres_role_user,Users read the sales roles,sedres.role,base.group_user,r,
+access_sedres_role_admin,Access rights administrators manage the sales roles,sedres.role,base.group_erp_manager,crud,
+access_sedres_flow_user,Users read the sales flows,sedres.flow,base.group_user,r,
+access_sedres_flow_manager,Sales administrators manage the sales flows,sedres.flow,sales_team.group_sale_manager,crud,
+access_sedres_flow_step_user,Users read the sales flow steps,sedres.flow.step,base.group_user,r,
+access_sedres_flow_step_manager,Sales administrators manage the sales flow steps,sedres.flow.step,sales_team.group_sale_manager,crud,
+access_sedres_flow_transition_user,Users read the sales flow buttons,sedres.flow.transition,base.group_user,r,
+access_sedres_flow_transition_manager,Sales administrators manage the sales flow buttons,sedres.flow.transition,sales_team.group_sale_manager,crud,
+access_sedres_team_role_user,Users read who does each role in a team,sedres.team.role,base.group_user,r,
+access_sedres_team_role_manager,Sales administrators set who does each role in a team,sedres.team.role,sales_team.group_sale_manager,crud,
+access_sedres_step_log_read,Step history of the quotations the user can read,sedres.sale.step.log,base.group_user,r,"[('order_id', 'access', 'read')]"
+access_sedres_step_reason,Users give the reason of a step,sedres.step.reason,base.group_user,crud,
+access_sedres_email_type_user,Users read the email types,sedres.email.type,base.group_user,r,
+access_sedres_email_type_manager,Sales administrators manage the email types,sedres.email.type,sales_team.group_sale_manager,crud,
+access_sedres_email_personal,"Customer emails of the user, their customers and quotations, or not assigned",sedres.email,sales_team.group_sale_salesman,cru,"['|', '|', '|', ('user_id', '=', user.id), ('user_id', '=', False), ('order_id.user_id', '=', user.id), ('partner_id.commercial_partner_id.user_id', '=', user.id)]"
+access_sedres_email_all,All customer emails,sedres.email,sales_team.group_sale_salesman_all_leads,cru,
+access_sedres_email_manager,Sales administrators delete customer emails,sedres.email,sales_team.group_sale_manager,crud,
+access_sedres_email_company,Customer emails of the allowed companies,sedres.email,,crud,"[('company_id', 'in', company_ids)]"
+access_sedres_email_send,Sales users send sales emails,sedres.email.send,sales_team.group_sale_salesman,crud,

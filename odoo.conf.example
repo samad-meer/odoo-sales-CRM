@@ -1,0 +1,30 @@
+[options]
+; Copy this file to odoo.conf (which git ignores) and set the two passwords.
+;
+; The Odoo 20 Community source is shared with the rental project, so it is not
+; downloaded twice. Change the first path if Odoo lives somewhere else.
+addons_path = F:\samad\rental-mangement-odoo\odoo\addons,F:\samad\sedres-sales-odoo\addons
+data_dir = F:\samad\sedres-sales-odoo\data
+db_host = localhost
+db_port = 5432
+db_user = odoo
+; the password of the odoo database role
+db_password = CHANGE_ME
+; Odoo's default (template0 + LC_COLLATE 'C') can't be opened on this Windows
+; PostgreSQL 18, so new databases copy template1's locale instead.
+db_template = template1
+; Only this project's databases. Without db_name, Odoo runs the scheduled jobs
+; of every database on this PostgreSQL server, other projects' too.
+; Commands that pass -d (tests on sedres_test) still work: -d replaces it.
+db_name = sedres_dev
+dbfilter = ^sedres_dev$
+; Odoo's master password, for creating, copying and deleting databases
+admin_passwd = CHANGE_ME
+; The folder of wkhtmltopdf 0.12.6 (with patched qt), which makes the PDF
+; reports, when it isn't on the PATH. Without it, reports open as web pages.
+bin_path = F:\samad\odoo-19-learning\tools\wkhtmltopdf\bin
+; 8069 is the rental project, 8070 the shift project, 8079 the theme project
+http_port = 8072
+list_db = True
+without_demo = True
+log_level = info

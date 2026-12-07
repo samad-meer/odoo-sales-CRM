@@ -1,0 +1,90 @@
+from odoo import api, fields, models
+
+PRICE_STATUS = [
+    ('listed', "Price List"),
+    ('unlisted', "Not in Price List"),
+    ('changed', "Changed"),
+    ('approved', "Approved"),
+]
+
+
+class SaleOrderLine(models.Model):
+    _inherit = 'sale.order.line'
+
+    sedres_price_status = fields.Selection(
+        PRICE_STATUS, string="Price Check", compute='_compute_sedres_price_status',
+        help="Price List: the price list's price. Not in Price List: the price list has no rule "
+             "for this product. Changed: the price or discount differs from the price list. "
+             "Approved: this price was approved.",
+    )
+    sedres_price_approved = fields.Boolean(copy=False)
+    # Net unit price (after discount) the Marketing Manager approved. If the
+    # price or discount changes afterwards, the line needs approval again.
+    sedres_approved_price = fields.Float(digits='Product Price', copy=False)
+
+    def _sedres_is_checked(self):
+        """Lines whose price is checked: product lines of orders whose sales flow
+        approves prices."""
+        self.ensure_one()
+        return bool(
+            self.order_id.sedres_flow_id.price_approval
+            and self.product_id
+            and not self.display_type
+            and not self.is_downpayment
+            and not self.combo_item_id
+            and self.product_id.type != 'combo'
+        )
+
+    def _sedres_net_price(self):
+        self.ensure_one()
+        return self.price_unit * (1.0 - (self.discount or 0.0) / 100.0)
+
+    def _sedres_pricelist_net_price(self):
+        """The net unit price the price list gives this line, as Odoo would fill it in
+        (same tax adaptation as sale.order.line._reset_price_unit)."""
+        self.ensure_one()
+        line = self.with_company(self.company_id)
+        price = line._get_pricelist_price()
+        taxes = line.product_id.taxes_id._filter_taxes_by_company(line.company_id)
+        price = line.product_id._get_tax_included_unit_price_from_price(
+            price,
+            product_taxes=taxes,
+            fiscal_position=line.order_id.fiscal_position_id,
+            document_tax_mode=line.document_tax_mode,
+        )
+        return line.product_id._adapt_price_unit_to_document_tax_mode(
+            price, taxes, line.product_uom_id, line.document_tax_mode,
+        )
+
+    def _sedres_same_price(self, price_a, price_b):
+        """Equal within the currency's rounding, or 0.01% of the price: a price list
+        discount is stored with 2 decimals, so the line's net price can be a hair off."""
+        self.ensure_one()
+        currency = self.currency_id or self.company_id.currency_id
+        tolerance = max(currency.rounding, abs(price_b) * 1e-4)
+        return abs(price_a - price_b) <= tolerance
+
+    @api.depends(
+        'product_id', 'product_uom_id', 'product_uom_qty', 'price_unit', 'discount',
+        'pricelist_item_id', 'display_type', 'is_downpayment',
+        'sedres_price_approved', 'sedres_approved_price',
+        'order_id.sedres_flow_id.price_approval', 'order_id.sedres_flow_id.approve_unlisted',
+        'order_id.pricelist_id', 'order_id.fiscal_position_id',
+    )
+    def _compute_sedres_price_status(self):
+        for line in self:
+            if not line._sedres_is_checked():
+                line.sedres_price_status = False
+                continue
+            net = line._sedres_net_price()
+            unlisted = not line.pricelist_item_id and line.order_id.sedres_flow_id.approve_unlisted
+            changed = not line._sedres_same_price(net, line._sedres_pricelist_net_price())
+            if not unlisted and not changed:
+                line.sedres_price_status = 'listed'
+            elif line.sedres_price_approved and line._sedres_same_price(net, line.sedres_approved_price):
+                line.sedres_price_status = 'approved'
+            else:
+                line.sedres_price_status = 'unlisted' if unlisted else 'changed'
+
+    def _sedres_needs_price_approval(self):
+        return self.filtered(lambda line: line.sedres_price_status in ('unlisted', 'changed'))

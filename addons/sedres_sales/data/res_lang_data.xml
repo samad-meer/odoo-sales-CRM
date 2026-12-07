@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- English by default, Arabic as the second language. Runs on install only: a
+         database from an older version gets it from migrations/20.0.1.2.0. -->
+    <data noupdate="1">
+        <function model="res.lang" name="_sedres_setup_languages"/>
+    </data>
+</odoo>

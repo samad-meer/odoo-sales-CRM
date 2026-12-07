@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================= Customer emails ================= -->
+
+    <record id="sedres_email_view_list" model="ir.ui.view">
+        <field name="name">sedres.email.list</field>
+        <field name="model">sedres.email</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'done'" decoration-bf="state == 'open'" sample="1">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="email_from" optional="hide"/>
+                <field name="name"/>
+                <field name="type_id" widget="badge"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="role_id" optional="hide"/>
+                <field name="lead_id" optional="hide"/>
+                <field name="order_id" optional="show"/>
+                <field name="invoice_id" optional="hide"/>
+                <field name="team_id" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'open'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sedres_email_view_form" model="ir.ui.view">
+        <field name="name">sedres.email.form</field>
+        <field name="model">sedres.email</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_sedres_done" type="object" string="Done" class="btn-primary"
+                            invisible="state == 'done'"/>
+                    <button name="action_sedres_send_email" type="object" string="Send Sales Email"/>
+                    <button name="action_sedres_reopen" type="object" string="Reopen" invisible="state != 'done'"/>
+                    <button name="action_sedres_sort_again" type="object" string="Sort Again"
+                            groups="sales_team.group_sale_salesman_all_leads"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="email_from" widget="email"/>
+                            <field name="date"/>
+                            <field name="lead_id"/>
+                            <field name="order_id"/>
+                            <field name="invoice_id"/>
+                        </group>
+                        <group>
+                            <field name="type_id" options="{'no_create': True}"/>
+                            <field name="matched_rule" invisible="not matched_rule"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="role_id" invisible="user_id or not role_id"/>
+                            <field name="team_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <div class="text-muted" invisible="type_id">
+                        No type's rule matched this email: choose its type, and it goes to the
+                        person who handles that type.
+                    </div>
+                    <notebook>
+                        <page string="Email" name="email">
+                            <field name="body" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_post="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sedres_email_view_search" model="ir.ui.view">
+        <field name="name">sedres.email.search</field>
+        <field name="model">sedres.email</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Subject or Sender" filter_domain="['|', ('name', 'ilike', self), ('email_from', 'ilike', self)]"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="type_id"/>
+                <field name="user_id"/>
+                <field name="lead_id"/>
+                <field name="order_id"/>
+                <field name="invoice_id"/>
+                <filter string="My Emails" name="my"
+                        domain="['|', ('user_id', '=', uid), '&amp;', ('user_id', '=', False), ('role_id.user_ids', 'in', uid)]"/>
+                <filter string="Not Assigned" name="unassigned" domain="[('user_id', '=', False)]"/>
+                <filter string="Not Sorted" name="unsorted" domain="[('type_id', '=', False)]"/>
+                <separator/>
+                <filter string="To Do" name="todo" domain="[('state', '=', 'open')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="Received" name="date" date="date"/>
+                <group>
+                    <filter string="Type" name="group_type" context="{'group_by': 'type_id'}"/>
+                    <filter string="Assigned To" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Customer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Received" name="group_date" context="{'group_by': 'date:month'}"/>
+                </group>
+                <!-- One mailbox per customer email type, with all its emails: to do and done. -->
+                <searchpanel>
+                    <field name="type_id" string="Mailboxes" icon="inbox" enable_counters="1" expand="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="sedres_email_view_pivot" model="ir.ui.view">
+        <field name="name">sedres.email.pivot</field>
+        <field name="model">sedres.email</field>
+        <field name="arch" type="xml">
+            <pivot string="Customer Emails" sample="1">
+                <field name="type_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sedres_email_action" model="ir.actions.act_window">
+        <field name="name">Customer Emails</field>
+        <field name="res_model">sedres.email</field>
+        <field name="view_mode">list,form,pivot,activity</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No customer emails to handle</p>
+            <p>
+                Emails customers send to a sales team's Customer Emails address (Sales Teams,
+                Sales Flow tab) arrive here, sorted by type and given to the person who handles them.
+            </p>
+        </field>
+    </record>
+
+    <!-- ================= Emails we sent, by type ================= -->
+
+    <record id="sedres_sent_email_view_list" model="ir.ui.view">
+        <field name="name">mail.message.list.sedres</field>
+        <field name="model">mail.message</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date"/>
+                <field name="sedres_email_type_id"/>
+                <field name="author_id"/>
+                <field name="record_name" string="Sent From"/>
+                <field name="subject"/>
+                <field name="partner_ids" widget="many2many_tags" string="To"/>
+                <button name="action_sedres_open_document" type="object" string="Open" icon="open_in_new"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sedres_sent_email_view_search" model="ir.ui.view">
+        <field name="name">mail.message.search.sedres</field>
+        <field name="model">mail.message</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="subject"/>
+                <field name="sedres_email_type_id"/>
+                <field name="author_id"/>
+                <filter string="Date" name="date" date="date"/>
+                <group>
+                    <filter string="Email Type" name="group_type" context="{'group_by': 'sedres_email_type_id'}"/>
+                    <filter string="Sent By" name="group_author" context="{'group_by': 'author_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date:month'}"/>
+                </group>
+                <!-- One mailbox per type of email we send. -->
+                <searchpanel>
+                    <field name="sedres_email_type_id" string="Mailboxes" icon="send"
+                           enable_counters="1" expand="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="sedres_sent_email_action" model="ir.actions.act_window">
+        <field name="name">Sent Emails</field>
+        <field name="res_model">mail.message</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="sedres_sent_email_view_list"/>
+        <field name="search_view_id" ref="sedres_sent_email_view_search"/>
+        <field name="domain">[('sedres_email_type_id', '!=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No sales emails sent yet</p>
+            <p>Emails sent with Send Sales Email, or with the template of an email type, are listed here by type.</p>
+        </field>
+    </record>
+
+    <!-- ================= Email types ================= -->
+
+    <record id="sedres_email_type_view_list" model="ir.ui.view">
+        <field name="name">sedres.email.type.list</field>
+        <field name="model">sedres.email.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="direction" column_invisible="1"/>
+                <field name="responsible" column_invisible="context.get('default_direction') == 'out'"/>
+                <field name="role_id" column_invisible="context.get('default_direction') == 'out'"/>
+                <field name="res_model" column_invisible="context.get('default_direction') == 'in'"/>
+                <field name="send_to" column_invisible="context.get('default_direction') == 'in'"/>
+                <field name="template_id" column_invisible="context.get('default_direction') == 'in'"/>
+                <field name="email_count" column_invisible="context.get('default_direction') == 'out'"/>
+                <field name="sent_count" column_invisible="context.get('default_direction') == 'in'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sedres_email_type_view_form" model="ir.ui.view">
+        <field name="name">sedres.email.type.form</field>
+        <field name="model">sedres.email.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_sedres_view_emails" type="object" class="oe_stat_button"
+                                icon="mail" invisible="direction != 'in'">
+                            <field name="email_count" widget="statinfo" string="Emails"/>
+                        </button>
+                        <button name="action_sedres_view_sent" type="object" class="oe_stat_button"
+                                icon="send" invisible="direction != 'out'">
+                            <field name="sent_count" widget="statinfo" string="Sent"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Request for SDS"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="direction" widget="radio" options="{'horizontal': true}"/>
+                        </group>
+                        <group>
+                            <field name="description" placeholder="What this email is for"/>
+                        </group>
+                    </group>
+                    <group invisible="direction != 'in'">
+                        <group string="Who Handles It">
+                            <field name="responsible" widget="radio"/>
+                            <field name="role_id" required="direction == 'in' and responsible == 'role'"
+                                   options="{'no_create': True}"/>
+                            <field name="activity_summary" placeholder="e.g. Send the SDS"/>
+                            <field name="notify_role_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="create_opportunity"/>
+                        </group>
+                        <group string="Rules">
+                            <div class="text-muted" colspan="2">
+                                One rule per line: a word or phrase, or several joined with +
+                                that must all appear, e.g. <code>follow up + quotation</code>.
+                                The email gets the type with the best rule: each word counts 2 in
+                                the subject and 1 in the message. On a tie, the type higher in the list wins.
+                            </div>
+                            <field name="rules" nolabel="1" colspan="2"
+                                   placeholder="request for quotation&#10;rfq&#10;please quote"/>
+                        </group>
+                    </group>
+                    <group invisible="direction != 'out'">
+                        <group string="Sending">
+                            <field name="res_model" required="direction == 'out'"/>
+                            <field name="send_to" widget="radio" required="direction == 'out'"/>
+                            <field name="recipient_role_ids" widget="many2many_tags" options="{'no_create': True}"
+                                   invisible="send_to != 'colleagues'"/>
+                            <field name="activity_summary" invisible="send_to != 'colleagues'"
+                                   placeholder="e.g. Approve the credit note"/>
+                            <field name="attach_documents" invisible="send_to != 'colleagues'"/>
+                            <field name="use_send_button" invisible="res_model != 'sale.order' or send_to != 'customer'"/>
+                        </group>
+                        <group string="Template">
+                            <field name="template_id" invisible="use_send_button"
+                                   required="direction == 'out' and not use_send_button"
+                                   context="{'default_model': res_model}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sedres_email_type_view_search" model="ir.ui.view">
+        <field name="name">sedres.email.type.search</field>
+        <field name="model">sedres.email.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="rules"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="sedres_email_type_in_action" model="ir.actions.act_window">
+        <field name="name">Customer Email Types</field>
+        <field name="res_model">sedres.email.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('direction', '=', 'in')]</field>
+        <field name="context">{'default_direction': 'in'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a customer email type</p>
+            <p>Its rules recognise customer emails of this type, and say who handles them.</p>
+        </field>
+    </record>
+
+    <record id="sedres_email_type_out_action" model="ir.actions.act_window">
+        <field name="name">Outgoing Email Types</field>
+        <field name="res_model">sedres.email.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('direction', '=', 'out')]</field>
+        <field name="context">{'default_direction': 'out'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an outgoing email type</p>
+            <p>Each type has its template and is sent with Send Sales Email.</p>
+        </field>
+    </record>
+
+    <!-- ================= Send Sales Email ================= -->
+
+    <record id="sedres_email_send_view_form" model="ir.ui.view">
+        <field name="name">sedres.email.send.form</field>
+        <field name="model">sedres.email.send</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="res_model" invisible="1"/>
+                <field name="res_ids" invisible="1"/>
+                <field name="record_count" invisible="1"/>
+                <field name="send_to" invisible="1"/>
+                <group>
+                    <field name="type_id" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="type_description" nolabel="1" colspan="2" class="text-muted" invisible="not type_id"/>
+                </group>
+                <div class="text-muted mb-3" invisible="send_to != 'customer'">
+                    The email window opens with the template, addressed to the customer<span invisible="record_count &lt; 2">s</span>.
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="send_to != 'colleagues' or record_count &lt; 2">
+                    Emails to colleagues are sent from one record at a time.
+                </div>
+                <group invisible="send_to != 'colleagues' or record_count != 1">
+                    <field name="user_ids" widget="many2many_tags_avatar" options="{'no_create': True}"
+                           placeholder="Who gets the email"/>
+                    <field name="subject"/>
+                </group>
+                <div invisible="send_to != 'colleagues' or record_count != 1">
+                    <field name="body" class="oe-bordered-editor"/>
+                    <field name="attachment_ids" widget="many2many_binary"/>
+                    <div class="text-muted">An internal note: the customer doesn't see it.</div>
+                </div>
+                <footer>
+                    <button name="action_sedres_write" type="object" string="Write Email" class="btn-primary"
+                            invisible="send_to != 'customer'" data-hotkey="q"/>
+                    <button name="action_sedres_send" type="object" string="Send" class="btn-primary"
+                            invisible="send_to != 'colleagues' or record_count != 1" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- In the Actions menu of quotations, customers, invoices and customer emails. -->
+    <record id="action_server_sedres_send_email_sale" model="ir.actions.server">
+        <field name="name">Send Sales Email</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="group_ids" eval="[Command.link(ref('sales_team.group_sale_salesman'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_sedres_send_email()</field>
+    </record>
+    <record id="action_server_sedres_send_email_partner" model="ir.actions.server">
+        <field name="name">Send Sales Email</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">form,list,kanban</field>
+        <field name="group_ids" eval="[Command.link(ref('sales_team.group_sale_salesman'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_sedres_send_email()</field>
+    </record>
+    <record id="action_server_sedres_send_email_invoice" model="ir.actions.server">
+        <field name="name">Send Sales Email</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="group_ids" eval="[Command.link(ref('sales_team.group_sale_salesman'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_sedres_send_email()</field>
+    </record>
+</odoo>

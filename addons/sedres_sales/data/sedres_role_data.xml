@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The starting roles. Admins rename them, add roles, and choose their access
+         rights and users under Sales > Configuration > Sales Roles. -->
+    <data noupdate="1">
+        <record id="role_sales_rep" model="sedres.role">
+            <field name="name">Sales Representative</field>
+            <field name="sequence">10</field>
+            <field name="description">Gives the item codes, checks the quotation before it is sent and checks the customer's PO.</field>
+            <field name="implied_ids" eval="[Command.link(ref('sales_team.group_sale_salesman'))]"/>
+        </record>
+        <record id="role_sales_admin" model="sedres.role">
+            <field name="name">Sales Admin</field>
+            <field name="sequence">20</field>
+            <field name="description">Prepares the quotations and generates the Sales Orders.</field>
+            <field name="implied_ids" eval="[Command.link(ref('sales_team.group_sale_salesman_all_leads'))]"/>
+        </record>
+        <record id="role_marketing_manager" model="sedres.role">
+            <field name="name">Marketing Manager</field>
+            <field name="sequence">30</field>
+            <field name="description">Approves prices that aren't in the price list or differ from it.</field>
+            <field name="implied_ids" eval="[Command.link(ref('sales_team.group_sale_salesman_all_leads'))]"/>
+        </record>
+        <record id="role_sales_manager" model="sedres.role">
+            <field name="name">Sales Manager</field>
+            <field name="sequence">40</field>
+            <field name="description">Approves the Sales Orders.</field>
+            <field name="implied_ids" eval="[Command.link(ref('sales_team.group_sale_salesman_all_leads'))]"/>
+            <field name="user_ids" eval="[Command.link(ref('base.user_admin'))]"/>
+        </record>
+    </data>
+</odoo>

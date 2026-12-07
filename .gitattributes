@@ -1,0 +1,3 @@
+# Text files keep Unix line endings on every computer (Odoo reads them the same on
+# Windows and Linux, and translation files are compared line by line).
+* text=auto eol=lf

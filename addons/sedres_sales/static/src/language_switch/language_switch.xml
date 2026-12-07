@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sedres_sales.LanguageSwitch">
+        <button type="button" class="o_nav_entry o_sedres_language_switch px-2"
+                t-att-lang="this.isArabic ? 'en' : 'ar'"
+                title="Change the language" t-on-click="() => this.switchLanguage()">
+            <t t-out="this.label"/>
+        </button>
+    </t>
+</templates>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Announcements go through a Discuss channel, not by email: every sales user is a
+         member, and new sales users join it. noupdate: an admin can rename it, change
+         its members or make it read-only (only its admins post). -->
+    <data noupdate="1">
+        <record id="channel_sales_announcements" model="discuss.channel">
+            <field name="name">Sales Announcements</field>
+            <field name="description">News for the sales team: new products, price changes, holidays. Post announcements here instead of emailing them.</field>
+            <field name="group_ids" eval="[Command.link(ref('sales_team.group_sale_salesman'))]"/>
+            <field name="group_public_id" ref="sales_team.group_sale_salesman"/>
+        </record>
+    </data>
+</odoo>
