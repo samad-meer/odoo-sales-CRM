@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The starting flow: from the customer's RFQ to the approved Sales Order. Admins
+         change its steps and buttons, or add flows, under Sales > Configuration >
+         Sales Flows. noupdate: their changes are kept when the module is updated. -->
+    <data noupdate="1">
+        <record id="flow_rfq_to_sale_order" model="sale.flow">
+            <field name="name">RFQ to Sales Order</field>
+            <field name="price_approval" eval="True"/>
+            <field name="approve_unlisted" eval="True"/>
+            <field name="cc_role_ids" eval="[Command.link(ref('role_sales_admin'))]"/>
+        </record>
+
+        <!-- Steps -->
+        <record id="step_codes" model="sale.flow.step">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">10</field>
+            <field name="name">Item Codes</field>
+            <field name="process">rfq</field>
+            <field name="responsible">salesperson</field>
+            <field name="activity_summary">Add the item codes</field>
+            <field name="instructions">Add the items to offer with their item codes, then Item Codes Ready.</field>
+        </record>
+        <record id="step_pricing" model="sale.flow.step">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">20</field>
+            <field name="name">Pricing</field>
+            <field name="process">rfq</field>
+            <field name="responsible">role</field>
+            <field name="role_id" ref="role_sales_admin"/>
+            <field name="activity_summary">Prepare the quotation</field>
+            <field name="instructions">Prepare the quotation as per the RFQ, then Submit for Check. Prices not in the price list, or changed from it, go to the Marketing Manager first.</field>
+        </record>
+        <record id="step_price_approval" model="sale.flow.step">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">30</field>
+            <field name="name">Price Approval</field>
+            <field name="process">rfq</field>
+            <field name="is_approval" eval="True"/>
+            <field name="responsible">role</field>
+            <field name="role_id" ref="role_marketing_manager"/>
+            <field name="fold" eval="True"/>
+            <field name="activity_summary">Approve prices not in the price list</field>
+            <field name="instructions">Check the lines marked Not in Price List or Changed and adjust their prices if needed, then Approve Prices, or Send Back to the Sales Admin.</field>
+        </record>
+        <record id="step_rep_check" model="sale.flow.step">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">40</field>
+            <field name="name">Rep Check</field>
+            <field name="process">rfq</field>
+            <field name="responsible">salesperson</field>
+            <field name="activity_summary">Check the quotation before it is sent</field>
+            <field name="instructions">Check the quotation, then Checked, Ready to Send, or Send Back to the Sales Admin.</field>
+        </record>
+        <record id="step_ready" model="sale.flow.step">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">50</field>
+            <field name="name">Ready to Send</field>
+            <field name="process">rfq</field>
+            <field name="responsible">salesperson</field>
+            <field name="allow_send" eval="True"/>
+            <field name="activity_summary">Send the quotation to the customer</field>
+            <field name="instructions">Send the quotation to the customer: the Sales Admin gets a copy.</field>
+        </record>
+        <record id="step_sent" model="sale.flow.step">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">60</field>
+            <field name="name">Sent to Customer</field>
+            <field name="process">rfq</field>
+            <field name="responsible">none</field>
+            <field name="allow_send" eval="True"/>
+            <field name="instructions">When the customer's PO arrives, enter its number in Customer Reference and attach it on the Sales Steps tab, then PO Received.</field>
+        </record>
+        <record id="step_ready" model="sale.flow.step">
+            <field name="send_step_id" ref="step_sent"/>
+        </record>
+        <record id="step_po_check" model="sale.flow.step">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">70</field>
+            <field name="name">PO Check</field>
+            <field name="process">po</field>
+            <field name="responsible">salesperson</field>
+            <field name="allow_send" eval="True"/>
+            <field name="activity_summary">Check the customer's PO</field>
+            <field name="instructions">Compare the PO with the quotation: Go Signal when they match, Ask Customer to Clarify when they don't, or Revise Quotation.</field>
+        </record>
+        <record id="step_po_clarify" model="sale.flow.step">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">80</field>
+            <field name="name">PO Clarification</field>
+            <field name="process">po</field>
+            <field name="responsible">salesperson</field>
+            <field name="allow_send" eval="True"/>
+            <field name="fold" eval="True"/>
+            <field name="activity_summary">Follow up the customer's PO clarification</field>
+            <field name="instructions">Waiting for the customer's clarification. Go Signal once it is clear, or Revise Quotation.</field>
+        </record>
+        <record id="step_go" model="sale.flow.step">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">90</field>
+            <field name="name">Go Signal</field>
+            <field name="process">po</field>
+            <field name="responsible">role</field>
+            <field name="role_id" ref="role_sales_admin"/>
+            <field name="allow_send" eval="True"/>
+            <field name="activity_summary">Generate the Sales Order</field>
+            <field name="instructions">Generate the Sales Order from the checked PO, for the Sales Manager's approval.</field>
+        </record>
+        <record id="step_so_approval" model="sale.flow.step">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">100</field>
+            <field name="name">SO Approval</field>
+            <field name="process">po</field>
+            <field name="is_approval" eval="True"/>
+            <field name="responsible">role</field>
+            <field name="role_id" ref="role_sales_manager"/>
+            <field name="allow_send" eval="True"/>
+            <field name="activity_summary">Approve the Sales Order</field>
+            <field name="instructions">Approve SO confirms the order. Send Back to the Sales Admin if something needs to change.</field>
+        </record>
+        <record id="step_approved" model="sale.flow.step">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">110</field>
+            <field name="name">Approved</field>
+            <field name="responsible">none</field>
+            <field name="allow_send" eval="True"/>
+            <field name="is_final" eval="True"/>
+        </record>
+
+        <!-- Buttons -->
+        <record id="tr_codes_ready" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">10</field>
+            <field name="name">Item Codes Ready</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_codes')])]"/>
+            <field name="to_step_id" ref="step_pricing"/>
+            <field name="salesperson_allowed" eval="True"/>
+            <field name="role_ids" eval="[Command.set([ref('role_sales_admin')])]"/>
+            <field name="require_lines" eval="True"/>
+        </record>
+        <record id="tr_submit" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">20</field>
+            <field name="name">Submit for Check</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_pricing')])]"/>
+            <field name="to_step_id" ref="step_rep_check"/>
+            <field name="price_approval_step_id" ref="step_price_approval"/>
+            <field name="role_ids" eval="[Command.set([ref('role_sales_admin')])]"/>
+            <field name="require_lines" eval="True"/>
+        </record>
+        <record id="tr_approve_prices" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">30</field>
+            <field name="name">Approve Prices</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_price_approval')])]"/>
+            <field name="to_step_id" ref="step_rep_check"/>
+            <field name="role_ids" eval="[Command.set([ref('role_marketing_manager')])]"/>
+            <field name="action">approve_prices</field>
+        </record>
+        <record id="tr_price_send_back" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">31</field>
+            <field name="name">Send Back</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_price_approval')])]"/>
+            <field name="to_step_id" ref="step_pricing"/>
+            <field name="role_ids" eval="[Command.set([ref('role_marketing_manager')])]"/>
+            <field name="ask_reason" eval="True"/>
+            <field name="highlight" eval="False"/>
+        </record>
+        <record id="tr_rep_checked" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">40</field>
+            <field name="name">Checked, Ready to Send</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_rep_check')])]"/>
+            <field name="to_step_id" ref="step_ready"/>
+            <field name="salesperson_allowed" eval="True"/>
+            <field name="require_prices_approved" eval="True"/>
+        </record>
+        <record id="tr_rep_send_back" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">41</field>
+            <field name="name">Send Back</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_rep_check')])]"/>
+            <field name="to_step_id" ref="step_pricing"/>
+            <field name="salesperson_allowed" eval="True"/>
+            <field name="ask_reason" eval="True"/>
+            <field name="highlight" eval="False"/>
+        </record>
+        <record id="tr_po_received" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">50</field>
+            <field name="name">PO Received</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_ready'), ref('step_sent')])]"/>
+            <field name="to_step_id" ref="step_po_check"/>
+            <field name="salesperson_allowed" eval="True"/>
+            <field name="role_ids" eval="[Command.set([ref('role_sales_admin')])]"/>
+            <field name="require_customer_reference" eval="True"/>
+        </record>
+        <record id="tr_go_signal" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">60</field>
+            <field name="name">Go Signal</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_po_check'), ref('step_po_clarify')])]"/>
+            <field name="to_step_id" ref="step_go"/>
+            <field name="salesperson_allowed" eval="True"/>
+        </record>
+        <record id="tr_po_clarify" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">61</field>
+            <field name="name">Ask Customer to Clarify</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_po_check'), ref('step_po_clarify')])]"/>
+            <field name="to_step_id" ref="step_po_clarify"/>
+            <field name="salesperson_allowed" eval="True"/>
+            <field name="action">email</field>
+            <field name="mail_template_id" ref="mail_template_po_clarification"/>
+            <field name="highlight" eval="False"/>
+        </record>
+        <record id="tr_generate_so" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">70</field>
+            <field name="name">Generate SO</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_go')])]"/>
+            <field name="to_step_id" ref="step_so_approval"/>
+            <field name="role_ids" eval="[Command.set([ref('role_sales_admin')])]"/>
+            <field name="require_prices_approved" eval="True"/>
+        </record>
+        <record id="tr_approve_so" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">80</field>
+            <field name="name">Approve SO</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_so_approval')])]"/>
+            <field name="to_step_id" ref="step_approved"/>
+            <field name="role_ids" eval="[Command.set([ref('role_sales_manager')])]"/>
+            <field name="action">confirm</field>
+            <field name="require_prices_approved" eval="True"/>
+        </record>
+        <record id="tr_so_send_back" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">81</field>
+            <field name="name">Send Back</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_so_approval')])]"/>
+            <field name="to_step_id" ref="step_go"/>
+            <field name="role_ids" eval="[Command.set([ref('role_sales_manager')])]"/>
+            <field name="ask_reason" eval="True"/>
+            <field name="highlight" eval="False"/>
+        </record>
+        <record id="tr_revise" model="sale.flow.transition">
+            <field name="flow_id" ref="flow_rfq_to_sale_order"/>
+            <field name="sequence">90</field>
+            <field name="name">Revise Quotation</field>
+            <field name="from_step_ids" eval="[Command.set([ref('step_ready'), ref('step_sent'), ref('step_po_check'), ref('step_po_clarify'), ref('step_go')])]"/>
+            <field name="to_step_id" ref="step_pricing"/>
+            <field name="salesperson_allowed" eval="True"/>
+            <field name="role_ids" eval="[Command.set([ref('role_sales_admin')])]"/>
+            <field name="ask_reason" eval="True"/>
+            <field name="highlight" eval="False"/>
+        </record>
+    </data>
+</odoo>

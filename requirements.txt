@@ -1,18 +1,18 @@
-# Python packages for Odoo 20 with the sedres_sales module. Python 3.12 to 3.14.
+# Python packages for Odoo 20 with the add-ons of this repository. Python 3.12 to 3.14.
 #
 #     python -m venv .venv
 #     .venv\Scripts\python.exe -m pip install -r requirements.txt    (Windows)
 #     .venv/bin/python -m pip install -r requirements.txt            (Linux)
 #
-# sedres_sales needs no package of its own. This is the requirements.txt of
+# The add-ons need no package of their own. This is the requirements.txt of
 # Odoo 20.0 (commit 5112412, 2026-09-23) with three lines changed or added,
-# each marked "sedres:".
+# each marked "changed:".
 #
 # Not Python, so not installed from here:
 #   - PostgreSQL 16 or later
 #   - wkhtmltopdf 0.12.6 with patched qt, for PDF reports
-#   - rtlcss, for Arabic screens: npm install -g rtlcss
-#   - Chrome, for the browser tests (tests/test_sedres_ui.py)
+#   - rtlcss, for right-to-left screens (Arabic): npm install -g rtlcss
+#   - Chrome, for the browser tests (the add-ons' tests that open a page)
 
 # The officially supported versions of the following packages are their
 # python3-* equivalent distributed in Ubuntu 24.04 and Debian 12
@@ -66,7 +66,7 @@ qrcode==7.4.2 ; python_version >= '3.11'
 reportlab==4.1.0 ; python_version >= '3.12' # (Noble) Mostly to have a wheel package
 requests==2.31.0 ; python_version >= '3.11' # (Noble)
 rjsmin==1.2.0 ; python_version >= '3.11'
-# sedres: rl-renderPM has a Windows wheel for Python 3.12 only, so later versions get rlPyCairo instead
+# changed: rl-renderPM has a Windows wheel for Python 3.12 only, so later versions get rlPyCairo instead
 rl-renderPM==4.0.3 ; sys_platform == 'win32' and python_version >= '3.12' and python_version < '3.13'  # Needed by reportlab 4.1.0 but included in deb package
 rlPyCairo==0.4.0 ; sys_platform == 'win32' and python_version >= '3.13'
 tzdata; sys_platform == 'win32'  # no version pinning to keep it updated, assume *nix have tzdata (it's a dep of python on debian, fedora, and arch)
@@ -79,5 +79,5 @@ XlsxWriter==3.1.9 ; python_version >= '3.12'
 zeep==4.2.1 ; python_version >= '3.11' and python_version < '3.13'
 zeep==4.3.1 ; python_version >= '3.13'
 
-# sedres: for the browser tests (tests/test_sedres_ui.py), which are skipped without it
+# changed: for the browser tests, which are skipped without it
 websocket-client==1.9.2

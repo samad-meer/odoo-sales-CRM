@@ -1,27 +1,37 @@
-# Sedres Sales (Odoo 20)
+# Sales Flows and Sales Emails (Odoo 20)
 
-Odoo 20 module `sedres_sales` for Sedres Chemicals Solutions. It adds configurable
-sales flows with role-based access on top of Odoo Sales and CRM. Roles, steps and
-buttons are all records in the database, so an admin changes the process from the
-screens, without code. On install it sets up the Sedres RFQ and PO process as the
-starting flow.
+Three Odoo 20 add-ons for a sales department, on top of Odoo Sales and CRM. Nothing
+in them is specific to one company: the process, the roles, the email types and the
+templates are records in the database, so each customer's administrator sets up
+their own from the screens, without code.
 
-Version 1.1 adds the sales emails. Incoming customer emails are sorted into the 12
-types, assigned and linked to their quotation and invoice. All 20 email types
-Sedres sends have a template and a Send Sales Email button.
+| Add-on | What it adds | Needs |
+|---|---|---|
+| `sale_flow` (Sales Flows) | Quotation steps with roles, price and order approvals, Waiting for Me, the Sales Dashboard | `sale_management`, `sale_crm`, `board` |
+| `sale_email` (Sales Emails) | Customer emails sorted by type into mailboxes; sales emails sent by type from templates | `sale_flow` |
+| `web_language_switch` (Language Switch) | The language in one click from the top bar | `web` only: works without the other two |
 
-Version 1.2 adds Arabic. English is the default, and each user switches between
-English and Arabic in one click (see Languages below).
+On install, `sale_flow` sets up a starting flow, from the customer's request for
+quotation (RFQ) to the approved sales order, with four roles. `sale_email` sets up
+12 customer email types and 18 outgoing email types of a trading company. They are
+starting data: change them, or replace them, under **Sales → Configuration → Sales
+Flows and Roles**.
 
-Version 1.3 follows the scope for RFQs: an RFQ email creates an opportunity in CRM,
-the quotation is made from the opportunity, and the opportunity's stage follows the
-quotation's steps (see The RFQ in CRM below). Customer Emails and Sent Emails have
-a mailbox per type.
+## Versions
 
-Version 1.4 adds the Sales Dashboard (RFQ status, pending approvals, PO pipeline),
-sends credit note requests to their approver, and follows the scope for
-announcements (a Discuss channel) and personnel matters (outside sales): Sedres
-now sends 18 sales email types.
+- **2.0** splits the work into the three add-ons above, with generic names, so it
+  can be installed for any customer. Who approves credit notes is set on the email
+  type: roles, people, or both.
+- **1.4** added the Sales Dashboard, credit note requests to their approver, and the
+  Sales Announcements channel.
+- **1.3** made an RFQ email create an opportunity in CRM, with the quotation made
+  from it, and added a mailbox per email type.
+- **1.2** added Arabic and the language switch.
+- **1.1** added the customer emails and the sales email types.
+- **1.0** added the sales flows and roles.
+
+Versions up to 1.4 were one add-on with other technical names. A database of those
+versions is not upgraded by 2.0: install the three add-ons on a new database.
 
 ## What an admin configures
 
@@ -38,7 +48,8 @@ real Odoo access group, created with the role. Each role has:
 
 A person can hold several roles.
 
-Give each user a **Timezone** (user form → Preferences, e.g. Asia/Riyadh). Activities
+Give each user a **Timezone**, on the **Calendar** tab of the user form (Settings →
+Users), or of My Preferences in the avatar menu; e.g. Asia/Riyadh. Activities
 are due "today" where their user is: without one, an email that arrives after
 midnight is due the day before.
 
@@ -48,6 +59,11 @@ midnight is due the day before.
   role, or nobody while waiting for the customer); the activity that person gets;
   the instructions shown on the quotation; whether the quotation can be emailed at
   that step, and which step it moves to once emailed; folded in the step bar; final.
+  A step also has:
+  - an **Opportunity Stage**: when a quotation reaches the step, its opportunity
+    moves to that stage;
+  - a **Process** (RFQ or Purchase Order) and **Approval**: they place the step's
+    quotations on the Sales Dashboard.
 - **Buttons**, which move a quotation from some steps to another:
   - **Who can use it:** the quotation's salesperson, and/or some roles.
   - **What it checks:** products on the quotation, approved prices, the
@@ -62,41 +78,46 @@ midnight is due the day before.
 
 **Sales Teams**, Sales Flow tab: the team's flow, and the person for each role.
 When a team has no one set for a role and the role has a single user, that user
-is used. The same tab has the team's **customer email address** (for example
-`sales@` your email domain) and the role that gets emails no rule sorts (the Sales
-Admin by default).
+is used. With `sale_email`, the same tab has the team's **customer email address**
+(for example `sales@` your email domain) and the role that gets emails no rule
+sorts (the Sales Admin in the starting data).
 
-**Customer Email Types** (Sales administrators): the 12 kinds of email customers
-send (RFQ, SDS, COA, TDS, complaint, GRN and the rest). Each has:
+**Customer Email Types** (Sales administrators): the kinds of email customers send
+(RFQ, SDS, COA, TDS, complaint, GRN and the rest in the starting data). Each has:
 
 - its **rules**: one per line, words separated by `+` must all be in the email,
   for example `grn + approval`. Rules are matched as whole words, case ignored,
-  English and Arabic. Words in the subject count double, and the best match wins;
-- **who handles it**: the customer's salesperson, or a role (Sales Admin for SDS,
-  COA, TDS, deliveries, invoices, GRN and customer details). The fallback role is
+  in any language (the starting rules are English and Arabic). Words in the subject
+  count double, and the best match wins;
+- **who handles it**: the customer's salesperson, or a role. The fallback role is
   used when the customer has no salesperson;
 - the **activity** the handler gets, roles that are told (the Sales Manager for
   complaints), and whether the email **creates an opportunity** (RFQ).
 
-**Flow steps** have an **Opportunity Stage**: when a quotation reaches the step,
-its opportunity moves to that stage.
+**Outgoing Email Types** (Sales administrators): the kinds of sales email the
+company sends. Each has the document it is sent from (quotation, customer, invoice
+or customer email), its template, and whether it goes **to the customer** (the usual
+email window, with the template) or **to colleagues** (an internal note, emailed).
+A type to colleagues has:
 
-**Outgoing Email Types** (Sales administrators): the 18 kinds of sales email
-Sedres sends. Each has the document it is sent from (quotation, customer, invoice or
-customer email), its template, and whether it goes **to the customer** (the usual
-email window, with the template) or **to colleagues** (an internal note emailed to
-the roles set on the type, such as the Sales Admin for PO for Processing). A type
-to colleagues can also give each of them an **Activity**: Request for CN goes to the
-approver, the Sales Manager by default, with the activity "Approve the credit note".
-The templates are under Settings → Technical → Email Templates; internal ones are
-named "Sedres (internal): …".
+- **To Roles:** the team's people with these roles get it, such as the Sales Admin
+  for PO for Processing;
+- **To People:** these people get it as well, whatever their role: one person or
+  several;
+- an **Activity** each of them gets, when they are asked to do something.
 
-Announcements and Personnel Matters are not sales emails, as in the scope.
-Announcements are posted in the **Sales Announcements** channel (Discuss), which
-every sales user is in. Personnel matters stay outside the sales workflow.
+**Who approves credit notes** is set this way, on the type **Request for CN (Credit
+Note)**: put the approvers in To Roles, in To People, or in both. Each approver gets
+the email and the activity "Approve the credit note". The starting data sends it to
+the Sales Manager role. Sales administrators change it; so does anyone with a role
+that grants Sales / Administrator.
 
-**Flow steps** also have a **Process** (RFQ or Purchase Order) and **Approval**: they
-place the step's quotations on the Sales Dashboard.
+The templates are under Settings → Technical → Email Templates; those of emails to
+colleagues are named "Sales (internal): …".
+
+Announcements and personnel matters are not sales emails. Announcements are posted
+in the **Sales Announcements** channel (Discuss), which every sales user is in.
+Personnel matters stay outside the sales workflow.
 
 ## What users see
 
@@ -114,11 +135,11 @@ place the step's quotations on the Sales Dashboard.
 
 **Customer emails** (Sales → Emails → Customer Emails):
 
-- **Mailboxes:** on the left, one mailbox per customer email type (the 12 types),
-  with its number of emails. A mailbox lists all its emails: to do in bold, done
-  in grey. Filter with To Do, Done or My Emails. Each email keeps its history in
-  the chatter: the customer's email, replies, notes and activities. A type's
-  **Emails** button (Customer Email Types) opens its mailbox.
+- **Mailboxes:** on the left, one mailbox per customer email type, with its number
+  of emails. A mailbox lists all its emails: to do in bold, done in grey. Filter
+  with To Do, Done or My Emails. Each email keeps its history in the chatter: the
+  customer's email, replies, notes and activities. A type's **Emails** button
+  (Customer Email Types) opens its mailbox.
 - An email to a team's address becomes a customer email. It is sorted into a type
   (the form shows the rule that matched), and its customer is found from the
   sender. Its quotation, order and invoice are found from the numbers in it: our
@@ -138,7 +159,7 @@ place the step's quotations on the Sales Dashboard.
 - Customers, opportunities, quotations and invoices have a **Customer Emails**
   smart button.
 
-**The RFQ in CRM** (as in the scope):
+**The RFQ in CRM:**
 
 1. The RFQ email arrives on the team's address and creates an **opportunity** for
    the customer's salesperson, with the email and its files, and an activity
@@ -150,8 +171,9 @@ place the step's quotations on the Sales Dashboard.
    quotation gets the RFQ email and its files, starts the sales flow at Item Codes,
    and the opportunity's activity is done.
 3. The opportunity follows the quotation: **New RFQ → Quotation in Preparation →
-   Quotation Sent → PO Received → Won**. The standard stages New, Qualified and
-   Proposition are renamed; PO Received is added (CRM → Configuration → Stages).
+   Quotation Sent → PO Received → Won**. `sale_flow` renames the standard stages
+   New, Qualified and Proposition on install, and adds PO Received (CRM →
+   Configuration → Stages).
 4. Follow-ups that reply to the RFQ, or name the quotation, are logged on the
    opportunity too.
 
@@ -161,35 +183,50 @@ email window with the template filled in. "Sending Quotation" uses the quotation
 own Send button, so it follows the flow. Emails to colleagues open with the
 recipients, text and documents (the PO, or the customer's attachments) ready.
 **Sales → Emails → Sent Emails** lists everything sent this way, with a mailbox
-on the left for each of the 18 types.
+on the left for each outgoing type.
 
 **Sales → Dashboard** (a standard Odoo board) shows the opportunities by CRM stage,
-the RFQ status (quotations by step), the pending approvals (price and SO approvals,
-and who they wait for) and the PO pipeline (orders by step). A bar opens its
-quotations. Reps see their own quotations; the other roles see all. Each user can
-rearrange, fold or close the panels for themselves.
+the RFQ status (quotations by step), the pending approvals (price and order
+approvals, and who they wait for) and the PO pipeline (orders by step). A bar opens
+its quotations. Reps see their own quotations; the other roles see all. Each user
+can rearrange, fold or close the panels for themselves.
 
 ## Languages
 
-- **English by default:** new users and new customers get English. An admin can
-  change this default in debug mode, under Settings → Technical → Actions →
-  User-defined Defaults (Contact, Language).
-- **Arabic:** installed with the module, with the Arabic of Odoo itself and of
-  every screen, step, button, role, email type and email template of this module.
-  Arabic screens read right to left.
-- **The switch:** the top bar shows **العربية** for English users and **English**
-  for Arabic users. One click changes the user's language and reloads the page.
-  Users can also change it in My Preferences.
+The add-ons are written in English and come with Arabic. They work with any
+language Odoo has: only the texts of these add-ons need a translation file.
+
+- **Activating a language:** Settings → Languages, or `--load-language` when
+  creating the database (see Running it locally). The add-ons don't activate a
+  language by themselves.
+- **The default language** of a new database is the first one of `--load-language`:
+  `en_US,ar_001` gives English by default with Arabic as the second language.
+  `ar_001` alone gives a database in Arabic only, where every user starts in Arabic
+  and English is not active.
+- **The switch** (`web_language_switch`): with two active languages, the top bar
+  shows the other one, written in that language (**الْعَرَبيّة** for English users,
+  **English** for Arabic users). One click changes the user's language and reloads
+  the page, right to left when the language is. With more than two languages, the
+  switch shows the user's language and opens the list of the others. Users can also
+  change it in My Preferences.
+- **New contacts get the company's language**, not the language of the user who
+  creates them (which changes with the switch). An admin can change this default
+  in debug mode, under Settings → Technical → Actions → User-defined Defaults
+  (Contact, Language).
+- **Arabic** covers every screen, step, button, role, email type and email template
+  of the add-ons. Arabic screens read right to left.
 - **Emails to customers** use the customer's language (Language on the customer
   form): Arabic emails read right to left. **Emails to colleagues** use the
   sender's language.
-- **Server requirement:** Arabic needs `rtlcss` on the Odoo server, which turns
-  the styles right to left: install Node.js, then `npm install -g rtlcss`. Without
-  it, Arabic text shows in a left-to-right layout.
-- **Translations** are in `addons/sedres_sales/i18n/ar.po`. After adding texts,
-  export the template and translate the new entries:
-  `$PY $BIN i18n export -c odoo.conf -d sedres_test sedres_sales` (writes
-  `i18n/sedres_sales.pot`). A test fails while a text has no Arabic.
+- **Server requirement:** right-to-left languages need `rtlcss` on the Odoo server,
+  which turns the styles right to left: install Node.js, then
+  `npm install -g rtlcss`. Without it, Arabic text shows in a left-to-right layout.
+- **Translations** are in each add-on's `i18n/ar.po`. After adding texts, export the
+  template and translate the new entries:
+  `$PY $BIN i18n export -c odoo.conf -d sales_test sale_flow sale_email web_language_switch`
+  (writes each `i18n/<add-on>.pot`). A test fails while a text has no Arabic.
+- **CRM stage names:** `sale_flow` names the renamed CRM stages in each active
+  language it has a translation for, also when the language is activated later.
 
 ## The starting flow (RFQ to Sales Order)
 
@@ -206,6 +243,17 @@ rearrange, fold or close the panels for themselves.
 | SO Approval | Sales Manager | Approve SO (confirms the order) · Send Back |
 | Approved | — | — |
 
+## Setting it up for a new customer
+
+1. Install the add-ons on the customer's database and activate their languages.
+2. Sales Roles: rename or add roles, and put the customer's people in them.
+3. Sales Flows: change the starting flow's steps and buttons, or create another flow.
+4. Sales Teams: choose the flow, the person for each role, and the team's customer
+   email address.
+5. Customer and Outgoing Email Types: keep the ones the customer uses, archive the
+   others, set who handles each and who approves credit notes, and adapt the
+   templates' wording.
+
 ## Running it locally
 
 ```bash
@@ -213,26 +261,34 @@ cp odoo.conf.example odoo.conf   # then set the database and admin passwords
 export TZ=UTC MSYS_NO_PATHCONV=1   # Windows / Git Bash
 PY=F:/samad/rental-mangement-odoo/.venv/Scripts/python.exe
 BIN=F:/samad/rental-mangement-odoo/odoo/odoo-bin
+ADDONS=sale_flow,sale_email,web_language_switch
 
-# Dev database with demo data (users khalid, omar, noura, faisal, hassan; password in scripts/demo_data.py)
-$PY $BIN -c odoo.conf -d sedres_dev -i sedres_sales --stop-after-init
-$PY $BIN shell -c odoo.conf -d sedres_dev --no-http < scripts/demo_data.py
-$PY $BIN shell -c odoo.conf -d sedres_dev --no-http < scripts/demo_emails.py
+# Dev database in English and Arabic, with demo data (users khalid, omar, noura, faisal, hassan;
+# password in scripts/demo_data.py)
+$PY $BIN -c odoo.conf -d sales_dev --load-language=en_US,ar_001 -i $ADDONS --stop-after-init
+$PY $BIN shell -c odoo.conf -d sales_dev --no-http < scripts/demo_data.py
+$PY $BIN shell -c odoo.conf -d sales_dev --no-http < scripts/demo_emails.py
 $PY $BIN -c odoo.conf          # http://localhost:8072
 
-# After changing the module: update it (-u) in an existing database
-$PY $BIN -c odoo.conf -d sedres_dev -u sedres_sales --stop-after-init
+# After changing an add-on: update it (-u) in an existing database
+$PY $BIN -c odoo.conf -d sales_dev -u $ADDONS --stop-after-init
 
-# Tests (a separate database; -i the first time, -u after)
-$PY $BIN -c odoo.conf -d sedres_test --db-filter=.* -i sedres_sales \
-    --test-enable --test-tags /sedres_sales --stop-after-init
+# Tests (a separate database, and a port of their own so the dev server can stay up;
+# -i the first time, -u after)
+$PY $BIN -c odoo.conf -d sales_test --db-filter='^sales_test$' --http-port=8099 -i $ADDONS \
+    --test-enable --test-tags /sale_flow,/sale_email,/web_language_switch --stop-after-init
 ```
+
+Run the commands from the repository's root: `odoo.conf` names the `addons` and
+`data` folders relative to it.
 
 `PY` above is the Python environment shared with the rental project. To make one
 for this project instead, run `python -m venv .venv`, then
 `.venv/Scripts/python.exe -m pip install -r requirements.txt`, and point `PY` to
 it. `requirements.txt` is Odoo 20's own list plus what the browser tests need.
 
+`scripts/demo_data.py` creates five users for the four roles, chemical products, a
+price list, three customers and six quotations waiting at different steps.
 `scripts/demo_emails.py` receives nine sample customer emails through the mail
 gateway (English and Arabic), so they are sorted, assigned and linked as real ones
 would be.
@@ -242,14 +298,23 @@ and the team's address, and point that domain's mail to Odoo. Or add an incoming
 mail server (Settings → Technical → Incoming Mail Servers) that creates Customer
 Emails.
 
-- `tests/test_sedres_flow.py` covers:
+## Tests
+
+- `sale_flow/tests/test_sale_flow.py` covers:
   - the starting flow, its roles, price approval, emailing and PO clarification;
   - Send Back and Revise;
   - an admin adding a role, a step and a button;
   - roles assigned on the user form;
   - button conditions, a flow without an approval button, and the setup checks.
-- `tests/test_sedres_email.py` covers:
-  - sorting into the 12 types, English and Arabic rules, whole words;
+- `sale_flow/tests/test_sale_flow_dashboard.py` covers the dashboard's panels and
+  menu, and a quotation moving through them as it goes through the flow.
+- `sale_flow/tests/test_sale_flow_i18n.py` covers the Arabic of the flow's screens,
+  the CRM stage names in a language activated later and in a database without
+  English, and that every text has its Arabic.
+- `sale_flow/tests/test_sale_flow_ui.py` opens a quotation in Chrome as each role,
+  then the setup screens and the Sales Dashboard.
+- `sale_email/tests/test_sale_email.py` covers:
+  - sorting into the types, English and Arabic rules, whole words;
   - assignment to the salesperson or role, unsorted emails, an admin adding a type;
   - the mailboxes of Customer Emails and Sent Emails;
   - an RFQ email through the gateway to its opportunity, then the quotation made
@@ -259,29 +324,36 @@ Emails.
   - activities due today in their user's timezone, for an email after midnight;
   - sending: templates from the quotation, the flow's PO clarification, Sending
     Quotation, emails to colleagues, invoice and customer emails, the credit note
-    request to its approver, the announcements channel, setup checks.
-- `tests/test_sedres_dashboard.py` covers the dashboard's panels and menu, and a
-  quotation moving through them as it goes through the flow.
-- `tests/test_sedres_language.py` covers English by default, Arabic installed, the
-  language switch, Arabic screens and messages, customer emails in the customer's
-  language, colleague emails in the sender's, and that every text has its Arabic.
-- `tests/test_sedres_ui.py` opens a quotation in Chrome as each role, then the
-  setup and email screens, the Send Sales Email window, the Sales Dashboard, and the
-  language switch (an Arabic user right to left, then an English user).
+    request to its approvers (a role, one person, several people), the
+    announcements channel, setup checks.
+- `sale_email/tests/test_sale_email_i18n.py` covers the Arabic of the email
+  screens, customer emails in the customer's language, colleague emails in the
+  sender's, and that every text has its Arabic.
+- `sale_email/tests/test_sale_email_ui.py` opens the email screens and the Send
+  Sales Email window in Chrome.
+- `web_language_switch/tests/test_language_switch.py` covers the default language
+  of new contacts, the switch on the server, the languages' names, and in Chrome:
+  one click with two languages (an Arabic user right to left, then an English
+  user), and the list with three languages.
 
 ## Technical notes
 
+- Names follow Odoo's: models `sale.flow`, `sale.flow.step`, `sale.flow.transition`,
+  `sale.flow.role`, `sale.flow.log`, `sale.email`, `sale.email.type`; fields added
+  to Odoo's models start with `sale_flow_` or `sale_email_`.
 - The buttons are added to the quotation form in `sale.order._get_view`, after the
-  hidden field `sedres_transition_ids`. That field holds the buttons the current
+  hidden field `sale_flow_transition_ids`. That field holds the buttons the current
   user can use now, and the view cache is cleared when buttons change.
 - Changing a team's flow restarts that team's open quotations at the new flow's
   first step.
 - Flows, roles, email types, templates and the starting data are `noupdate`, so
-  changes made in the database survive module updates. A database installed
+  changes made in the database survive add-on updates. A database installed
   before an update keeps its old template texts.
-- Customer emails are the `sedres.email` model (with chatter and activities). The
+- Customer emails are the `sale.email` model (with chatter and activities). The
   team address is a mail alias on that model with the team as default. Emails sent
-  with an email type are tagged on the message (`sedres_email_type_id`).
+  with an email type are tagged on the message (`sale_email_type_id`).
+- `sale_email` hooks into `sale_flow` through overrides only: `sale_flow` knows
+  nothing about emails by type, and works without it.
 
 ## Next versions
 

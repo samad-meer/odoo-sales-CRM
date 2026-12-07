@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- New contacts get the company's language. Runs on install only: an admin changes
+         it under Settings > Technical > User-defined Defaults (Contact, Language). -->
+    <data noupdate="1">
+        <function model="res.lang" name="_language_switch_set_default"/>
+    </data>
+</odoo>

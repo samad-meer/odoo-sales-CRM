@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The main sales team follows the starting flow from the start. Other teams
+         (e.g. a website team) confirm as usual until a flow is set on them.
+         noupdate: changing it is not undone by an update of this module. -->
+    <data noupdate="1">
+        <record id="sales_team.team_sales_department" model="crm.team">
+            <field name="sale_flow_id" ref="flow_rfq_to_sale_order"/>
+        </record>
+    </data>
+</odoo>

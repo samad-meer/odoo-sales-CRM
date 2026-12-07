@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_email_view_list" model="ir.ui.view">
+        <field name="name">sale.email.list</field>
+        <field name="model">sale.email</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'done'" decoration-bf="state == 'open'" sample="1">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="email_from" optional="hide"/>
+                <field name="name"/>
+                <field name="type_id" widget="badge"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="role_id" optional="hide"/>
+                <field name="lead_id" optional="hide"/>
+                <field name="order_id" optional="show"/>
+                <field name="invoice_id" optional="hide"/>
+                <field name="team_id" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'open'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_email_view_form" model="ir.ui.view">
+        <field name="name">sale.email.form</field>
+        <field name="model">sale.email</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_done" type="object" string="Done" class="btn-primary"
+                            invisible="state == 'done'"/>
+                    <button name="action_send_sale_email" type="object" string="Send Sales Email"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'done'"/>
+                    <button name="action_sort_again" type="object" string="Sort Again"
+                            groups="sales_team.group_sale_salesman_all_leads"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="email_from" widget="email"/>
+                            <field name="date"/>
+                            <field name="lead_id"/>
+                            <field name="order_id"/>
+                            <field name="invoice_id"/>
+                        </group>
+                        <group>
+                            <field name="type_id" options="{'no_create': True}"/>
+                            <field name="matched_rule" invisible="not matched_rule"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="role_id" invisible="user_id or not role_id"/>
+                            <field name="team_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <div class="text-muted" invisible="type_id">
+                        No type's rule matched this email: choose its type, and it goes to the
+                        person who handles that type.
+                    </div>
+                    <notebook>
+                        <page string="Email" name="email">
+                            <field name="body" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_post="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_email_view_search" model="ir.ui.view">
+        <field name="name">sale.email.search</field>
+        <field name="model">sale.email</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Subject or Sender" filter_domain="['|', ('name', 'ilike', self), ('email_from', 'ilike', self)]"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="type_id"/>
+                <field name="user_id"/>
+                <field name="lead_id"/>
+                <field name="order_id"/>
+                <field name="invoice_id"/>
+                <filter string="My Emails" name="my"
+                        domain="['|', ('user_id', '=', uid), '&amp;', ('user_id', '=', False), ('role_id.user_ids', 'in', uid)]"/>
+                <filter string="Not Assigned" name="unassigned" domain="[('user_id', '=', False)]"/>
+                <filter string="Not Sorted" name="unsorted" domain="[('type_id', '=', False)]"/>
+                <separator/>
+                <filter string="To Do" name="todo" domain="[('state', '=', 'open')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="Received" name="date" date="date"/>
+                <group>
+                    <filter string="Type" name="group_type" context="{'group_by': 'type_id'}"/>
+                    <filter string="Assigned To" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Customer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Received" name="group_date" context="{'group_by': 'date:month'}"/>
+                </group>
+                <!-- One mailbox per customer email type, with all its emails: to do and done. -->
+                <searchpanel>
+                    <field name="type_id" string="Mailboxes" icon="inbox" enable_counters="1" expand="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="sale_email_view_pivot" model="ir.ui.view">
+        <field name="name">sale.email.pivot</field>
+        <field name="model">sale.email</field>
+        <field name="arch" type="xml">
+            <pivot string="Customer Emails" sample="1">
+                <field name="type_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sale_email_action" model="ir.actions.act_window">
+        <field name="name">Customer Emails</field>
+        <field name="res_model">sale.email</field>
+        <field name="view_mode">list,form,pivot,activity</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No customer emails to handle</p>
+            <p>
+                Emails customers send to a sales team's Customer Emails address (Sales Teams,
+                Sales Flow tab) arrive here, sorted by type and given to the person who handles them.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,1548 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_flow
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 20:36+0000\n"
+"PO-Revision-Date: 2026-12-07 20:36+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: sale_flow
+#: model:ir.module.module,description:base.module_sale_flow
+msgid ""
+"\n"
+"Configurable sales flows, on top of Odoo Sales and CRM.\n"
+"\n"
+"Everything is set up in the database, under Sales > Configuration > Sales Flows and Roles:\n"
+"\n"
+"* Sales Roles: each role has its users, its access rights and its menus\n"
+"* Sales Flows: the steps a quotation goes through, who does each step, and the buttons\n"
+"  that move it on (who can use them, what they check, what they do)\n"
+"* Sales Teams: each team chooses its flow and the person for each role\n"
+"\n"
+"Each step gives the person who does it an activity, and \"Waiting for Me\" lists the\n"
+"quotations and orders waiting for the current user. A flow can check the prices against\n"
+"the price list and send the others for approval, and replace the Confirm button with an\n"
+"approval step.\n"
+"\n"
+"The opportunity of a quotation follows its steps: each step can move it to a CRM stage.\n"
+"Sales > Dashboard shows the opportunities by stage, the quotations by step, the pending\n"
+"approvals and the order pipeline.\n"
+"\n"
+"The module installs a starting flow, from the customer's request for quotation to the\n"
+"approved sales order, with four roles. Change it, or add flows, from the screens.\n"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_flow.py:0
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid " or "
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid ""
+"%(button)s can't be used on %(order)s: it doesn't match the button's "
+"condition."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid "%(button)s isn't a button of the sales flow of %(order)s."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid "%(order)s can't be emailed to the customer at the %(step)s step."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid ""
+"%(order)s follows the %(flow)s sales flow: it is confirmed with %(buttons)s."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid "%(order)s is already confirmed or cancelled."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid ""
+"%(order)s is at the %(current)s step. %(button)s is used at the %(steps)s "
+"step."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_flow.py:0
+msgid "%(step)s: After Emailing must be a step of the same flow."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_flow_team_role.py:0
+msgid "%(user)s doesn't have the role %(role)s."
+msgstr ""
+
+#. module: sale_flow
+#: model:mail.template,body_html:sale_flow.mail_template_po_clarification
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Dear <t t-out=\"object.partner_id.name or ''\">Customer</t>,\n"
+"        <br/><br/>\n"
+"        <t t-if=\"object.client_order_ref\">\n"
+"            Thank you for your purchase order <strong t-out=\"object.client_order_ref or ''\">PO-123</strong>.\n"
+"            Before we process it, please clarify the following differences from our quotation\n"
+"            <strong t-out=\"object.name or ''\">S00012</strong>:\n"
+"        </t>\n"
+"        <t t-else=\"\">\n"
+"            Thank you for your request for quotation. To prepare our quotation\n"
+"            <strong t-out=\"object.name or ''\">S00012</strong>, please clarify the following:\n"
+"        </t>\n"
+"        <br/><br/>\n"
+"        </p><ul>\n"
+"            <li>[item, quantity, specification, packing, delivery or payment terms]</li>\n"
+"        </ul>\n"
+"        <br/>\n"
+"        Best regards,\n"
+"    \n"
+"</div>\n"
+"            "
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.view_order_form_sale_flow
+msgid "<span class=\"text-muted\">Waiting for</span>"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_order__sale_flow_blocks_confirm
+msgid ""
+"A button of the sales flow confirms the order: the usual Confirm button is "
+"hidden."
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.actions.act_window,help:sale_flow.sale_flow_action
+msgid ""
+"A flow is the steps a quotation goes through and the buttons that move it. "
+"Choose it on the sales team."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_flow_step__responsible__role
+msgid "A role"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.constraint,message:sale_flow.constraint_sale_flow_team_role_team_role_uniq
+msgid "A sales team has one person per role."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__group_id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_team_role__role_group_id
+msgid "Access Group"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__implied_ids
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_role_view_form
+msgid "Access Rights"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_flow_role.py:0
+msgid "Access group of a sales role (Sales > Configuration > Sales Roles)."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__active
+msgid "Active"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__activity_summary
+msgid "Activity"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,activity_summary:sale_flow.step_codes
+msgid "Add the item codes"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,instructions:sale_flow.step_codes
+msgid "Add the items to offer with their item codes, then Item Codes Ready."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid "Add the products to %(order)s first."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__send_step_id
+msgid "After Emailing, Go To"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__is_approval
+msgid "Approval"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.transition,name:sale_flow.tr_approve_prices
+msgid "Approve Prices"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__approve_unlisted
+msgid "Approve Products Not in the Price List"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.transition,name:sale_flow.tr_approve_so
+msgid "Approve SO"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,instructions:sale_flow.step_so_approval
+msgid ""
+"Approve SO confirms the order. Send Back to the Sales Admin if something "
+"needs to change."
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,activity_summary:sale_flow.step_price_approval
+msgid "Approve prices not in the price list"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,activity_summary:sale_flow.step_so_approval
+msgid "Approve the Sales Order"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_flow_transition__action__approve_prices
+msgid "Approve the prices, then move"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_order_line__sale_flow_price_status__approved
+#: model:sale.flow.step,name:sale_flow.step_approved
+msgid "Approved"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order_line__sale_flow_approved_price
+msgid "Approved Price"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.role,description:sale_flow.role_marketing_manager
+msgid "Approves prices that aren't in the price list or differ from it."
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.role,description:sale_flow.role_sales_manager
+msgid "Approves the Sales Orders."
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_view_form
+msgid "Archived"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.transition,name:sale_flow.tr_po_clarify
+msgid "Ask Customer to Clarify"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__ask_reason
+msgid "Ask for a Reason"
+msgstr ""
+
+#. module: sale_flow
+#: model:mail.template,description:sale_flow.mail_template_po_clarification
+msgid "Asks the customer to clarify their RFQ or PO"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid "Attach the customer's PO to %(order)s first (Sales Steps tab)."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__transition_id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__name
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_transition_view_form
+msgid "Button"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__transition_ids
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_view_form
+msgid "Buttons"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__user_id
+msgid "By"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model,name:sale_flow.model_crm_stage
+msgid "CRM Stage"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__allow_send
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__sale_flow_can_send
+msgid "Can Be Emailed"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_reason_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_order_line__sale_flow_price_status__changed
+msgid "Changed"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,activity_summary:sale_flow.step_po_check
+msgid "Check the customer's PO"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,instructions:sale_flow.step_price_approval
+msgid ""
+"Check the lines marked Not in Price List or Changed and adjust their prices "
+"if needed, then Approve Prices, or Send Back to the Sales Admin."
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,activity_summary:sale_flow.step_rep_check
+msgid "Check the quotation before it is sent"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow__price_approval
+#: model:ir.model.fields,help:sale_flow.field_sale_order__sale_flow_price_approval
+msgid ""
+"Check the quotation prices against the price list. Prices that differ need a"
+" button that approves prices before the quotation is sent or confirmed."
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,instructions:sale_flow.step_rep_check
+msgid ""
+"Check the quotation, then Checked, Ready to Send, or Send Back to the Sales "
+"Admin."
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.transition,name:sale_flow.tr_rep_checked
+msgid "Checked, Ready to Send"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_transition_view_form
+msgid "Checks Before Moving"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_flow.py:0
+msgid "Choose the email template of the button %(button)s."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_flow.py:0
+msgid "Choose the role that does the step %(step)s."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_flow.py:0
+msgid ""
+"Choose who can use the button %(button)s: the salesperson or some roles."
+msgstr ""
+
+#. module: sale_flow
+#: model:mail.template,subject:sale_flow.mail_template_po_clarification
+msgid ""
+"Clarification on your {{ ('PO ' + object.client_order_ref) if "
+"object.client_order_ref else 'RFQ' }} (our quotation {{ object.name }})"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,instructions:sale_flow.step_po_check
+msgid ""
+"Compare the PO with the quotation: Go Signal when they match, Ask Customer "
+"to Clarify when they don't, or Revise Quotation."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.module.module,summary:base.module_sale_flow
+msgid ""
+"Configurable quotation steps with roles, price and order approvals, and a "
+"sales dashboard"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_reason_view_form
+msgid "Confirm"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_flow_transition__action__confirm
+msgid "Confirm the order, then move"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__sale_flow_blocks_confirm
+msgid "Confirmed by the Flow"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__cc_role_ids
+msgid "Copy When Sending"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.actions.act_window,help:sale_flow.sale_flow_action
+msgid "Create a sales flow"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.actions.act_window,help:sale_flow.sale_flow_role_action
+msgid "Create a sales role"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__create_uid
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__create_uid
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_reason__create_uid
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__create_uid
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__create_uid
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_team_role__create_uid
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__create_date
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__create_date
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_reason__create_date
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__create_date
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__create_date
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_team_role__create_date
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_role__group_id
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_team_role__role_group_id
+msgid "Created with the role. Holds its users, access rights and menus."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__sale_flow_po_attachment_ids
+#: model_terms:ir.ui.view,arch_db:sale_flow.view_order_form_sale_flow
+msgid "Customer PO"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.ui.menu,name:sale_flow.menu_sale_flow_dashboard
+msgid "Dashboard"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__date
+msgid "Date"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__description
+msgid "Description"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_crm_stage__display_name
+#: model:ir.model.fields,field_description:sale_flow.field_crm_team__display_name
+#: model:ir.model.fields,field_description:sale_flow.field_ir_module_module__display_name
+#: model:ir.model.fields,field_description:sale_flow.field_res_users__display_name
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__display_name
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__display_name
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_reason__display_name
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__display_name
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__display_name
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_team_role__display_name
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__display_name
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__action
+msgid "Does"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__description
+msgid "Done"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__responsible
+msgid "Done By"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__mail_template_id
+msgid "Email Template"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_flow_transition__action__email
+msgid "Email the customer, then move"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid "Emailed to the customer"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid ""
+"Enter the customer's PO number in Customer Reference on %(order)s first."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__is_final
+msgid "Final Step"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__flow_id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__flow_id
+#: model_terms:ir.ui.view,arch_db:sale_flow.view_order_form_sale_flow
+msgid "Flow"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__fold
+msgid "Folded"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,activity_summary:sale_flow.step_po_clarify
+msgid "Follow up the customer's PO clarification"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__from_step_id
+msgid "From"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.transition,name:sale_flow.tr_generate_so
+msgid "Generate SO"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,activity_summary:sale_flow.step_go
+msgid "Generate the Sales Order"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,instructions:sale_flow.step_go
+msgid ""
+"Generate the Sales Order from the checked PO, for the Sales Manager's "
+"approval."
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.role,description:sale_flow.role_sales_rep
+msgid ""
+"Gives the item codes, checks the quotation before it is sent and checks the "
+"customer's PO."
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,name:sale_flow.step_go
+#: model:sale.flow.transition,name:sale_flow.tr_go_signal
+msgid "Go Signal"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__to_step_id
+msgid "Goes To"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_crm_stage__id
+#: model:ir.model.fields,field_description:sale_flow.field_crm_team__id
+#: model:ir.model.fields,field_description:sale_flow.field_ir_module_module__id
+#: model:ir.model.fields,field_description:sale_flow.field_res_users__id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_reason__id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_team_role__id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order_line__id
+msgid "ID"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__price_approval_step_id
+msgid "If Prices Need Approval, Go To"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__instructions
+msgid "Instructions"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,name:sale_flow.step_codes
+msgid "Item Codes"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.transition,name:sale_flow.tr_codes_ready
+msgid "Item Codes Ready"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__write_uid
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__write_uid
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_reason__write_uid
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__write_uid
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__write_uid
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_team_role__write_uid
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__write_date
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__write_date
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_reason__write_date
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__write_date
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__write_date
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_team_role__write_date
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__highlight
+msgid "Main Button"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.role,name:sale_flow.role_marketing_manager
+msgid "Marketing Manager"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_role_view_form
+msgid "Menu"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__menu_ids
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_role_view_form
+msgid "Menus"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_role_view_form
+msgid "Menus restricted to some roles: users with this role see them."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_role__menu_ids
+msgid "Menus shown only to some roles."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__access_ids
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_role_view_form
+msgid "Model Access"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model,name:sale_flow.model_ir_module_module
+msgid "Module"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_flow_transition__action__none
+msgid "Move to the next step"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__name
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__name
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__name
+msgid "Name"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__require_prices_approved
+msgid "Needs Approved Prices"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__sale_flow_needs_price_approval
+msgid "Needs Price Approval"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__require_lines
+msgid "Needs Products"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__require_po_attachment
+msgid "Needs the Customer's PO Document"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__require_customer_reference
+msgid "Needs the Customer's PO Number"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/crm_stage.py:0
+msgid "New RFQ"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_flow_step__responsible__none
+msgid "Nobody (waiting for the customer)"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_order_line__sale_flow_price_status__unlisted
+msgid "Not in Price List"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.actions.act_window,help:sale_flow.action_sale_flow_waiting_for_me
+msgid "Nothing is waiting for you"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid "Only %(who)s can use %(button)s on %(order)s."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__domain
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_transition_view_form
+msgid "Only When"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.actions.act_window,name:sale_flow.sale_flow_dashboard_lead_action
+#: model_terms:ir.ui.view,arch_db:sale_flow.crm_lead_view_graph_sale_flow_stages
+msgid "Opportunities by Stage"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__lead_stage_id
+msgid "Opportunity Stage"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__order_id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_reason__order_id
+msgid "Order"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,name:sale_flow.step_po_check
+msgid "PO Check"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,name:sale_flow.step_po_clarify
+msgid "PO Clarification"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.view_order_form_sale_flow
+msgid "PO Number"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_dashboard_view
+msgid "PO Pipeline: Orders by Step"
+msgstr ""
+
+#. module: sale_flow
+#: model:crm.stage,name:sale_flow.crm_stage_po_received
+#: model:sale.flow.transition,name:sale_flow.tr_po_received
+msgid "PO Received"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_dashboard_view
+msgid "Pending Approvals"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_crm_team__sale_flow_role_user_ids
+msgid "People per Role"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_transition__role_ids
+msgid "People with any of these roles can use this button."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_team_role__user_id
+msgid "Person"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,activity_summary:sale_flow.step_pricing
+msgid "Prepare the quotation"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,instructions:sale_flow.step_pricing
+msgid ""
+"Prepare the quotation as per the RFQ, then Submit for Check. Prices not in "
+"the price list, or changed from it, go to the Marketing Manager first."
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.role,description:sale_flow.role_sales_admin
+msgid "Prepares the quotations and generates the Sales Orders."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__price_approval
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__sale_flow_price_approval
+#: model:sale.flow.step,name:sale_flow.step_price_approval
+msgid "Price Approval"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order_line__sale_flow_price_approved
+msgid "Price Approved"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order_line__sale_flow_price_status
+msgid "Price Check"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_order_line__sale_flow_price_status__listed
+msgid "Price List"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_order_line__sale_flow_price_status
+msgid ""
+"Price List: the price list's price. Not in Price List: the price list has no"
+" rule for this product. Changed: the price or discount differs from the "
+"price list. Approved: this price was approved."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid "Prices approved:"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow__approve_unlisted
+msgid "Prices of products with no rule in the price list need approval too."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid "Prices to approve:"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,name:sale_flow.step_pricing
+msgid "Pricing"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__process
+msgid "Process"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_flow_step__process__po
+msgid "Purchase Order"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/crm_stage.py:0
+msgid "Quotation Sent"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/crm_stage.py:0
+msgid "Quotation in Preparation"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.actions.act_window,help:sale_flow.action_sale_flow_waiting_for_me
+msgid ""
+"Quotations and orders appear here when their next step is yours, or your "
+"role's."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_step__is_approval
+msgid ""
+"Quotations at this step wait for an approval: they show under Pending "
+"Approvals on the Sales Dashboard."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.actions.act_window,name:sale_flow.sale_flow_dashboard_order_action
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_order_view_graph_sale_flow_steps
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_order_view_list_sale_flow_dashboard
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_order_view_pivot_sale_flow_steps
+msgid "Quotations by Step"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_flow_step__process__rfq
+msgid "RFQ"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_dashboard_view
+msgid "RFQ Status: Quotations by Step"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow,name:sale_flow.flow_rfq_to_sale_order
+msgid "RFQ to Sales Order"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_dashboard_view
+msgid "RFQs in CRM: Opportunities by Stage"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,name:sale_flow.step_ready
+msgid "Ready to Send"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__reason
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_reason__reason
+msgid "Reason"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,name:sale_flow.step_rep_check
+msgid "Rep Check"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.transition,name:sale_flow.tr_revise
+msgid "Revise Quotation"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__role_id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_team_role__role_id
+msgid "Role"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__role_ids
+#: model_terms:ir.ui.view,arch_db:sale_flow.view_users_form_sale_flow
+msgid "Roles"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.actions.act_window,help:sale_flow.sale_flow_role_action
+msgid ""
+"Roles say who does each step of a sales flow. Give each role its users and "
+"access rights."
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,name:sale_flow.step_so_approval
+msgid "SO Approval"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.role,name:sale_flow.role_sales_admin
+msgid "Sales Admin"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.actions.act_window,name:sale_flow.sale_flow_dashboard_action
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_dashboard_view
+msgid "Sales Dashboard"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model,name:sale_flow.model_sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_crm_team__sale_flow_id
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__sale_flow_id
+#: model_terms:ir.ui.view,arch_db:sale_flow.crm_team_view_form_sale_flow
+msgid "Sales Flow"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model,name:sale_flow.model_sale_flow_transition
+msgid "Sales Flow Button"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model,name:sale_flow.model_sale_flow_step
+msgid "Sales Flow Step"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.actions.act_window,name:sale_flow.sale_flow_action
+#: model:ir.module.module,shortdesc:base.module_sale_flow
+#: model:ir.ui.menu,name:sale_flow.menu_sale_flow
+msgid "Sales Flows"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.ui.menu,name:sale_flow.menu_sale_flow_config
+msgid "Sales Flows and Roles"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.role,name:sale_flow.role_sales_manager
+msgid "Sales Manager"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model,name:sale_flow.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model,name:sale_flow.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.role,name:sale_flow.role_sales_rep
+msgid "Sales Representative"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_flow_role.py:0
+#: model:ir.model,name:sale_flow.model_sale_flow_role
+msgid "Sales Role"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.actions.act_window,name:sale_flow.sale_flow_role_action
+#: model:ir.model.fields,field_description:sale_flow.field_res_users__sale_flow_role_ids
+#: model:ir.ui.menu,name:sale_flow.menu_sale_flow_role
+#: model_terms:ir.ui.view,arch_db:sale_flow.view_users_form_sale_flow
+msgid "Sales Roles"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__sale_flow_step_id
+#: model:mail.activity.type,name:sale_flow.mail_act_sale_flow_step
+#: model:mail.activity.type,summary:sale_flow.mail_act_sale_flow_step
+#: model_terms:ir.ui.view,arch_db:sale_flow.view_sales_order_filter_sale_flow
+msgid "Sales Step"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model,name:sale_flow.model_sale_flow_log
+msgid "Sales Step History"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model,name:sale_flow.model_sale_flow_reason
+msgid "Sales Step Reason"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.view_order_form_sale_flow
+msgid "Sales Steps"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model,name:sale_flow.model_crm_team
+msgid "Sales Team"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model,name:sale_flow.model_sale_flow_team_role
+msgid "Sales Team Person per Role"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__team_ids
+msgid "Sales Teams"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_res_users__sale_flow_role_ids
+msgid ""
+"Sales roles (Sales > Configuration > Sales Roles). A person can hold "
+"several."
+msgstr ""
+
+#. module: sale_flow
+#: model:mail.template,name:sale_flow.mail_template_po_clarification
+msgid "Sales: Clarification on RFQ or Requirements"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_view_form
+msgid "Salesperson"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_view_form
+msgid "Save the flow with its steps first, then add its buttons."
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.transition,name:sale_flow.tr_price_send_back
+#: model:sale.flow.transition,name:sale_flow.tr_rep_send_back
+#: model:sale.flow.transition,name:sale_flow.tr_so_send_back
+msgid "Send Back"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,activity_summary:sale_flow.step_ready
+msgid "Send the quotation to the customer"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,instructions:sale_flow.step_ready
+msgid "Send the quotation to the customer: the Sales Admin gets a copy."
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,name:sale_flow.step_sent
+msgid "Sent to Customer"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__sequence
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_step__sequence
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__from_step_ids
+msgid "Shown At"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_transition__highlight
+msgid "Shown as a primary button."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_step__fold
+msgid "Shown in the step bar only when the quotation is at this step."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_step__instructions
+#: model:ir.model.fields,help:sale_flow.field_sale_order__sale_flow_step_instructions
+msgid "Shown on the quotation at this step."
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.view_order_form_sale_flow
+msgid ""
+"Some prices aren't in the price list or differ from it (see Price Check on the\n"
+"                    lines). They need approval before the quotation is sent or confirmed."
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_step_view_form
+msgid "Step"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__sale_flow_log_ids
+msgid "Step History"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__sale_flow_step_instructions
+msgid "Step Instructions"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow__step_ids
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_view_form
+msgid "Steps"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.transition,name:sale_flow.tr_submit
+msgid "Submit for Check"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_team_role__team_id
+msgid "Team"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_flow.py:0
+msgid "The Only When filter of %(button)s is invalid: %(error)s"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_transition__salesperson_allowed
+msgid "The Quotation's Salesperson"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_flow.py:0
+msgid "The button %(button)s can only use steps of its own flow."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_flow.py:0
+msgid ""
+"The button %(button)s emails the customer: the email says why, so it doesn't"
+" ask for a reason."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_transition__domain
+msgid "The button is shown only for quotations matching this filter."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_step__is_final
+msgid "The flow ends here: no activity."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_order__sale_flow_transition_ids
+msgid "The flow's buttons the current user can use on this quotation now."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_order__sale_flow_next_user_id
+msgid "The person who does the next step."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_step__allow_send
+msgid "The quotation can be emailed to the customer at this step."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields.selection,name:sale_flow.selection__sale_flow_step__responsible__salesperson
+msgid "The quotation's salesperson"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_transition__salesperson_allowed
+msgid "The quotation's salesperson can use this button."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_transition__ask_reason
+msgid "The reason is posted on the quotation."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_order__sale_flow_waiting_role_id
+msgid "The role that does the next step."
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_role_view_form
+msgid ""
+"The role's users also get these access rights, e.g. Sales / User:\n"
+"                                Own Documents Only or All Documents."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_role__implied_ids
+msgid ""
+"The role's users also get these access rights, e.g. Sales / User: All "
+"Documents."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_crm_team__sale_flow_id
+msgid ""
+"The steps this team's quotations go through. Without a flow, quotations are "
+"confirmed as usual."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_step__role_id
+msgid ""
+"The team's person for this role (Sales Teams > Sales Flow) gets the "
+"activity."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid ""
+"These prices on %(order)s aren't approved: %(products)s. Send the quotation "
+"back to the step where prices are submitted for approval."
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid "This button no longer exists. Reload the page."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_log__to_step_id
+msgid "To"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_order_view_list_sale_flow_dashboard
+msgid "Total"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_reason__transition_id
+msgid "Transition"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model,name:sale_flow.model_res_users
+msgid "User"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__user_ids
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_role_view_form
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_role_view_list
+msgid "Users"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_flow_role__user_count
+msgid "Users Count"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_role__user_ids
+msgid "Users explicitly in this group"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__sale_flow_next_user_id
+msgid "Waiting For"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__sale_flow_waiting_role_id
+msgid "Waiting For Role"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.actions.act_window,name:sale_flow.action_sale_flow_waiting_for_me
+#: model:ir.ui.menu,name:sale_flow.menu_sale_flow_waiting_for_me
+#: model_terms:ir.ui.view,arch_db:sale_flow.view_sales_order_filter_sale_flow
+msgid "Waiting for Me"
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,instructions:sale_flow.step_po_clarify
+msgid ""
+"Waiting for the customer's clarification. Go Signal once it is clear, or "
+"Revise Quotation."
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_transition_view_form
+msgid "What It Does"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_role_view_form
+msgid "What people with this role do"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_role__description
+msgid "What people with this role do."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_step__activity_summary
+msgid "What the person is asked to do, e.g. 'Prepare the quotation'."
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_step_view_form
+msgid "What to do at this step, shown on the quotation"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_step__lead_stage_id
+msgid ""
+"When a quotation reaches this step, its opportunity (CRM) moves to this "
+"stage."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_transition__price_approval_step_id
+msgid ""
+"When some prices aren't in the price list or differ from it, the quotation "
+"goes to this step instead."
+msgstr ""
+
+#. module: sale_flow
+#: model:sale.flow.step,instructions:sale_flow.step_sent
+msgid ""
+"When the customer's PO arrives, enter its number in Customer Reference and "
+"attach it on the Sales Steps tab, then PO Received."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_step__send_step_id
+msgid ""
+"When the quotation is emailed to the customer at this step, it moves to this"
+" step."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow__cc_role_ids
+msgid ""
+"When the quotation is emailed to the customer, the team's people with these "
+"roles get a copy."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_step__process
+msgid ""
+"Where quotations at this step show on the Sales Dashboard: RFQ Status or PO "
+"Pipeline."
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_transition_view_form
+msgid "Who Can Use It"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_crm_team__sale_flow_role_user_ids
+msgid "Who does each role's steps for this team's quotations."
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.crm_team_view_form_sale_flow
+msgid ""
+"Who does each role's steps for this team's quotations. Steps done by\n"
+"                        the salesperson go to the quotation's salesperson."
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,help:sale_flow.field_sale_flow_step__responsible
+msgid "Who gets the activity at this step and appears in Waiting For."
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_reason_view_form
+msgid "Why? What needs to change?"
+msgstr ""
+
+#. module: sale_flow
+#: model:ir.model.fields,field_description:sale_flow.field_sale_order__sale_flow_transition_ids
+msgid "Your Buttons"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_role_view_form
+msgid "e.g. Credit Controller"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_step_view_form
+msgid "e.g. Prepare the quotation"
+msgstr ""
+
+#. module: sale_flow
+#: model_terms:ir.ui.view,arch_db:sale_flow.sale_flow_view_form
+msgid "e.g. RFQ to Sales Order"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_order.py:0
+msgid "no"
+msgstr ""
+
+#. module: sale_flow
+#. odoo-python
+#: code:addons/sale_flow/models/sale_flow.py:0
+msgid "the quotation's salesperson"
+msgstr ""

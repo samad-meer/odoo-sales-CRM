@@ -1,24 +1,26 @@
-"""Demo data for a local sedres_dev database: users for the four roles, chemical
-products, a price list and quotations waiting at different steps.
+"""Demo data for a local sales_dev database: users for the four roles of the starting
+flow, chemical products, a price list and quotations waiting at different steps.
 
-Run once, after installing sedres_sales:
+Run once, after installing sale_flow:
 
-    python odoo-bin shell -c odoo.conf -d sedres_dev --no-http < scripts/demo_data.py
+    python odoo-bin shell -c odoo.conf -d sales_dev --no-http < scripts/demo_data.py
 
 Every demo user's password is DEMO_PASSWORD. For a local test database only.
 """
 from odoo import Command
 
-DEMO_PASSWORD = 'Sedres2026!'
+DEMO_PASSWORD = 'Demo2026!'
+# The demo records' external ids: not an add-on, so that updating one leaves them alone.
+DEMO = 'sales_demo'
 
 ref = env.ref  # noqa: F821  (env is given by odoo-bin shell)
-if ref('sedres_sales.demo_rep_khalid', raise_if_not_found=False):
+if ref(f'{DEMO}.rep_khalid', raise_if_not_found=False):
     raise SystemExit("Demo data is already in this database.")
 
 
 def xmlid(record, name):
     env['ir.model.data'].create({  # noqa: F821
-        'module': 'sedres_sales', 'name': name, 'model': record._name,
+        'module': DEMO, 'name': name, 'model': record._name,
         'res_id': record.id, 'noupdate': True,
     })
     return record
@@ -47,16 +49,16 @@ for key, name, login, role in [
         'name': name,
         'login': login,
         'password': DEMO_PASSWORD,
-        'email': f'{login}@sedres-demo.example',
+        'email': f'{login}@sales-demo.example',
         'group_ids': [Command.set([ref('base.group_user').id])],
-    }), f'demo_{key}')
-    users[key].sedres_role_ids = ref(f'sedres_sales.{role}')
+    }), key)
+    users[key].sale_flow_role_ids = ref(f'sale_flow.{role}')
 
 team = ref('sales_team.team_sales_department')
 team.write({
-    'sedres_flow_id': ref('sedres_sales.flow_sedres').id,
-    'sedres_role_user_ids': [
-        Command.create({'role_id': ref(f'sedres_sales.{role}').id, 'user_id': users[key].id})
+    'sale_flow_id': ref('sale_flow.flow_rfq_to_sale_order').id,
+    'sale_flow_role_user_ids': [
+        Command.create({'role_id': ref(f'sale_flow.{role}').id, 'user_id': users[key].id})
         for role, key in [
             ('role_sales_admin', 'admin_noura'),
             ('role_marketing_manager', 'marketing_faisal'),
@@ -83,7 +85,7 @@ for code, name, price in [
     })
 
 pricelist = xmlid(env['product.pricelist'].create({  # noqa: F821
-    'name': "Sedres Price List 2026",
+    'name': "Price List 2026",
     'currency_id': sar.id,
     'item_ids': [
         Command.create({
@@ -96,7 +98,7 @@ pricelist = xmlid(env['product.pricelist'].create({  # noqa: F821
         ]
         # GLY-99-250 is not in the price list: it needs the Marketing Manager.
     ],
-}), 'demo_pricelist_2026')
+}), 'pricelist_2026')
 
 Partner = env['res.partner']  # noqa: F821
 customers = [
@@ -128,8 +130,8 @@ def quotation(customer, rep, lines, origin):
 
 def press(order, user, button):
     order.with_user(user).with_context(
-        sedres_transition_id=ref(f'sedres_sales.{button}').id,
-    ).action_sedres_transition()
+        sale_flow_transition_id=ref(f'sale_flow.{button}').id,
+    ).action_sale_flow_transition()
 
 
 def mark_sent(order, rep):

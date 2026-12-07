@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The CRM pipeline of the starting flow: New RFQ, Quotation in Preparation,
+         Quotation Sent, PO Received, Won. Admins change stages in CRM > Configuration >
+         Stages, and which step moves an opportunity in each flow step's Opportunity Stage.
+         noupdate: their changes are kept when the module is updated. -->
+    <data noupdate="1">
+        <record id="crm_stage_po_received" model="crm.stage">
+            <field name="name">PO Received</field>
+            <field name="sequence">4</field>
+        </record>
+        <!-- Renames the standard stages New, Qualified and Proposition, and sets the
+             stage of each step of the starting flow. Runs on install only. -->
+        <function model="crm.stage" name="_sale_flow_setup_stages"/>
+    </data>
+</odoo>

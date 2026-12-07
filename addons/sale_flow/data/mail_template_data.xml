@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Text in [brackets] is for the sender to fill in. noupdate: edits made in the
+         database are kept. -->
+    <data noupdate="1">
+
+        <!-- The starting flow's "Ask Customer to Clarify": the salesperson asks about
+             differences between the quotation and the customer's RFQ or PO. -->
+        <record id="mail_template_po_clarification" model="mail.template">
+            <field name="name">Sales: Clarification on RFQ or Requirements</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="subject">Clarification on your {{ ('PO ' + object.client_order_ref) if object.client_order_ref else 'RFQ' }} (our quotation {{ object.name }})</field>
+            <field name="email_from">{{ (object.user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="description">Asks the customer to clarify their RFQ or PO</field>
+            <field name="email_layout_xmlid">mail.mail_notification_layout_with_responsible_signature</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.partner_id.name or ''">Customer</t>,
+        <br/><br/>
+        <t t-if="object.client_order_ref">
+            Thank you for your purchase order <strong t-out="object.client_order_ref or ''">PO-123</strong>.
+            Before we process it, please clarify the following differences from our quotation
+            <strong t-out="object.name or ''">S00012</strong>:
+        </t>
+        <t t-else="">
+            Thank you for your request for quotation. To prepare our quotation
+            <strong t-out="object.name or ''">S00012</strong>, please clarify the following:
+        </t>
+        <br/><br/>
+        <ul>
+            <li>[item, quantity, specification, packing, delivery or payment terms]</li>
+        </ul>
+        <br/>
+        Best regards,
+    </p>
+</div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

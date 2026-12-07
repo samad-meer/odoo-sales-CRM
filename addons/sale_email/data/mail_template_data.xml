@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Templates of our email types (Sales > Configuration > Outgoing Email Types). The
+         template of Clarification on RFQ or Requirements is in the sale_flow add-on.
+         Text in [brackets] is for the sender to fill in. Templates to colleagues are
+         "(internal)": they have no customer recipient and are sent as internal notes
+         with Send Sales Email. noupdate: edits made in the database are kept. -->
+    <data noupdate="1">
+
+        <!-- ============ To the customer, from a quotation ============ -->
+
+        <!-- Follow-up for Quotation, with the quotation attached. -->
+        <record id="mail_template_quotation_followup" model="mail.template">
+            <field name="name">Sales: Follow-up for Quotation</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="subject">Follow-up on our quotation {{ object.name }}</field>
+            <field name="email_from">{{ (object.user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="description">Follows up a quotation sent to the customer</field>
+            <field name="email_layout_xmlid">mail.mail_notification_layout_with_responsible_signature</field>
+            <field name="report_template_ids" eval="[Command.link(ref('sale.action_report_saleorder'))]"/>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.partner_id.name or ''">Customer</t>,
+        <br/><br/>
+        We would like to follow up on our quotation <strong t-out="object.name or ''">S00012</strong>
+        of <t t-out="format_amount(object.amount_total, object.currency_id) or ''">SAR 10,000.00</t>,
+        attached again for your convenience.
+        <t t-if="object.validity_date">It is valid until <t t-out="format_date(object.validity_date) or ''">12/31/2026</t>.</t>
+        <br/><br/>
+        Please let us know if you have any questions, or send us your purchase order when you are ready.
+        <br/><br/>
+        Best regards,
+    </p>
+</div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- ============ To the customer, from the customer ============ -->
+
+        <record id="mail_template_meeting_request" model="mail.template">
+            <field name="name">Sales: Meeting Request</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="subject">Meeting request: {{ user.company_id.name }} and {{ object.commercial_partner_id.name }}</field>
+            <field name="description">Asks the customer for a meeting at their office or ours</field>
+            <field name="email_layout_xmlid">mail.mail_notification_light</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.name or ''">Customer</t>,
+        <br/><br/>
+        We would like to meet you to [present our products / review your requirements / discuss our cooperation].
+        <br/><br/>
+        Would [proposed date and time] at [your office / our office] suit you? If not, please suggest a time that is convenient for you.
+        <br/><br/>
+        Best regards,
+        <br/>
+        <t t-out="user.name or ''">Sales Representative</t>
+    </p>
+</div>
+            </field>
+            <field name="lang">{{ object.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_appointment_request" model="mail.template">
+            <field name="name">Sales: Request for Appointment</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="subject">Request for an appointment</field>
+            <field name="description">Asks the customer for an appointment, e.g. a visit</field>
+            <field name="email_layout_xmlid">mail.mail_notification_light</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.name or ''">Customer</t>,
+        <br/><br/>
+        I would like to request an appointment to visit you on [proposed date and time] to [purpose of the visit].
+        <br/><br/>
+        Please confirm whether this suits you, or let me know a better time.
+        <br/><br/>
+        Best regards,
+        <br/>
+        <t t-out="user.name or ''">Sales Representative</t>
+    </p>
+</div>
+            </field>
+            <field name="lang">{{ object.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_online_meeting" model="mail.template">
+            <field name="name">Sales: Meeting Request (Online)</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="subject">Online meeting request: {{ user.company_id.name }} and {{ object.commercial_partner_id.name }}</field>
+            <field name="description">Invites the customer to an online meeting</field>
+            <field name="email_layout_xmlid">mail.mail_notification_light</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.name or ''">Customer</t>,
+        <br/><br/>
+        We would like to invite you to an online meeting to [purpose of the meeting].
+        <br/><br/>
+        Date and time: [date and time]<br/>
+        Link: [meeting link]
+        <br/><br/>
+        Please let us know if this time suits you.
+        <br/><br/>
+        Best regards,
+        <br/>
+        <t t-out="user.name or ''">Sales Representative</t>
+    </p>
+</div>
+            </field>
+            <field name="lang">{{ object.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_email_followup" model="mail.template">
+            <field name="name">Sales: Follow-up on Email Response</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="subject">Following up on our email</field>
+            <field name="description">Reminds the customer of an email we are waiting for an answer to</field>
+            <field name="email_layout_xmlid">mail.mail_notification_light</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.name or ''">Customer</t>,
+        <br/><br/>
+        I am following up on my email of [date] about [subject]. We have not received your response yet.
+        <br/><br/>
+        Could you please let us know [what we need from the customer]?
+        <br/><br/>
+        Best regards,
+        <br/>
+        <t t-out="user.name or ''">Sales Representative</t>
+    </p>
+</div>
+            </field>
+            <field name="lang">{{ object.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- ============ To the customer, from an invoice ============ -->
+
+        <record id="mail_template_collection_followup" model="mail.template">
+            <field name="name">Sales: Follow-up on Collection</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="subject">Payment reminder: invoice {{ object.name }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="description">Reminds the customer of an unpaid invoice, with the invoice attached</field>
+            <field name="email_layout_xmlid">mail.mail_notification_light</field>
+            <field name="report_template_ids" eval="[Command.link(ref('account.account_invoices'))]"/>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.partner_id.name or ''">Customer</t>,
+        <br/><br/>
+        Our records show that invoice <strong t-out="object.name or ''">INV/2026/00012</strong>
+        <t t-if="object.invoice_date_due">, due on <t t-out="format_date(object.invoice_date_due) or ''">12/31/2026</t>,</t>
+        has an amount due of <strong t-out="format_amount(object.amount_residual, object.currency_id) or ''">SAR 10,000.00</strong>.
+        The invoice is attached.
+        <br/><br/>
+        We would appreciate your payment at your earliest convenience. If you have already paid, please send us the payment details and disregard this reminder.
+        <br/><br/>
+        Best regards,
+        <br/>
+        <t t-out="user.name or ''">Sales Representative</t>
+    </p>
+</div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- ============ To colleagues (internal notes) ============ -->
+
+        <record id="mail_template_visit_report" model="mail.template">
+            <field name="name">Sales (internal): Visit/Call Report</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">Visit/Call report: {{ object.commercial_partner_id.name }}</field>
+            <field name="description">Internal: reports a customer visit or call to the Sales Manager</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Visit/Call report for <strong t-out="object.commercial_partner_id.name or ''">Customer</strong>.</p>
+    <ul>
+        <li>Date: [date]</li>
+        <li>Visit or call: [visit / call]</li>
+        <li>Met with: [names and positions]</li>
+        <li>Discussed: [products, prices, issues]</li>
+        <li>Opportunities: [products and quantities]</li>
+        <li>Next steps: [actions and dates]</li>
+    </ul>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_po_processing" model="mail.template">
+            <field name="name">Sales (internal): PO for Processing</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">PO for processing: {{ object.client_order_ref or '' }} ({{ object.name }}, {{ object.partner_id.name }})</field>
+            <field name="description">Internal: the salesman sends the checked customer PO to the Sales Admin</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>
+        Please process the customer's PO <strong t-out="object.client_order_ref or ''">PO-123</strong>
+        for <t t-out="object.partner_id.name or ''">Customer</t>. I checked it against quotation
+        <strong t-out="object.name or ''">S00012</strong>
+        (<t t-out="format_amount(object.amount_total, object.currency_id) or ''">SAR 10,000.00</t>).
+    </p>
+    <p>[Notes: delivery date, delivery address, special instructions]</p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_so_inquiry" model="mail.template">
+            <field name="name">Sales (internal): Inquiry on SO</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">Inquiry on {{ object.name }} ({{ object.partner_id.name }})</field>
+            <field name="description">Internal: asks the Sales Admin about a sales order</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>
+        About <strong t-out="object.name or ''">S00012</strong> for <t t-out="object.partner_id.name or ''">Customer</t>
+        <t t-if="object.client_order_ref">(PO <t t-out="object.client_order_ref or ''">PO-123</t>)</t>:
+    </p>
+    <p>[Your question: status, quantities, prices, documents]</p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_delivery_inquiry" model="mail.template">
+            <field name="name">Sales (internal): Inquiry on Delivery</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">Delivery of {{ object.name }} ({{ object.partner_id.name }})</field>
+            <field name="description">Internal: asks about the delivery of a sales order</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>
+        When will <strong t-out="object.name or ''">S00012</strong> for <t t-out="object.partner_id.name or ''">Customer</t>
+        <t t-if="object.client_order_ref">(PO <t t-out="object.client_order_ref or ''">PO-123</t>)</t> be delivered?
+    </p>
+    <p>[Details: the customer's requested date, partial delivery, delivery address]</p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_pricing_request" model="mail.template">
+            <field name="name">Sales (internal): Request for Pricing</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">Pricing for {{ object.name }} ({{ object.partner_id.name }})</field>
+            <field name="description">Internal: asks the Marketing Manager for prices</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Please give the prices for quotation <strong t-out="object.name or ''">S00012</strong> for <t t-out="object.partner_id.name or ''">Customer</t>:</p>
+    <ul>
+        <t t-foreach="object.order_line" t-as="line">
+            <li t-if="line.product_id and not line.display_type">
+                <t t-out="line.product_id.display_name or ''">[CODE] Product</t>:
+                <t t-out="line.product_uom_qty or ''">10</t> <t t-out="line.product_uom_id.name or ''">Units</t>
+            </li>
+        </t>
+    </ul>
+    <p>[Notes: target price, competitor price, quantity per year]</p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_ordering_request" model="mail.template">
+            <field name="name">Sales (internal): Request for Ordering</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">Please order the items of {{ object.name }} ({{ object.partner_id.name }})</field>
+            <field name="description">Internal: asks to order the items of a sales order</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Please order these items for <strong t-out="object.name or ''">S00012</strong> (<t t-out="object.partner_id.name or ''">Customer</t>):</p>
+    <ul>
+        <t t-foreach="object.order_line" t-as="line">
+            <li t-if="line.product_id and not line.display_type">
+                <t t-out="line.product_id.display_name or ''">[CODE] Product</t>:
+                <t t-out="line.product_uom_qty or ''">10</t> <t t-out="line.product_uom_id.name or ''">Units</t>
+            </li>
+        </t>
+    </ul>
+    <p>[Required by: date]</p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_cn_request" model="mail.template">
+            <field name="name">Sales (internal): Request for CN</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">Credit note request: {{ object.name }} ({{ object.partner_id.name }})</field>
+            <field name="description">Internal: asks for a credit note on an invoice</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>
+        Please approve a credit note on invoice <strong t-out="object.name or ''">INV/2026/00012</strong>
+        for <t t-out="object.partner_id.name or ''">Customer</t>
+        (<t t-out="format_amount(object.amount_total, object.currency_id) or ''">SAR 10,000.00</t>).
+    </p>
+    <ul>
+        <li>Amount or items: [amount, or items and quantities]</li>
+        <li>Reason: [returned goods, price difference, damaged material]</li>
+    </ul>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_send_rfq" model="mail.template">
+            <field name="name">Sales (internal): Sending RFQ</field>
+            <field name="model_id" ref="model_sale_email"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">RFQ from {{ object.partner_id.name or object.email_from }}: {{ object.name }}</field>
+            <field name="description">Internal: sends a customer's RFQ to the Sales Admin to prepare the quotation</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>
+        Please prepare the quotation for this RFQ from <strong t-out="object.partner_id.name or object.email_from or ''">Customer</strong>.
+        Item codes: [item codes to offer]
+    </p>
+    <hr/>
+    <div t-out="object.body or ''">The customer's email</div>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_complaint_submission" model="mail.template">
+            <field name="name">Sales (internal): Submission of Product Complaint</field>
+            <field name="model_id" ref="model_sale_email"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">Product complaint from {{ object.partner_id.name or object.email_from }}: {{ object.name }}</field>
+            <field name="description">Internal: submits a customer's product complaint</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>Product complaint from <strong t-out="object.partner_id.name or object.email_from or ''">Customer</strong>.</p>
+    <ul>
+        <li t-if="object.order_id">Order: <t t-out="object.order_id.name or ''">S00012</t></li>
+        <li>Product and batch: [product, batch number]</li>
+        <li>Problem: [description]</li>
+        <li>Quantity concerned: [quantity]</li>
+        <li>What the customer asks: [replacement, credit note, investigation]</li>
+    </ul>
+    <hr/>
+    <div t-out="object.body or ''">The customer's email</div>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record id="mail_template_inquiry_submission" model="mail.template">
+            <field name="name">Sales (internal): Submission of Product Inquiry</field>
+            <field name="model_id" ref="model_sale_email"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">Product inquiry from {{ object.partner_id.name or object.email_from }}: {{ object.name }}</field>
+            <field name="description">Internal: passes a customer's product inquiry on for an answer</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>
+        Please help answer this product inquiry from
+        <strong t-out="object.partner_id.name or object.email_from or ''">Customer</strong>: [the question in short]
+    </p>
+    <hr/>
+    <div t-out="object.body or ''">The customer's email</div>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

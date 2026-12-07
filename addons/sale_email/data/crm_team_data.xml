@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The main sales team's unsorted customer emails go to the Sales Admin. noupdate:
+         changing it is not undone by an update of this module. -->
+    <data noupdate="1">
+        <record id="sales_team.team_sales_department" model="crm.team">
+            <field name="sale_email_role_id" ref="sale_flow.role_sales_admin"/>
+        </record>
+    </data>
+</odoo>

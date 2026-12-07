@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="web_language_switch.LanguageSwitch">
+        <button t-if="this.other" type="button" class="o_nav_entry o_language_switch px-2"
+                t-att-lang="this.htmlLang(this.other.code)"
+                title="Change the language" t-on-click="() => this.switchTo(this.other.code)">
+            <t t-out="this.other.label"/>
+        </button>
+        <Dropdown t-elif="this.others.length > 1">
+            <button type="button" class="o_nav_entry o_language_switch px-2" title="Change the language">
+                <t t-out="this.current ? this.current.label : ''"/>
+            </button>
+            <t t-set-slot="content">
+                <t t-foreach="this.others" t-as="language" t-key="language.code">
+                    <DropdownItem
+                        attrs="{ lang: this.htmlLang(language.code), 'data-language': language.code }"
+                        onSelected="() => this.switchTo(language.code)"
+                    >
+                        <t t-out="language.label"/>
+                    </DropdownItem>
+                </t>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

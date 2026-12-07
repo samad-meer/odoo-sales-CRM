@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_email_send_view_form" model="ir.ui.view">
+        <field name="name">sale.email.send.form</field>
+        <field name="model">sale.email.send</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="res_model" invisible="1"/>
+                <field name="res_ids" invisible="1"/>
+                <field name="record_count" invisible="1"/>
+                <field name="send_to" invisible="1"/>
+                <group>
+                    <field name="type_id" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="type_description" nolabel="1" colspan="2" class="text-muted" invisible="not type_id"/>
+                </group>
+                <div class="text-muted mb-3" invisible="send_to != 'customer'">
+                    The email window opens with the template, addressed to the customer<span invisible="record_count &lt; 2">s</span>.
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="send_to != 'colleagues' or record_count &lt; 2">
+                    Emails to colleagues are sent from one record at a time.
+                </div>
+                <group invisible="send_to != 'colleagues' or record_count != 1">
+                    <field name="user_ids" widget="many2many_tags_avatar" options="{'no_create': True}"
+                           placeholder="Who gets the email"/>
+                    <field name="subject"/>
+                </group>
+                <div invisible="send_to != 'colleagues' or record_count != 1">
+                    <field name="body" class="oe-bordered-editor"/>
+                    <field name="attachment_ids" widget="many2many_binary"/>
+                    <div class="text-muted">An internal note: the customer doesn't see it.</div>
+                </div>
+                <footer>
+                    <button name="action_write" type="object" string="Write Email" class="btn-primary"
+                            invisible="send_to != 'customer'" data-hotkey="q"/>
+                    <button name="action_send" type="object" string="Send" class="btn-primary"
+                            invisible="send_to != 'colleagues' or record_count != 1" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- In the Actions menu of quotations, customers, invoices and customer emails. -->
+    <record id="action_server_send_sale_email_sale" model="ir.actions.server">
+        <field name="name">Send Sales Email</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="group_ids" eval="[Command.link(ref('sales_team.group_sale_salesman'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_send_sale_email()</field>
+    </record>
+    <record id="action_server_send_sale_email_partner" model="ir.actions.server">
+        <field name="name">Send Sales Email</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">form,list,kanban</field>
+        <field name="group_ids" eval="[Command.link(ref('sales_team.group_sale_salesman'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_send_sale_email()</field>
+    </record>
+    <record id="action_server_send_sale_email_invoice" model="ir.actions.server">
+        <field name="name">Send Sales Email</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="group_ids" eval="[Command.link(ref('sales_team.group_sale_salesman'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_send_sale_email()</field>
+    </record>
+</odoo>

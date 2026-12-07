@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_sale_email_type_user,Users read the email types,sale.email.type,base.group_user,r,
+access_sale_email_type_manager,Sales administrators manage the email types,sale.email.type,sales_team.group_sale_manager,crud,
+access_sale_email_personal,"Customer emails of the user, their customers and quotations, or not assigned",sale.email,sales_team.group_sale_salesman,cru,"['|', '|', '|', ('user_id', '=', user.id), ('user_id', '=', False), ('order_id.user_id', '=', user.id), ('partner_id.commercial_partner_id.user_id', '=', user.id)]"
+access_sale_email_all,All customer emails,sale.email,sales_team.group_sale_salesman_all_leads,cru,
+access_sale_email_manager,Sales administrators delete customer emails,sale.email,sales_team.group_sale_manager,crud,
+access_sale_email_company,Customer emails of the allowed companies,sale.email,,crud,"[('company_id', 'in', company_ids)]"
+access_sale_email_send,Sales users send sales emails,sale.email.send,sales_team.group_sale_salesman,crud,

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- A customer email to handle. Assigning the email to someone else moves it. -->
+        <record id="mail_act_sale_email" model="mail.activity.type">
+            <field name="name">Customer Email</field>
+            <field name="summary">Customer Email</field>
+            <field name="res_model">sale.email</field>
+        </record>
+        <!-- An RFQ's opportunity: its quotation is to be made. Done when it is made. -->
+        <record id="mail_act_sale_email_rfq" model="mail.activity.type">
+            <field name="name">Request for Quotation</field>
+            <field name="summary">Request for Quotation</field>
+            <field name="res_model">crm.lead</field>
+        </record>
+    </data>
+</odoo>

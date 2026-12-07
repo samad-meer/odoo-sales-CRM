@@ -3,8 +3,10 @@
 ;
 ; The Odoo 20 Community source is shared with the rental project, so it is not
 ; downloaded twice. Change the first path if Odoo lives somewhere else.
-addons_path = F:\samad\rental-mangement-odoo\odoo\addons,F:\samad\sedres-sales-odoo\addons
-data_dir = F:\samad\sedres-sales-odoo\data
+; "addons" and "data" are this repository's folders: run Odoo from its root, or
+; write their full paths.
+addons_path = F:\samad\rental-mangement-odoo\odoo\addons,addons
+data_dir = data
 db_host = localhost
 db_port = 5432
 db_user = odoo
@@ -15,9 +17,9 @@ db_password = CHANGE_ME
 db_template = template1
 ; Only this project's databases. Without db_name, Odoo runs the scheduled jobs
 ; of every database on this PostgreSQL server, other projects' too.
-; Commands that pass -d (tests on sedres_test) still work: -d replaces it.
-db_name = sedres_dev
-dbfilter = ^sedres_dev$
+; Commands that pass -d (tests on sales_test) still work: -d replaces it.
+db_name = sales_dev
+dbfilter = ^sales_dev$
 ; Odoo's master password, for creating, copying and deleting databases
 admin_passwd = CHANGE_ME
 ; The folder of wkhtmltopdf 0.12.6 (with patched qt), which makes the PDF

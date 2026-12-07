@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- The next step of a quotation or order. Moving a step marks the
+             previous one done, so only activities of this type are touched. -->
+        <record id="mail_act_sale_flow_step" model="mail.activity.type">
+            <field name="name">Sales Step</field>
+            <field name="summary">Sales Step</field>
+            <field name="res_model">sale.order</field>
+        </record>
+    </data>
+</odoo>

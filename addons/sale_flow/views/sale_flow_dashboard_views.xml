@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The Sales Dashboard (Sales > Dashboard): a standard Odoo board with the RFQ
+         status, the pending approvals and the PO pipeline. It reads the steps' Process
+         and Approval (Sales > Configuration > Sales Flows). Each user can rearrange,
+         fold or close its panels for themselves. -->
+
+    <record id="sale_order_view_graph_sale_flow_steps" model="ir.ui.view">
+        <field name="name">sale.order.graph.sale.flow.steps</field>
+        <field name="model">sale.order</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <graph string="Quotations by Step" type="bar">
+                <field name="sale_flow_step_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="sale_order_view_pivot_sale_flow_steps" model="ir.ui.view">
+        <field name="name">sale.order.pivot.sale.flow.steps</field>
+        <field name="model">sale.order</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <pivot string="Quotations by Step">
+                <field name="sale_flow_step_id" type="row"/>
+                <field name="user_id" type="col"/>
+                <field name="amount_untaxed" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sale_order_view_list_sale_flow_dashboard" model="ir.ui.view">
+        <field name="name">sale.order.list.sale.flow.dashboard</field>
+        <field name="model">sale.order</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list string="Quotations by Step" create="0">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="sale_flow_step_id" widget="badge"/>
+                <field name="sale_flow_next_user_id" widget="many2one_avatar_user"/>
+                <field name="date_order"/>
+                <field name="amount_total" sum="Total" widget="monetary"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_flow_dashboard_order_action" model="ir.actions.act_window">
+        <field name="name">Quotations by Step</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">graph,list,pivot,form</field>
+        <field name="domain">[('sale_flow_step_id', '!=', False), ('state', '!=', 'cancel')]</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'sequence': 1, 'view_mode': 'graph', 'view_id': ref('sale_order_view_graph_sale_flow_steps')}),
+            Command.create({'sequence': 2, 'view_mode': 'list', 'view_id': ref('sale_order_view_list_sale_flow_dashboard')}),
+            Command.create({'sequence': 3, 'view_mode': 'pivot', 'view_id': ref('sale_order_view_pivot_sale_flow_steps')})]"/>
+    </record>
+
+    <record id="crm_lead_view_graph_sale_flow_stages" model="ir.ui.view">
+        <field name="name">crm.lead.graph.sale.flow.stages</field>
+        <field name="model">crm.lead</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <graph string="Opportunities by Stage" type="bar">
+                <field name="stage_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="sale_flow_dashboard_lead_action" model="ir.actions.act_window">
+        <field name="name">Opportunities by Stage</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">graph,list,form</field>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'sequence': 1, 'view_mode': 'graph', 'view_id': ref('crm_lead_view_graph_sale_flow_stages')})]"/>
+    </record>
+
+    <!-- A panel's domain replaces its action's domain: each panel has the whole filter.
+         One column: a board's charts are at least 1200px wide, so two columns scroll.
+         Each user can change the layout for themselves (Change Layout). -->
+    <record id="sale_flow_dashboard_view" model="ir.ui.view">
+        <field name="name">Sales Dashboard</field>
+        <field name="model">board.board</field>
+        <field name="arch" type="xml">
+            <form string="Sales Dashboard">
+                <board style="1">
+                    <column>
+                        <action name="%(sale_flow_dashboard_lead_action)d" view_mode="graph"
+                                string="RFQs in CRM: Opportunities by Stage"
+                                domain="[('type', '=', 'opportunity')]"/>
+                        <action name="%(sale_flow_dashboard_order_action)d" view_mode="graph"
+                                string="RFQ Status: Quotations by Step"
+                                domain="[('state', '!=', 'cancel'), ('sale_flow_step_id.process', '=', 'rfq')]"/>
+                        <action name="%(sale_flow_dashboard_order_action)d" view_mode="list"
+                                string="Pending Approvals"
+                                domain="[('state', '!=', 'cancel'), ('sale_flow_step_id.is_approval', '=', True)]"/>
+                        <action name="%(sale_flow_dashboard_order_action)d" view_mode="graph"
+                                string="PO Pipeline: Orders by Step"
+                                domain="[('state', '!=', 'cancel'), ('sale_flow_step_id.process', '=', 'po')]"/>
+                    </column>
+                </board>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_flow_dashboard_action" model="ir.actions.act_window">
+        <field name="name">Sales Dashboard</field>
+        <field name="res_model">board.board</field>
+        <field name="view_mode">form</field>
+        <field name="usage">menu</field>
+        <field name="view_id" ref="sale_flow_dashboard_view"/>
+        <field name="context">{'disable_toolbar': True}</field>
+    </record>
+</odoo>

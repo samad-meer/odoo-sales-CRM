@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_team_view_form_sale_flow" model="ir.ui.view">
+        <field name="name">crm.team.form.sale.flow</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sales_team.crm_team_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Sales Flow" name="sale_flow">
+                    <group>
+                        <field name="sale_flow_id"/>
+                    </group>
+                    <div class="text-muted mb-2" invisible="not sale_flow_id">
+                        Who does each role's steps for this team's quotations. Steps done by
+                        the salesperson go to the quotation's salesperson.
+                    </div>
+                    <field name="sale_flow_role_user_ids" invisible="not sale_flow_id">
+                        <list editable="bottom">
+                            <field name="role_id" options="{'no_create': True}"/>
+                            <field name="role_group_id" column_invisible="1"/>
+                            <field name="user_id" widget="many2one_avatar_user" options="{'no_create': True}"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

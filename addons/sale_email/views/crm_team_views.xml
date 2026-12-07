@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- On the Sales Flow tab of the sales team, added by the sale_flow add-on. -->
+    <record id="crm_team_view_form_sale_email" model="ir.ui.view">
+        <field name="name">crm.team.form.sale.email</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sale_flow.crm_team_view_form_sale_flow"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sale_flow']" position="inside">
+                <group string="Customer Emails" name="sale_email">
+                    <label for="sale_email_alias_name" string="Address"/>
+                    <div class="d-flex align-items-baseline">
+                        <field name="sale_email_alias_name" placeholder="e.g. sales" class="oe_inline"/>
+                        <span invisible="not sale_email_alias_domain">@<field name="sale_email_alias_domain" class="oe_inline"/></span>
+                    </div>
+                    <field name="sale_email_role_id" options="{'no_create': True}"/>
+                </group>
+                <div class="text-muted">
+                    Emails customers send to this address become the team's customer emails
+                    (Sales > Emails). Without an email domain (Settings > General Settings >
+                    Emails), an incoming mail server can create them instead.
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

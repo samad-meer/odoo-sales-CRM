@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_sale_email_root"
+              name="Emails"
+              parent="sale.sale_menu_root"
+              groups="sales_team.group_sale_salesman"
+              sequence="15">
+        <menuitem id="menu_sale_email_customer" action="sale_email_action" sequence="10"/>
+        <menuitem id="menu_sale_email_sent" action="sale_email_sent_action" sequence="20"/>
+    </menuitem>
+
+    <!-- Under Sales > Configuration > Sales Flows and Roles, after the flows and roles. -->
+    <menuitem id="menu_sale_email_type_in" action="sale_email_type_in_action"
+              parent="sale_flow.menu_sale_flow_config" sequence="30"/>
+    <menuitem id="menu_sale_email_type_out" action="sale_email_type_out_action"
+              parent="sale_flow.menu_sale_flow_config" sequence="40"/>
+</odoo>

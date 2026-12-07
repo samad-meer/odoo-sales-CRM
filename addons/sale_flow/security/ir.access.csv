@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_sale_flow_role_user,Users read the sales roles,sale.flow.role,base.group_user,r,
+access_sale_flow_role_admin,Access rights administrators manage the sales roles,sale.flow.role,base.group_erp_manager,crud,
+access_sale_flow_user,Users read the sales flows,sale.flow,base.group_user,r,
+access_sale_flow_manager,Sales administrators manage the sales flows,sale.flow,sales_team.group_sale_manager,crud,
+access_sale_flow_step_user,Users read the sales flow steps,sale.flow.step,base.group_user,r,
+access_sale_flow_step_manager,Sales administrators manage the sales flow steps,sale.flow.step,sales_team.group_sale_manager,crud,
+access_sale_flow_transition_user,Users read the sales flow buttons,sale.flow.transition,base.group_user,r,
+access_sale_flow_transition_manager,Sales administrators manage the sales flow buttons,sale.flow.transition,sales_team.group_sale_manager,crud,
+access_sale_flow_team_role_user,Users read who does each role in a team,sale.flow.team.role,base.group_user,r,
+access_sale_flow_team_role_manager,Sales administrators set who does each role in a team,sale.flow.team.role,sales_team.group_sale_manager,crud,
+access_sale_flow_log_read,Step history of the quotations the user can read,sale.flow.log,base.group_user,r,"[('order_id', 'access', 'read')]"
+access_sale_flow_reason,Users give the reason of a step,sale.flow.reason,base.group_user,crud,

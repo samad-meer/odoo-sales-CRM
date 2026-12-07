@@ -1,0 +1,93 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_language_switch
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 20:37+0000\n"
+"PO-Revision-Date: 2026-12-07 20:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: web_language_switch
+#: model:ir.module.module,description:base.module_web_language_switch
+msgid ""
+"\n"
+"A language switch in the top bar.\n"
+"\n"
+"With two active languages, the top bar shows the other language, written in that\n"
+"language: one click changes the user's language and reloads the page in it, right to\n"
+"left when the language is. With more languages, the switch opens their list.\n"
+"\n"
+"Activate the languages under Settings > Languages. New contacts get the company's\n"
+"language, whatever the language of the user who creates them.\n"
+msgstr ""
+"\n"
+"مبدّل للغة في الشريط العلوي.\n"
+"\n"
+"مع لغتين مفعّلتين، يعرض الشريط العلوي اللغة الأخرى، مكتوبة بتلك اللغة: نقرة واحدة تغيّر\n"
+"لغة المستخدم وتعيد تحميل الصفحة بها، من اليمين إلى اليسار إن كانت اللغة كذلك. ومع أكثر\n"
+"من لغتين، يفتح المبدّل قائمتها.\n"
+"\n"
+"فعّل اللغات من الإعدادات > اللغات. وتأخذ جهات الاتصال الجديدة لغة الشركة، أيًّا كانت لغة\n"
+"المستخدم الذي ينشئها.\n"
+
+#. module: web_language_switch
+#. odoo-javascript
+#: code:addons/web_language_switch/static/src/language_switch/language_switch.xml:0
+msgid "Change the language"
+msgstr "تغيير اللغة"
+
+#. module: web_language_switch
+#: model:ir.module.module,summary:base.module_web_language_switch
+msgid "Change the language in one click from the top bar"
+msgstr "غيّر اللغة بنقرة واحدة من الشريط العلوي"
+
+#. module: web_language_switch
+#: model:ir.model.fields,field_description:web_language_switch.field_ir_http__display_name
+#: model:ir.model.fields,field_description:web_language_switch.field_res_lang__display_name
+#: model:ir.model.fields,field_description:web_language_switch.field_res_users__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: web_language_switch
+#: model:ir.model,name:web_language_switch.model_ir_http
+msgid "HTTP Routing"
+msgstr "مسار HTTP"
+
+#. module: web_language_switch
+#: model:ir.model.fields,field_description:web_language_switch.field_ir_http__id
+#: model:ir.model.fields,field_description:web_language_switch.field_res_lang__id
+#: model:ir.model.fields,field_description:web_language_switch.field_res_users__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: web_language_switch
+#: model:ir.model,name:web_language_switch.model_res_lang
+msgid "Language"
+msgstr "اللغة"
+
+#. module: web_language_switch
+#: model:ir.module.module,shortdesc:base.module_web_language_switch
+msgid "Language Switch"
+msgstr "مبدّل اللغة"
+
+#. module: web_language_switch
+#. odoo-python
+#: code:addons/web_language_switch/models/res_users.py:0
+msgid ""
+"This language isn't active. An administrator can activate it in Settings > "
+"Languages."
+msgstr "هذه اللغة غير مفعّلة. يمكن للمسؤول تفعيلها من الإعدادات > اللغات."
+
+#. module: web_language_switch
+#: model:ir.model,name:web_language_switch.model_res_users
+msgid "User"
+msgstr "المستخدم"

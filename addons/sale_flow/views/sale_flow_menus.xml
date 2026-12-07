@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_sale_flow_waiting_for_me"
+              action="action_sale_flow_waiting_for_me"
+              parent="sale.sale_order_menu"
+              groups="sales_team.group_sale_salesman"
+              sequence="5"/>
+
+    <!-- Before Reporting, which only Sales administrators see. -->
+    <menuitem id="menu_sale_flow_dashboard"
+              name="Dashboard"
+              action="sale_flow_dashboard_action"
+              parent="sale.sale_menu_root"
+              groups="sales_team.group_sale_salesman"
+              sequence="58"/>
+
+    <menuitem id="menu_sale_flow_config"
+              name="Sales Flows and Roles"
+              parent="sale.menu_sale_config"
+              sequence="25">
+        <menuitem id="menu_sale_flow" action="sale_flow_action" sequence="10"/>
+        <menuitem id="menu_sale_flow_role" action="sale_flow_role_action" sequence="20"
+                  groups="base.group_erp_manager"/>
+    </menuitem>
+</odoo>

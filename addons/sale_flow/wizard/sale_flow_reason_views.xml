@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_flow_reason_view_form" model="ir.ui.view">
+        <field name="name">sale.flow.reason.form</field>
+        <field name="model">sale.flow.reason</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="order_id" invisible="1"/>
+                <field name="transition_id" invisible="1"/>
+                <group>
+                    <field name="reason" placeholder="Why? What needs to change?"/>
+                </group>
+                <footer>
+                    <button string="Confirm" name="action_confirm_reason" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
