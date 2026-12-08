@@ -1,15 +1,16 @@
 # Sales Flows and Sales Emails (Odoo 20)
 
-Three Odoo 20 add-ons for a sales department, on top of Odoo Sales and CRM. Nothing
-in them is specific to one company: the process, the roles, the email types and the
-templates are records in the database, so each customer's administrator sets up
-their own from the screens, without code.
+Four Odoo 20 add-ons for a sales department, on top of Odoo Sales and CRM. Nothing
+in them is specific to one company: the process, the roles, the email types, the
+templates and the branding are records in the database, so each customer's
+administrator sets up their own from the screens, without code.
 
 | Add-on | What it adds | Needs |
 |---|---|---|
 | `sale_flow` (Sales Flows) | Quotation steps with roles, price and order approvals, Waiting for Me, the Sales Dashboard | `sale_management`, `sale_crm`, `board` |
 | `sale_email` (Sales Emails) | Customer emails sorted by type into mailboxes; sales emails sent by type from templates | `sale_flow` |
-| `web_language_switch` (Language Switch) | The language in one click from the top bar | `web` only: works without the other two |
+| `web_language_switch` (Language Switch) | The language in one click from the top bar | `web` only: works without the others |
+| `web_login_branding` (Login Page Branding) | The login page in the company's logo, name, tagline and colors | `web` only: works without the others |
 
 On install, `sale_flow` sets up a starting flow, from the customer's request for
 quotation (RFQ) to the approved sales order, with four roles. `sale_email` sets up
@@ -19,6 +20,7 @@ Flows and Roles**.
 
 ## Versions
 
+- **2.2** adds `web_login_branding`: the login page in the company's branding.
 - **2.1** logs a customer's follow-up for a quotation on their open opportunity,
   keeps the documents a customer sends about their company on the customer's
   record, and schedules Follow-up on Email Response and Follow-up on Collection as
@@ -143,6 +145,25 @@ colleagues are named "Sales (internal): …".
 Announcements and personnel matters are not sales emails. Announcements are posted
 in the **Sales Announcements** channel (Discuss), which every sales user is in.
 Personnel matters stay outside the sales workflow.
+
+**The login page** (`web_login_branding`) takes everything from the company, under
+Settings → Companies:
+
+- its **name** (also the browser tab's title) and **logo**;
+- under **Configure Document Layout** (Settings → General Settings → Companies): its
+  **Tagline**, shown under the name, translated per language; and its two
+  **Colors**: the first for the panel beside the form, the button and the links, the
+  second for the short line above the name. The same colors and tagline are used
+  on printed quotations.
+
+On a wide screen the panel is beside the form; on a phone, a band of the primary
+color tops it. Reset password, sign up and the two-factor code share the layout.
+Without a primary color, the page uses Odoo's. With the Website app installed, the
+Website's login page applies instead.
+
+For an internal system, set **Customer Account** to **On invitation** (Settings →
+General Settings → Permissions), so the login page doesn't offer "Don't have an
+account?" to outsiders.
 
 ## What users see
 
@@ -279,6 +300,7 @@ language Odoo has: only the texts of these add-ons need a translation file.
 ## Setting it up for a new customer
 
 1. Install the add-ons on the customer's database and activate their languages.
+   Give the company its name, logo, tagline and colors (see The login page above).
 2. Sales Roles: rename or add roles, and put the customer's people in them.
 3. Sales Flows: change the starting flow's steps and buttons, or create another flow.
 4. Sales Teams: choose the flow, the person for each role, and the team's customer
@@ -294,7 +316,7 @@ cp odoo.conf.example odoo.conf   # then set the database and admin passwords
 export TZ=UTC MSYS_NO_PATHCONV=1   # Windows / Git Bash
 PY=F:/samad/rental-mangement-odoo/.venv/Scripts/python.exe
 BIN=F:/samad/rental-mangement-odoo/odoo/odoo-bin
-ADDONS=sale_flow,sale_email,web_language_switch
+ADDONS=sale_flow,sale_email,web_language_switch,web_login_branding
 
 # Dev database in English and Arabic, with demo data (users khalid, omar, noura, faisal, hassan;
 # password in scripts/demo_data.py)
@@ -309,7 +331,8 @@ $PY $BIN -c odoo.conf -d sales_dev -u $ADDONS --stop-after-init
 # Tests (a separate database, and a port of their own so the dev server can stay up;
 # -i the first time, -u after)
 $PY $BIN -c odoo.conf -d sales_test --db-filter='^sales_test$' --http-port=8099 -i $ADDONS \
-    --test-enable --test-tags /sale_flow,/sale_email,/web_language_switch --stop-after-init
+    --test-enable --test-tags /sale_flow,/sale_email,/web_language_switch,/web_login_branding \
+    --stop-after-init
 ```
 
 Run the commands from the repository's root: `odoo.conf` names the `addons` and
@@ -376,6 +399,10 @@ Emails.
   of new contacts, the switch on the server, the languages' names, and in Chrome:
   one click with two languages (an Arabic user right to left, then an English
   user), and the list with three languages.
+- `web_login_branding/tests/test_login_branding.py` covers the login page in the
+  company's name, logo, tagline and colors, a company without colors or tagline,
+  logging in through the page, the reset password page, the page in Arabic (right to
+  left), and that every text has its Arabic.
 
 ## Technical notes
 

@@ -1,0 +1,232 @@
+// The login page in the company's colors. --o-login-primary and --o-login-secondary
+// are set on .o_login_branding from the company (see views/webclient_templates.xml).
+
+$o-login-text: #1f2937;
+$o-login-muted: #6b7280;
+$o-login-border: #d1d5db;
+$o-login-field-height: 2.875rem;
+
+.o_login_branding_body {
+    background-color: #fff;
+}
+
+.o_login_branding {
+    --o-login-primary-dark: color-mix(in srgb, var(--o-login-primary) 82%, #000);
+    --o-login-primary-soft: color-mix(in srgb, var(--o-login-primary) 16%, transparent);
+    // The Portal add-on colors every primary button and link from the company's email
+    // colors, with !important: on this page they take the page's color.
+    --portal-primary-color: var(--o-login-primary);
+    --portal-text-color: #fff;
+    display: flex;
+    min-height: 100vh;
+    color: $o-login-text;
+}
+
+// The brand panel: the company's color, its name and tagline, two soft rings.
+.o_login_brand {
+    position: relative;
+    flex: 1 1 0;
+    align-items: flex-end;
+    overflow: hidden;
+    padding: 4rem 4.5rem 5.5rem;
+    background-color: var(--o-login-primary);
+    background-image:
+        radial-gradient(circle at 85% 8%, rgba(255, 255, 255, 0.16), transparent 42%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.24) 100%);
+    color: #fff;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        pointer-events: none;
+    }
+    &::before {
+        width: 34rem;
+        height: 34rem;
+        inset-block-start: -12rem;
+        inset-inline-end: -10rem;
+        background: rgba(255, 255, 255, 0.04);
+    }
+    &::after {
+        width: 20rem;
+        height: 20rem;
+        inset-block-start: 9rem;
+        inset-inline-end: 6rem;
+    }
+}
+
+.o_login_brand_content {
+    position: relative;
+    max-width: 32rem;
+}
+
+.o_login_brand_accent {
+    display: block;
+    width: 3.5rem;
+    height: 0.3125rem;
+    margin-block-end: 1.75rem;
+    border-radius: 1rem;
+    background-color: var(--o-login-secondary, rgba(255, 255, 255, 0.6));
+}
+
+.o_login_brand_name {
+    margin: 0;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+
+.o_login_brand_tagline {
+    margin-block-start: 1rem;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+
+    p {
+        margin: 0;
+    }
+}
+
+// The form side: Odoo's card, without its own background and width.
+.o_login_main {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    background-color: #fff;
+
+    > .container {
+        width: 100%;
+        max-width: 25rem;
+        margin: 0;
+        padding: 0 !important;
+    }
+
+    .card {
+        max-width: none;
+        background-color: transparent !important;
+    }
+
+    .card-body {
+        padding: 0;
+    }
+
+    .o_login_logo {
+        margin-block-end: 2.25rem;
+
+        img {
+            width: auto;
+            max-width: 100%;
+            max-height: 4.5rem;
+        }
+    }
+
+    .form-label,
+    .col-form-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: $o-login-text;
+    }
+
+    .form-control {
+        min-height: $o-login-field-height;
+        padding: 0.625rem 0.875rem;
+        border-color: $o-login-border;
+        border-radius: 0.5rem;
+
+        &:focus {
+            border-color: var(--o-login-primary);
+            box-shadow: 0 0 0 0.2rem var(--o-login-primary-soft);
+        }
+    }
+
+    .input-group > .btn {
+        min-width: $o-login-field-height;
+        border-color: $o-login-border !important;
+        border-radius: 0 0.5rem 0.5rem 0;
+        color: $o-login-muted;
+    }
+
+    .btn-primary {
+        --btn-bg: var(--o-login-primary);
+        --btn-border-color: var(--o-login-primary);
+        --btn-hover-bg: var(--o-login-primary-dark);
+        --btn-hover-border-color: var(--o-login-primary-dark);
+        --btn-active-bg: var(--o-login-primary-dark);
+        --btn-active-border-color: var(--o-login-primary-dark);
+        --btn-disabled-bg: var(--o-login-primary);
+        --btn-disabled-border-color: var(--o-login-primary);
+        min-height: $o-login-field-height;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+
+        &:focus-visible {
+            box-shadow: 0 0 0 0.25rem var(--o-login-primary-soft);
+        }
+
+        // Darker on hover, also over the Portal add-on's !important color.
+        &:hover,
+        &:active {
+            background-color: var(--o-login-primary-dark) !important;
+            border-color: var(--o-login-primary-dark) !important;
+        }
+    }
+
+    .btn-link {
+        --btn-color: var(--o-login-primary);
+        --btn-hover-color: var(--o-login-primary-dark);
+        --btn-active-color: var(--o-login-primary-dark);
+        font-weight: 500;
+    }
+
+    .list-group-item {
+        border-radius: 0.5rem !important;
+        border-color: $o-login-border;
+    }
+
+    a:not(.btn):not(.list-group-item) {
+        color: var(--o-login-primary);
+    }
+}
+
+.o_login_welcome {
+    margin-block-end: 1.75rem;
+
+    h1 {
+        margin: 0 0 0.375rem;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: $o-login-text;
+    }
+
+    p {
+        margin: 0;
+        color: $o-login-muted;
+    }
+}
+
+.o_login_footer {
+    margin-block-start: 2.5rem !important;
+    border-color: #eceef2 !important;
+    font-size: 0.8125rem;
+
+    a:not(.btn) {
+        color: $o-login-muted !important;
+    }
+}
+
+// A phone or a narrow window: no panel, a band of the company's color on top.
+@include media-breakpoint-down(lg) {
+    .o_login_main {
+        align-items: flex-start;
+        padding-block-start: 3.5rem;
+        border-block-start: 0.375rem solid var(--o-login-primary);
+    }
+}
