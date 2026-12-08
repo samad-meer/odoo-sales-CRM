@@ -57,6 +57,8 @@
                             <field name="activity_summary" placeholder="e.g. Send the SDS"/>
                             <field name="notify_role_ids" widget="many2many_tags" options="{'no_create': True}"/>
                             <field name="create_opportunity"/>
+                            <field name="link_opportunity"/>
+                            <field name="keep_on_customer"/>
                         </group>
                         <group string="Rules">
                             <div class="text-muted" colspan="2">

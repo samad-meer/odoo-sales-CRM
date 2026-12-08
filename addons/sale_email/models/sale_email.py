@@ -7,6 +7,8 @@ from odoo.fields import Domain
 from odoo.tools import email_normalize, email_split, html2plaintext
 from odoo.tools.mail import parse_contact_from_email
 
+from .sale_email_type import contains, normalize
+
 # Words with a digit, like document numbers: S00012, PO-7781, INV/2026/00012.
 REFERENCE = re.compile(r'[A-Za-z0-9][\w/.\-]*\d[\w/.\-]*')
 # The sender line of a forwarded email: "From: Buyer <buyer@customer.example>".
@@ -150,19 +152,45 @@ class SaleEmail(models.Model):
             'invoice_id': invoice.id or False,
         }
 
-    def _sale_email_salesperson(self, partner=None, order=None):
+    @api.model
+    def _sale_email_find_opportunity(self, email_type, partner, email_from, subject):
+        """{'lead_id', 'order_id'}: the open opportunity that an email of `email_type`
+        follows up, and its quotation. The only open opportunity of the customer (of the
+        sender, while they aren't a customer yet), or the only one named in the subject:
+        nothing when it isn't clear which one."""
+        if not email_type.link_opportunity:
+            return {}
+        if partner:
+            domain = [('partner_id', 'child_of', partner.commercial_partner_id.id)]
+        elif email_normalize(email_from or ''):
+            domain = [('partner_id', '=', False), ('email_normalized', '=', email_normalize(email_from))]
+        else:
+            return {}
+        leads = self.env['crm.lead'].sudo().search(
+            [('type', '=', 'opportunity'), ('won_status', '=', 'pending')] + domain, limit=20,
+        )
+        if len(leads) > 1:
+            subject = normalize(subject)
+            leads = leads.filtered(lambda lead: normalize(lead.name) and contains(subject, normalize(lead.name)))
+        if len(leads) != 1:
+            return {}
+        orders = leads.order_ids.filtered(lambda order: order.state != 'cancel')
+        return {'lead_id': leads.id, 'order_id': orders.id if len(orders) == 1 else False}
+
+    def _sale_email_salesperson(self, partner=None, order=None, lead=None):
         partner = self.partner_id if partner is None else partner
         order = self.order_id if order is None else order
-        for user in (order.user_id, partner.user_id, partner.commercial_partner_id.user_id):
+        lead = self.lead_id.sudo() if lead is None else lead
+        for user in (order.user_id, lead.user_id, partner.user_id, partner.commercial_partner_id.user_id):
             if user and user.active and not user.share:
                 return user
         return self.env['res.users']
 
     @api.model
-    def _sale_email_assignment(self, email_type, team, partner, order):
+    def _sale_email_assignment(self, email_type, team, partner, order, lead):
         """{'user_id', 'role_id'}: who handles an email of `email_type`."""
         if email_type.responsible == 'salesperson':
-            user = self._sale_email_salesperson(partner=partner, order=order)
+            user = self._sale_email_salesperson(partner=partner, order=order, lead=lead)
             if user:
                 return {'user_id': user.id, 'role_id': False}
         # No type, or no salesperson and no role of the type: the team's role for unsorted emails.
@@ -175,11 +203,12 @@ class SaleEmail(models.Model):
         return {'user_id': user.id or False, 'role_id': role.id or False}
 
     @api.model
-    def _sale_email_default_team(self, partner, order):
-        """The order's team, the customer's salesperson's team, or the first team with a sales flow."""
-        salesperson = self._sale_email_salesperson(partner=partner, order=order)
+    def _sale_email_default_team(self, partner, order, lead):
+        """The team of the order or the opportunity, the salesperson's team, or the first
+        team with a sales flow."""
+        salesperson = self._sale_email_salesperson(partner=partner, order=order, lead=lead)
         return (
-            order.team_id or salesperson.sale_team_id
+            order.team_id or lead.team_id or salesperson.sale_team_id
             or self.env['crm.team'].search([('sale_flow_id', '!=', False)], limit=1)
         )
 
@@ -193,20 +222,27 @@ class SaleEmail(models.Model):
             vals['partner_id'] = self._sale_email_find_partner(vals.get('email_from')).id
         partner = Partner.browse(vals['partner_id'])
         text = self._sale_email_text(vals.get('body'))
-        if not vals.get('order_id') and not vals.get('invoice_id'):
-            vals.update(self._sale_email_find_links(f"{vals.get('name') or ''}\n{text}", partner))
-        order = Order.browse(vals.get('order_id'))
-        if order and not vals.get('lead_id'):
-            vals['lead_id'] = order.opportunity_id.id
-        if not vals.get('team_id'):
-            vals['team_id'] = self._sale_email_default_team(partner, order).id
-        team = self.env['crm.team'].browse(vals['team_id'])
         if not vals.get('type_id'):
             email_type, rule = self.env['sale.email.type']._sale_email_sort(vals.get('name'), text)
             vals.update(type_id=email_type.id, matched_rule=rule)
+        email_type = self.env['sale.email.type'].browse(vals['type_id'])
+        if not vals.get('order_id') and not vals.get('invoice_id'):
+            links = self._sale_email_find_links(f"{vals.get('name') or ''}\n{text}", partner)
+            # A link chosen by hand stays.
+            vals.update({field: value for field, value in links.items() if value and not vals.get(field)})
+        if not vals.get('lead_id') and not vals.get('order_id'):
+            vals.update(self._sale_email_find_opportunity(
+                email_type, partner, vals.get('email_from'), vals.get('name'),
+            ))
+        order = Order.browse(vals.get('order_id'))
+        if order and not vals.get('lead_id'):
+            vals['lead_id'] = order.opportunity_id.id
+        lead = self.env['crm.lead'].sudo().browse(vals.get('lead_id'))
+        if not vals.get('team_id'):
+            vals['team_id'] = self._sale_email_default_team(partner, order, lead).id
+        team = self.env['crm.team'].browse(vals['team_id'])
         if not vals.get('user_id') and not vals.get('role_id'):
-            email_type = self.env['sale.email.type'].browse(vals['type_id'])
-            vals.update(self._sale_email_assignment(email_type, team, partner, order))
+            vals.update(self._sale_email_assignment(email_type, team, partner, order, lead))
         if team.company_id and 'company_id' not in vals:
             vals['company_id'] = team.company_id.id
         return vals
@@ -222,21 +258,40 @@ class SaleEmail(models.Model):
         if not self.env.context.get('sale_email_received'):
             # A received email's files are saved after it is created: see _message_post_after_hook.
             rfqs._sale_email_create_opportunity()
+            emails._sale_email_keep_on_customer()
         return emails
 
     def write(self, vals):
+        sorted_or_customer = 'type_id' in vals or 'partner_id' in vals
+        if sorted_or_customer and 'lead_id' not in vals and 'order_id' not in vals:
+            # A follow-up sorted by hand, or its customer chosen: on the customer's open opportunity.
+            linked = self.browse()
+            for email in self.filtered(lambda e: not e.lead_id and not e.order_id):
+                links = self._sale_email_find_opportunity(
+                    self.env['sale.email.type'].browse(vals.get('type_id', email.type_id.id)),
+                    self.env['res.partner'].browse(vals.get('partner_id', email.partner_id.id)),
+                    vals.get('email_from', email.email_from),
+                    vals.get('name', email.name),
+                )
+                if links:
+                    email.write(dict(vals, **links))
+                    linked += email
+            if linked:
+                return (self - linked).write(vals) if self - linked else True
         links_before = {
             email.id: set(email._sale_email_links()) for email in self
         } if any(field in vals for field in LINK_FIELDS) else None
-        if not self.env.context.get('sale_email_no_assign') and ('type_id' in vals or 'partner_id' in vals) \
-                and 'user_id' not in vals:
+        kept_before = {email.id: email._sale_email_kept_on() for email in self} if sorted_or_customer else None
+        if not self.env.context.get('sale_email_no_assign') and sorted_or_customer and 'user_id' not in vals:
             if 'type_id' in vals:
                 vals = dict(vals, matched_rule=False)
             for email in self:
                 values = dict(vals)
                 email_type = self.env['sale.email.type'].browse(values.get('type_id', email.type_id.id))
                 partner = self.env['res.partner'].browse(values.get('partner_id', email.partner_id.id))
-                values.update(self._sale_email_assignment(email_type, email.team_id, partner, email.order_id))
+                order = self.env['sale.order'].browse(values.get('order_id', email.order_id.id))
+                lead = self.env['crm.lead'].sudo().browse(values.get('lead_id', email.lead_id.id))
+                values.update(self._sale_email_assignment(email_type, email.team_id, partner, order, lead))
                 super(SaleEmail, email).write(values)
                 email._sale_email_after_assign()
             result = True
@@ -244,6 +299,11 @@ class SaleEmail(models.Model):
             result = super().write(vals)
             if 'user_id' in vals or 'role_id' in vals:
                 self._sale_email_after_assign()
+        if kept_before is not None:
+            # Sorted by hand as a type kept on the customer, or its customer chosen.
+            self.filtered(
+                lambda e: e._sale_email_kept_on() != kept_before[e.id]
+            )._sale_email_keep_on_customer()
         if links_before is not None:
             for email in self:
                 email._sale_email_log_on([
@@ -262,10 +322,31 @@ class SaleEmail(models.Model):
         self.ensure_one()
         return [self[field] for field in LINK_FIELDS if self[field]]
 
-    def _sale_email_log_on(self, records, body=None):
+    def _sale_email_kept_on(self):
+        """The customer's record, when the email's type keeps its emails there."""
+        self.ensure_one()
+        return self.partner_id.commercial_partner_id if self.type_id.keep_on_customer else self.env['res.partner']
+
+    def _sale_email_files(self):
+        """The files the customer sent, with the email and with their replies."""
+        self.ensure_one()
+        return self.sudo().message_ids.filtered(lambda m: m.message_type == 'email').attachment_ids
+
+    def _sale_email_keep_on_customer(self, message=None):
+        """Log the email with its files on the customer's record, when its type keeps
+        them there. `message`: an email just received on it (the email itself or a reply),
+        logged with its own files."""
+        for email in self:
+            customer = email._sale_email_kept_on()
+            if message is None:
+                email._sale_email_log_on(customer, attachments=email._sale_email_files())
+            else:
+                email._sale_email_log_on(customer, body=message.body, attachments=message.sudo().attachment_ids)
+
+    def _sale_email_log_on(self, records, body=None, attachments=()):
         """Log what the customer wrote (the email, or `body` for a reply) in the chatter of
         `records`, as an internal note: their history shows the customer's emails, and the
-        customer gets nothing."""
+        customer gets nothing. With copies of the files `attachments`, when given."""
         self.ensure_one()
         if self.env.context.get('sale_email_no_log'):
             return
@@ -278,6 +359,7 @@ class SaleEmail(models.Model):
                 continue
             record.sudo().message_post(
                 body=Markup("<p>%s</p>%s") % (title, text),
+                attachments=[(attachment.name, attachment.raw) for attachment in attachments],
                 author_id=self.partner_id.id or None,
                 subtype_xmlid='mail.mt_note',
             )
@@ -323,7 +405,7 @@ class SaleEmail(models.Model):
     def _sale_email_post_with_files(self, record):
         """Post the email and its files on `record` (its opportunity or quotation)."""
         self.ensure_one()
-        attachments = self.sudo().message_ids.filtered(lambda m: m.message_type == 'email').attachment_ids
+        attachments = self._sale_email_files()
         record.sudo().message_post(
             body=Markup("<p>%s</p>%s") % (
                 _("Created from the customer email %(email)s:", email=self._get_html_link()),
@@ -389,6 +471,11 @@ class SaleEmail(models.Model):
         if message.message_type == 'email':
             # The received email and its files are saved: an RFQ gets its opportunity now.
             self._sale_email_needs_opportunity()._sale_email_create_opportunity()
+            # Kept on the customer: the email itself, then the customer's replies (not a colleague's).
+            colleague = message.author_id.user_ids.filtered(lambda u: not u.share)
+            self.filtered(
+                lambda e: not colleague or len(e.sudo().message_ids.filtered(lambda m: m.message_type == 'email')) == 1
+            )._sale_email_keep_on_customer(message)
         return result
 
     def message_update(self, msg_dict, update_vals=None):

@@ -130,9 +130,9 @@
     <p style="margin: 0px; padding: 0px; font-size: 13px;">
         Dear <t t-out="object.name or ''">Customer</t>,
         <br/><br/>
-        I am following up on my email of [date] about [subject]. We have not received your response yet.
+        I am following up on my earlier email, as we have not received your response yet.
         <br/><br/>
-        Could you please let us know [what we need from the customer]?
+        Could you please get back to us at your earliest convenience? If you need any further information, I will be glad to help.
         <br/><br/>
         Best regards,
         <br/>

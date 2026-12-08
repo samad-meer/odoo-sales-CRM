@@ -19,6 +19,10 @@ Flows and Roles**.
 
 ## Versions
 
+- **2.1** logs a customer's follow-up for a quotation on their open opportunity,
+  keeps the documents a customer sends about their company on the customer's
+  record, and schedules Follow-up on Email Response and Follow-up on Collection as
+  activities.
 - **2.0** splits the work into the three add-ons above, with generic names, so it
   can be installed for any customer. Who approves credit notes is set on the email
   type: roles, people, or both.
@@ -92,7 +96,18 @@ sorts (the Sales Admin in the starting data).
 - **who handles it**: the customer's salesperson, or a role. The fallback role is
   used when the customer has no salesperson;
 - the **activity** the handler gets, roles that are told (the Sales Manager for
-  complaints), and whether the email **creates an opportunity** (RFQ).
+  complaints), and whether the email **creates an opportunity** (RFQ);
+- **Follows Up an Opportunity** (Follow-up for Quotation in the starting data): an
+  email that names no quotation is linked to the customer's open opportunity and
+  its quotation, and logged in their history. When the customer has several open
+  opportunities, it is the one named in the email's subject; when that isn't clear
+  either, the handler chooses the opportunity on the email;
+- **Kept on the Customer** (Customer Information and Location): the email and its
+  files are also logged on the customer's record, so the registration certificate
+  and the address documents a customer sends are kept there. The handler's activity
+  is "Update the customer's information": the registration number goes in the
+  customer's Company ID (the button next to Tax ID) and the address in the address
+  fields, both standard Odoo.
 
 **Outgoing Email Types** (Sales administrators): the kinds of sales email the
 company sends. Each has the document it is sent from (quotation, customer, invoice
@@ -106,11 +121,21 @@ A type to colleagues has:
   several;
 - an **Activity** each of them gets, when they are asked to do something.
 
+To send a type to a group of your own, create a Sales Role for it (for example
+Purchasing), put its people in it, and choose it in To Roles. While a type has
+neither roles nor people, the sender chooses who gets it: that is how **Request for
+Ordering** starts.
+
 **Who approves credit notes** is set this way, on the type **Request for CN (Credit
 Note)**: put the approvers in To Roles, in To People, or in both. Each approver gets
 the email and the activity "Approve the credit note". The starting data sends it to
 the Sales Manager role. Sales administrators change it; so does anyone with a role
 that grants Sales / Administrator.
+
+**Follow-ups as activities.** `sale_email` adds two activity types: **Follow-up on
+Email Response**, on a customer, due after 3 days; and **Follow-up on Collection**,
+on an invoice, due after 7 days. Each offers its email when it is due. Change their
+delays and templates under Settings → General Settings → Discuss → Activity Types.
 
 The templates are under Settings → Technical → Email Templates; those of emails to
 colleagues are named "Sales (internal): …".
@@ -175,7 +200,9 @@ Personnel matters stay outside the sales workflow.
    New, Qualified and Proposition on install, and adds PO Received (CRM →
    Configuration → Stages).
 4. Follow-ups that reply to the RFQ, or name the quotation, are logged on the
-   opportunity too.
+   opportunity too. So is a Follow-up for Quotation that does neither, when it is
+   clear which opportunity it is about: the customer's only open one, or the one
+   named in its subject.
 
 **Sending** (Send Sales Email, in the Actions menu of a quotation, customer or
 invoice, and on a customer email): choose the email type. Customer emails open the
@@ -184,6 +211,12 @@ own Send button, so it follows the flow. Emails to colleagues open with the
 recipients, text and documents (the PO, or the customer's attachments) ready.
 **Sales → Emails → Sent Emails** lists everything sent this way, with a mailbox
 on the left for each outgoing type.
+
+**Following up later:** on a customer or an invoice, click **Activities** and
+choose Follow-up on Email Response or Follow-up on Collection. The due date is
+filled in from the type's delay. When it is due, the activity shows its email:
+**Preview** opens it to edit before sending, **Send Now** sends it as it is. Either
+way it is listed in Sent Emails under its type.
 
 **Sales → Dashboard** (a standard Odoo board) shows the opportunities by CRM stage,
 the RFQ status (quotations by step), the pending approvals (price and order
@@ -251,8 +284,8 @@ language Odoo has: only the texts of these add-ons need a translation file.
 4. Sales Teams: choose the flow, the person for each role, and the team's customer
    email address.
 5. Customer and Outgoing Email Types: keep the ones the customer uses, archive the
-   others, set who handles each and who approves credit notes, and adapt the
-   templates' wording.
+   others, set who handles each and who gets each email to colleagues (who approves
+   credit notes, who orders), and adapt the templates' wording.
 
 ## Running it locally
 
@@ -324,8 +357,16 @@ Emails.
   - activities due today in their user's timezone, for an email after midnight;
   - sending: templates from the quotation, the flow's PO clarification, Sending
     Quotation, emails to colleagues, invoice and customer emails, the credit note
-    request to its approvers (a role, one person, several people), the
-    announcements channel, setup checks.
+    request to its approvers (a role, one person, several people), Request for
+    Ordering to the people the sender or the admin chooses, the announcements
+    channel, setup checks;
+  - a follow-up for a quotation on the customer's open opportunity and its
+    quotation: one or several open opportunities, a lost one, an unknown sender,
+    sorted by hand;
+  - customer information kept on the customer's record with its files: replies,
+    an unknown sender, sorted by hand;
+  - the two follow-up activity types: their delay, and their email sent from the
+    activity and listed under its type.
 - `sale_email/tests/test_sale_email_i18n.py` covers the Arabic of the email
   screens, customer emails in the customer's language, colleague emails in the
   sender's, and that every text has its Arabic.
@@ -348,7 +389,9 @@ Emails.
   first step.
 - Flows, roles, email types, templates and the starting data are `noupdate`, so
   changes made in the database survive add-on updates. A database installed
-  before an update keeps its old template texts.
+  before an update keeps its old template texts. What a version adds to the
+  starting data is set on existing databases by its script in
+  `sale_email/migrations`.
 - Customer emails are the `sale.email` model (with chatter and activities). The
   team address is a mail alias on that model with the team as default. Emails sent
   with an email type are tagged on the message (`sale_email_type_id`).

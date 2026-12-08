@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 20:37+0000\n"
-"PO-Revision-Date: 2026-12-07 20:37+0000\n"
+"POT-Creation-Date: 2026-12-08 07:36+0000\n"
+"PO-Revision-Date: 2026-12-08 07:36+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -27,12 +27,14 @@ msgid ""
 "linked to its customer, opportunity, quotation and invoice. Each type is a mailbox, and\n"
 "the history of a quotation shows what the customer wrote about it. An email of a type\n"
 "that creates an opportunity (a request for quotation) becomes an opportunity in CRM for\n"
-"the customer's salesperson, who makes the quotation from it.\n"
+"the customer's salesperson, who makes the quotation from it. A type can also follow up\n"
+"the customer's open opportunity, or be kept on the customer's record with its files.\n"
 "\n"
 "Our emails (Send Sales Email, on quotations, customers, invoices and customer emails)\n"
 "are sent by type, from templates: to the customer, or to colleagues as an internal note,\n"
 "with an activity when they are asked to do something, such as approving a credit note.\n"
-"Sales > Emails > Sent Emails lists them, with a mailbox per type.\n"
+"Sales > Emails > Sent Emails lists them, with a mailbox per type. Follow-ups are scheduled\n"
+"as activities on the customer or the invoice, which offer their email when they are due.\n"
 "\n"
 "The types, their rules, who handles them and their templates are set up under Sales >\n"
 "Configuration > Sales Flows and Roles. The module installs starting types and templates,\n"
@@ -45,12 +47,14 @@ msgstr ""
 "فريق مبيعات تُصنَّف في نوع وفق قواعد، وتُسند إلى من يتولى هذا النوع، وتُربط بالعميل\n"
 "والفرصة وعرض السعر والفاتورة. كل نوع صندوق بريد، ويعرض سجل عرض السعر ما كتبه العميل\n"
 "عنه. والرسالة من نوع يُنشئ فرصة (طلب عرض سعر) تصبح فرصة في إدارة علاقات العملاء\n"
-"لمندوب العميل، الذي يُعدّ عرض السعر منها.\n"
+"لمندوب العميل، الذي يُعدّ عرض السعر منها. ويمكن للنوع أيضًا أن يتابع فرصة العميل\n"
+"المفتوحة، أو أن يُحفظ في سجل العميل مع ملفاته.\n"
 "\n"
 "رسائلنا (\"إرسال بريد المبيعات\"، على عروض الأسعار والعملاء والفواتير ورسائل العملاء)\n"
 "تُرسل حسب النوع، من قوالب: إلى العميل، أو إلى الزملاء كملاحظة داخلية، مع نشاط عندما\n"
 "يُطلب منهم شيء، مثل اعتماد إشعار دائن. وتعرضها المبيعات > رسائل البريد > الرسائل\n"
-"المرسلة، مع صندوق بريد لكل نوع.\n"
+"المرسلة، مع صندوق بريد لكل نوع. وتُجدول المتابعات كأنشطة على العميل أو الفاتورة،\n"
+"تعرض رسالتها عند استحقاقها.\n"
 "\n"
 "تُضبط الأنواع وقواعدها ومن يتولاها وقوالبها من المبيعات > التهيئة > مسارات وأدوار\n"
 "المبيعات. يثبّت التطبيق أنواعًا وقوالب أولية، وقناة إعلانات المبيعات في المناقشة.\n"
@@ -353,9 +357,9 @@ msgid ""
 "    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
 "        Dear <t t-out=\"object.name or ''\">Customer</t>,\n"
 "        <br/><br/>\n"
-"        I am following up on my email of [date] about [subject]. We have not received your response yet.\n"
+"        I am following up on my earlier email, as we have not received your response yet.\n"
 "        <br/><br/>\n"
-"        Could you please let us know [what we need from the customer]?\n"
+"        Could you please get back to us at your earliest convenience? If you need any further information, I will be glad to help.\n"
 "        <br/><br/>\n"
 "        Best regards,\n"
 "        <br/>\n"
@@ -368,9 +372,9 @@ msgstr ""
 "    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
 "        السادة <t t-out=\"object.name or ''\">العميل</t> المحترمين،\n"
 "        <br/><br/>\n"
-"        أتابع معكم رسالتي بتاريخ [التاريخ] بخصوص [الموضوع]، ولم يصلنا ردكم بعد.\n"
+"        أتابع معكم رسالتي السابقة، حيث لم يصلنا ردكم بعد.\n"
 "        <br/><br/>\n"
-"        نرجو التكرم بإفادتنا بـ [ما نحتاجه من العميل].\n"
+"        نرجو التكرم بالرد علينا في أقرب وقت ممكن. وإن احتجتم إلى أي معلومات إضافية فيسعدني تقديمها.\n"
 "        <br/><br/>\n"
 "        مع أطيب التحيات،\n"
 "        <br/>\n"
@@ -643,6 +647,28 @@ msgstr ""
 "مع الرسالة وملفاتها. ويُعدّ عرض السعر من الفرصة."
 
 #. module: sale_email
+#: model:ir.model.fields,help:sale_email.field_sale_email_type__keep_on_customer
+msgid ""
+"An email of this type is also logged on the customer's record, with its "
+"files: registration certificates and other documents the customer sends are "
+"kept there."
+msgstr ""
+"تُسجَّل الرسالة من هذا النوع أيضًا في سجل العميل، مع ملفاتها: فتُحفظ هناك "
+"شهادات التسجيل والمستندات الأخرى التي يرسلها العميل."
+
+#. module: sale_email
+#: model:ir.model.fields,help:sale_email.field_sale_email_type__link_opportunity
+msgid ""
+"An email of this type that names no quotation is linked to the customer's "
+"open opportunity and its quotation, and logged in their history. When the "
+"customer has several open opportunities: the one named in the email's "
+"subject, or none (choose it on the email)."
+msgstr ""
+"الرسالة من هذا النوع التي لا تذكر عرض سعر تُربط بفرصة العميل المفتوحة وعرض "
+"سعرها، وتُسجَّل في سجلّيهما. وإذا كان للعميل عدة فرص مفتوحة: فبالفرصة "
+"المذكورة في موضوع الرسالة، وإلا فلا تُربط (اخترها في الرسالة)."
+
+#. module: sale_email
 #: model_terms:ir.ui.view,arch_db:sale_email.sale_email_send_view_form
 msgid "An internal note: the customer doesn't see it."
 msgstr "ملاحظة داخلية: لا يراها العميل."
@@ -733,8 +759,12 @@ msgstr "يطلب من العميل توضيح طلب عرض السعر أو أم
 
 #. module: sale_email
 #: model:sale.email.type,description:sale_email.email_type_out_ordering
-msgid "Asks to order the items of a sales order. Choose who orders them."
-msgstr "يطلب شراء أصناف أمر بيع. اختر من يتولى طلبها."
+msgid ""
+"Asks to order the items of a sales order. Who orders them is set here, in To"
+" Roles and To People; until then, the sender chooses."
+msgstr ""
+"يطلب شراء أصناف أمر بيع. يُحدَّد هنا من يتولى طلبها، في «إلى الأدوار» و«إلى "
+"الأشخاص»؛ وإلى ذلك الحين يختارهم المرسل."
 
 #. module: sale_email
 #: model:ir.model.fields,field_description:sale_email.field_sale_email__user_id
@@ -1103,11 +1133,15 @@ msgid "Follow-up for Quotation"
 msgstr "متابعة عرض السعر"
 
 #. module: sale_email
+#: model:mail.activity.type,name:sale_email.mail_act_collection_followup
+#: model:mail.activity.type,summary:sale_email.mail_act_collection_followup
 #: model:sale.email.type,name:sale_email.email_type_out_collection
 msgid "Follow-up on Collection"
 msgstr "متابعة التحصيل"
 
 #. module: sale_email
+#: model:mail.activity.type,name:sale_email.mail_act_email_followup
+#: model:mail.activity.type,summary:sale_email.mail_act_email_followup
 #: model:sale.email.type,name:sale_email.email_type_out_email_followup
 msgid "Follow-up on Email Response"
 msgstr "متابعة الرد على البريد"
@@ -1131,6 +1165,11 @@ msgstr "المتابعين (الشركاء)"
 #: model:mail.template,subject:sale_email.mail_template_email_followup
 msgid "Following up on our email"
 msgstr "متابعة رسالتنا"
+
+#. module: sale_email
+#: model:ir.model.fields,field_description:sale_email.field_sale_email_type__link_opportunity
+msgid "Follows Up an Opportunity"
+msgstr "تتابع فرصة"
 
 #. module: sale_email
 #: model:mail.template,description:sale_email.mail_template_quotation_followup
@@ -1313,6 +1352,11 @@ msgstr "تتعرّف قواعده على رسائل العملاء من هذا �
 #: model:ir.model,name:sale_email.model_account_move
 msgid "Journal Entry"
 msgstr "قيد اليومية"
+
+#. module: sale_email
+#: model:ir.model.fields,field_description:sale_email.field_sale_email_type__keep_on_customer
+msgid "Kept on the Customer"
+msgstr "تُحفظ في سجل العميل"
 
 #. module: sale_email
 #: model:ir.model.fields,field_description:sale_email.field_sale_email__write_uid
@@ -1601,8 +1645,12 @@ msgstr "عدد السجلات"
 
 #. module: sale_email
 #: model:sale.email.type,description:sale_email.email_type_out_email_followup
-msgid "Reminds the customer of an email waiting for their answer."
-msgstr "يذكّر العميل برسالة بانتظار رده."
+msgid ""
+"Reminds the customer of an email waiting for their answer. To send it later,"
+" schedule the activity of the same name on the customer."
+msgstr ""
+"يذكّر العميل برسالة بانتظار رده. لإرساله لاحقًا، جدوِل النشاط الذي يحمل "
+"الاسم نفسه على العميل."
 
 #. module: sale_email
 #: model:mail.template,description:sale_email.mail_template_email_followup
@@ -1616,8 +1664,12 @@ msgstr "يذكّر العميل بفاتورة غير مدفوعة، مع إرف
 
 #. module: sale_email
 #: model:sale.email.type,description:sale_email.email_type_out_collection
-msgid "Reminds the customer of an unpaid invoice, with the invoice attached."
-msgstr "يذكّر العميل بفاتورة غير مدفوعة، مع إرفاق الفاتورة."
+msgid ""
+"Reminds the customer of an unpaid invoice, with the invoice attached. To "
+"send it later, schedule the activity of the same name on the invoice."
+msgstr ""
+"يذكّر العميل بفاتورة غير مدفوعة، مع إرفاق الفاتورة. لإرساله لاحقًا، جدوِل "
+"النشاط الذي يحمل الاسم نفسه على الفاتورة."
 
 #. module: sale_email
 #: model_terms:ir.ui.view,arch_db:sale_email.sale_email_view_form
@@ -2011,8 +2063,12 @@ msgstr "يستفسر العميل عن منتج: المواصفات، التوف
 
 #. module: sale_email
 #: model:sale.email.type,description:sale_email.email_type_quotation_followup
-msgid "The customer asks about a quotation they are waiting for."
-msgstr "يستفسر العميل عن عرض سعر ينتظره."
+msgid ""
+"The customer asks about a quotation they are waiting for. It is logged on "
+"their open opportunity and its quotation."
+msgstr ""
+"يستفسر العميل عن عرض سعر ينتظره. وتُسجَّل الرسالة في فرصته المفتوحة وعرض "
+"سعرها."
 
 #. module: sale_email
 #: model:sale.email.type,description:sale_email.email_type_coa
@@ -2061,10 +2117,11 @@ msgstr "يرسل العميل إشعار استلام بضائع لاعتماد�
 #: model:sale.email.type,description:sale_email.email_type_customer_info
 msgid ""
 "The customer sends their details: Certificate of Registration, National "
-"Address, VAT certificate."
+"Address, VAT certificate. The email and its files are kept on the customer's"
+" record."
 msgstr ""
 "يرسل العميل بياناته: شهادة السجل التجاري، العنوان الوطني، شهادة ضريبة القيمة"
-" المضافة."
+" المضافة. وتُحفظ الرسالة وملفاتها في سجل العميل."
 
 #. module: sale_email
 #. odoo-python

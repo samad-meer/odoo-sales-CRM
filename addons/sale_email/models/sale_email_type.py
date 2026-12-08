@@ -74,6 +74,18 @@ class SaleEmailType(models.Model):
         help="An email of this type creates an opportunity in CRM for the person who handles "
              "it, with the email and its files. Its quotation is made from the opportunity.",
     )
+    link_opportunity = fields.Boolean(
+        string="Follows Up an Opportunity",
+        help="An email of this type that names no quotation is linked to the customer's open "
+             "opportunity and its quotation, and logged in their history. When the customer "
+             "has several open opportunities: the one named in the email's subject, or none "
+             "(choose it on the email).",
+    )
+    keep_on_customer = fields.Boolean(
+        string="Kept on the Customer",
+        help="An email of this type is also logged on the customer's record, with its files: "
+             "registration certificates and other documents the customer sends are kept there.",
+    )
     email_count = fields.Integer(compute='_compute_email_count', string="Emails")
 
     # ---- From us ----

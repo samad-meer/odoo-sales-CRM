@@ -287,6 +287,10 @@ class TestSaleEmail(TransactionCase):
         lead.with_user(self.admin).user_id = self.rep2
         self.assertEqual(self._rfq_activity(lead).user_id, self.rep2, "Referred: the RFQ goes with the opportunity")
 
+        email = self._receive("Any update on the quotation?", "Still waiting.", email_from='new@prospect.example')
+        self.assertEqual(email.lead_id, lead, "The sender's open opportunity, while they aren't a customer yet")
+        self.assertEqual(email.user_id, self.rep2, "With the salesperson the RFQ was referred to")
+
         email = self._receive("Coating resin specification", "Do you have an alternative grade?",
                               email_from='new@prospect.example')
         self.assertEqual(email.type_id, self._type('inquiry'))
@@ -609,6 +613,170 @@ class TestSaleEmail(TransactionCase):
         self.assertEqual(invoice.message_ids[:1].partner_ids, (self.marketing | self.manager).partner_id)
         self.assertEqual(invoice.activity_ids.user_id, self.marketing | self.manager, "An activity for each")
         self.assertEqual(set(invoice.activity_ids.mapped('summary')), {'Approve the credit note'})
+
+    def test_request_for_ordering_recipients_are_set_on_the_email_type(self):
+        """Who gets Request for Ordering is set like every email to colleagues: roles and
+        people, by a Sales administrator. Until then, the sender chooses."""
+        order = self._quotation()
+        wizard = self._send_wizard(order, 'out_ordering', self.admin)
+        self.assertFalse(wizard.user_ids, "No one to start with")
+        with self.assertRaises(UserError, msg="Someone must get it"):
+            wizard.action_send()
+        wizard.user_ids = self.marketing
+        wizard.action_send()
+        self.assertEqual(order.message_ids[:1].partner_ids, self.marketing.partner_id, "The sender chose")
+
+        # A new role with its people, then the role and a person on the email type.
+        purchasing = self.env['sale.flow.role'].create({'name': 'Purchasing', 'user_ids': [Command.set(self.rep2.ids)]})
+        sales_administrator = new_test_user(
+            self.env, 'sale_email_administrator', groups='sales_team.group_sale_manager',
+        )
+        self._type('out_ordering').with_user(sales_administrator).write({
+            'recipient_role_ids': [Command.set(purchasing.ids)],
+            'recipient_user_ids': [Command.set(self.manager.ids)],
+        })
+        wizard = self._send_wizard(order, 'out_ordering', self.admin)
+        self.assertEqual(wizard.user_ids, self.rep2 | self.manager)
+        wizard.action_send()
+        self.assertEqual(order.message_ids[:1].partner_ids, (self.rep2 | self.manager).partner_id)
+
+    # ------------------------------------------------------------------
+    # Follow-ups
+    # ------------------------------------------------------------------
+
+    def test_followup_on_the_customers_open_opportunity(self):
+        """A follow-up for a quotation that names no quotation is logged on the customer's
+        open opportunity, and on its quotation once it is made."""
+        lead = self._receive("RFQ - Solvent X 200 L drums", "Please quote 10 drums.").lead_id
+        email = self._receive("Any update on the quotation?", "We are still waiting for it.")
+        self.assertEqual(email.type_id, self._type('quotation_followup'))
+        self.assertEqual(email.lead_id, lead, "The customer's only open opportunity")
+        self.assertFalse(email.order_id, "No quotation yet")
+        self.assertEqual(email.user_id, self.rep)
+        self.assertIn("We are still waiting for it.", str(lead.message_ids[:1].body), "Logged on the opportunity")
+        self.assertEqual(lead.sale_email_count, 2)
+
+        # The quotation is made from the opportunity: the next follow-up is logged on both.
+        context = lead.with_user(self.rep).action_new_quotation()['context']
+        order = self.env['sale.order'].with_user(self.rep).with_context(context).create({})
+        self.assertEqual(email.order_id, order, "The opportunity's emails go to its quotation")
+        email = self._receive("Reminder: your quotation", "Any news?")
+        self.assertEqual((email.lead_id, email.order_id), (lead, order))
+        self.assertIn("Any news?", str(order.message_ids[:1].body), "Logged on the quotation")
+
+        # Several open opportunities: the one named in the subject, or none.
+        other = self._receive("RFQ for epoxy resin", "Please quote 5 bags.").lead_id
+        self.assertTrue(other and other != lead)
+        unclear = self._receive("Follow up on the quotation", "Where is our quotation?")
+        self.assertFalse(unclear.lead_id, "Two open opportunities: not clear which one")
+        email = self._receive("Follow up on the quotation: RFQ for epoxy resin", "Any update?")
+        self.assertEqual(email.lead_id, other, "Named in the subject")
+
+        # The handler chooses it on the email: logged there then.
+        unclear.with_user(self.rep).lead_id = other
+        self.assertIn("Where is our quotation?", str(other.message_ids[:1].body))
+
+        # A lost opportunity isn't open: the one that is left.
+        other.action_set_lost()
+        email = self._receive("Follow up on the quotation", "Is there any progress?")
+        self.assertEqual((email.lead_id, email.order_id), (lead, order))
+
+        # Only the types that follow up an opportunity, also when sorted by hand.
+        email = self._receive("Coating resin specification", "Do you have an alternative grade?")
+        self.assertFalse(email.lead_id)
+        email.with_user(self.rep).type_id = self._type('quotation_followup')
+        self.assertEqual((email.lead_id, email.order_id), (lead, order))
+        self.assertTrue(lead.message_ids.filtered(lambda m: 'alternative grade' in str(m.body)))
+
+        email = self._email("Call notes 2026-12", lead_id=other.id)
+        self.assertEqual(email.lead_id, other, "A link chosen by hand stays")
+
+    def _customer_files(self, customer=None):
+        return self.env['ir.attachment'].search([
+            ('res_model', '=', 'res.partner'), ('res_id', '=', (customer or self.customer).id),
+        ]).mapped('name')
+
+    def test_customer_information_kept_on_the_customer(self):
+        """The Certificate of Registration and the National Address that a customer sends
+        are kept on the customer's record, with the email."""
+        email = self._receive(
+            "Our National Address and CR certificate", "Please update your records.",
+            attachments=[('cr_certificate.pdf', b'%PDF-1.4 cr')],
+        )
+        self.assertEqual(email.type_id, self._type('customer_info'))
+        self.assertEqual(self._activities(email).user_id, self.admin)
+        self.assertEqual(self._activities(email).summary, "Update the customer's information")
+        self.assertEqual(self._customer_files(), ['cr_certificate.pdf'], "On the company")
+        self.assertFalse(self._customer_files(self.buyer), "Not on its contact, who sent it")
+        note = self.customer.message_ids[:1]
+        self.assertIn("Please update your records.", str(note.body))
+        self.assertEqual(note.subtype_id, self.env.ref('mail.mt_note'), "An internal note: nothing is sent")
+
+        # The customer's reply with another file is kept too. A colleague's reply isn't.
+        message_id = email.message_ids.filtered(lambda m: m.message_type == 'email')[:1].message_id
+        self._receive("Re: Our National Address and CR certificate", "The address proof is attached.",
+                      attachments=[('national_address.pdf', b'%PDF-1.4 address')], in_reply_to=message_id)
+        self.assertEqual(sorted(self._customer_files()), ['cr_certificate.pdf', 'national_address.pdf'])
+        self._receive("Re: Our National Address and CR certificate", "Recorded, thank you.",
+                      email_from='Salesadmin <salesadmin@sales.example>',
+                      attachments=[('internal.pdf', b'%PDF-1.4 internal')], in_reply_to=message_id)
+        self.assertNotIn('internal.pdf', self._customer_files())
+
+        # Only the types kept on the customer, also when sorted by hand.
+        email = self._receive("Please send the SDS of Solvent X", "Our form is attached.",
+                              attachments=[('form.pdf', b'%PDF-1.4 form')])
+        self.assertNotIn('form.pdf', self._customer_files())
+        email.with_user(self.admin).type_id = self._type('customer_info')
+        self.assertIn('form.pdf', self._customer_files(), "Kept then, with its files")
+
+        # An unknown sender: kept once their customer is chosen.
+        email = self._receive("Vendor registration form", "Attached.", email_from='New Buyer <new@prospect.example>',
+                              attachments=[('registration.pdf', b'%PDF-1.4 registration')])
+        self.assertEqual(email.type_id, self._type('customer_info'))
+        self.assertFalse(email.partner_id)
+        email.with_user(self.admin).partner_id = self.other_customer
+        self.assertEqual(self._customer_files(self.other_customer), ['registration.pdf'])
+
+        email = self._email("Our new address", "Building 12, Riyadh", type_id=self._type('customer_info').id)
+        self.assertIn("Building 12, Riyadh", str(self.customer.message_ids[:1].body), "Entered by hand")
+
+    def test_followups_scheduled_as_activities(self):
+        """Follow-up on Email Response and Follow-up on Collection are scheduled as
+        activities, which offer their email when they are due."""
+        followup = self.env.ref('sale_email.mail_act_email_followup')
+        template = self.env.ref('sale_email.mail_template_email_followup')
+        self.assertEqual((followup.res_model, followup.mail_template_ids), ('res.partner', template))
+        with freeze_time('2026-12-08 08:00:00'):
+            activity = self.env['mail.activity'].with_user(self.rep).create({
+                'activity_type_id': followup.id,
+                'res_model_id': self.env['ir.model']._get_id('res.partner'),
+                'res_id': self.customer.id,
+            })
+        self.assertEqual(activity.date_deadline, date(2026, 12, 11), "Due after the type's delay")
+        self.assertEqual(activity.user_id, self.rep)
+        self.assertEqual(activity.mail_template_ids, template, "The activity offers the email")
+
+        # Sent from the activity, in one click: complete as it is, and in Sent Emails by type.
+        self.customer.with_user(self.rep).activity_send_mail(template.id)
+        message = self.customer.message_ids[:1]
+        self.assertEqual(message.sale_email_type_id, self._type('out_email_followup'))
+        self.assertEqual(message.partner_ids, self.customer, "To the customer")
+        self.assertIn('I am following up on my earlier email', str(message.body))
+        self.assertNotIn('[', str(message.body), "No blanks to fill in")
+
+        collection = self.env.ref('sale_email.mail_act_collection_followup')
+        template = self.env.ref('sale_email.mail_template_collection_followup')
+        self.assertEqual(
+            (collection.res_model, collection.delay_count, collection.delay_unit, collection.mail_template_ids),
+            ('account.move', 7, 'days', template),
+        )
+        invoice = self._invoice()
+        # Without the invoice PDF: a test renders it as text, which the invoice's chatter refuses.
+        template.report_template_ids = False
+        invoice.with_user(self.admin).activity_send_mail(template.id)
+        message = invoice.message_ids[:1]
+        self.assertEqual(message.sale_email_type_id, self._type('out_collection'))
+        self.assertEqual(message.partner_ids, invoice.partner_id, "To the invoice's customer")
 
     def test_announcements_and_personnel_matters_outside_sales_emails(self):
         channel = self.env.ref('sale_email.channel_sales_announcements')

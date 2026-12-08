@@ -38,10 +38,11 @@ quotation
             <field name="name">Follow-up for Quotation</field>
             <field name="direction">in</field>
             <field name="sequence">20</field>
-            <field name="description">The customer asks about a quotation they are waiting for.</field>
+            <field name="description">The customer asks about a quotation they are waiting for. It is logged on their open opportunity and its quotation.</field>
             <field name="responsible">salesperson</field>
             <field name="role_id" ref="sale_flow.role_sales_admin"/>
             <field name="activity_summary">Answer the customer about the quotation</field>
+            <field name="link_opportunity" eval="True"/>
             <field name="rules">follow up + quotation
 followup + quotation
 reminder + quotation
@@ -251,10 +252,11 @@ receiving note</field>
             <field name="name">Customer Information and Location</field>
             <field name="direction">in</field>
             <field name="sequence">120</field>
-            <field name="description">The customer sends their details: Certificate of Registration, National Address, VAT certificate.</field>
+            <field name="description">The customer sends their details: Certificate of Registration, National Address, VAT certificate. The email and its files are kept on the customer's record.</field>
             <field name="responsible">role</field>
             <field name="role_id" ref="sale_flow.role_sales_admin"/>
             <field name="activity_summary">Update the customer's information</field>
+            <field name="keep_on_customer" eval="True"/>
             <field name="rules">certificate of registration
 commercial registration
 cr copy
@@ -396,7 +398,7 @@ our location
             <field name="res_model">res.partner</field>
             <field name="send_to">customer</field>
             <field name="template_id" ref="mail_template_email_followup"/>
-            <field name="description">Reminds the customer of an email waiting for their answer.</field>
+            <field name="description">Reminds the customer of an email waiting for their answer. To send it later, schedule the activity of the same name on the customer.</field>
         </record>
 
         <record id="email_type_out_collection" model="sale.email.type">
@@ -406,7 +408,7 @@ our location
             <field name="res_model">account.move</field>
             <field name="send_to">customer</field>
             <field name="template_id" ref="mail_template_collection_followup"/>
-            <field name="description">Reminds the customer of an unpaid invoice, with the invoice attached.</field>
+            <field name="description">Reminds the customer of an unpaid invoice, with the invoice attached. To send it later, schedule the activity of the same name on the invoice.</field>
         </record>
 
         <record id="email_type_out_complaint" model="sale.email.type">
@@ -473,7 +475,7 @@ our location
             <field name="res_model">sale.order</field>
             <field name="send_to">colleagues</field>
             <field name="template_id" ref="mail_template_ordering_request"/>
-            <field name="description">Asks to order the items of a sales order. Choose who orders them.</field>
+            <field name="description">Asks to order the items of a sales order. Who orders them is set here, in To Roles and To People; until then, the sender chooses.</field>
         </record>
 
         <!-- Not sales emails: Announcements are posted in the Sales Announcements

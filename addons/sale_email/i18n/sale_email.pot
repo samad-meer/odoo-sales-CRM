@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 20:37+0000\n"
-"PO-Revision-Date: 2026-12-07 20:37+0000\n"
+"POT-Creation-Date: 2026-12-08 07:36+0000\n"
+"PO-Revision-Date: 2026-12-08 07:36+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -26,12 +26,14 @@ msgid ""
 "linked to its customer, opportunity, quotation and invoice. Each type is a mailbox, and\n"
 "the history of a quotation shows what the customer wrote about it. An email of a type\n"
 "that creates an opportunity (a request for quotation) becomes an opportunity in CRM for\n"
-"the customer's salesperson, who makes the quotation from it.\n"
+"the customer's salesperson, who makes the quotation from it. A type can also follow up\n"
+"the customer's open opportunity, or be kept on the customer's record with its files.\n"
 "\n"
 "Our emails (Send Sales Email, on quotations, customers, invoices and customer emails)\n"
 "are sent by type, from templates: to the customer, or to colleagues as an internal note,\n"
 "with an activity when they are asked to do something, such as approving a credit note.\n"
-"Sales > Emails > Sent Emails lists them, with a mailbox per type.\n"
+"Sales > Emails > Sent Emails lists them, with a mailbox per type. Follow-ups are scheduled\n"
+"as activities on the customer or the invoice, which offer their email when they are due.\n"
 "\n"
 "The types, their rules, who handles them and their templates are set up under Sales >\n"
 "Configuration > Sales Flows and Roles. The module installs starting types and templates,\n"
@@ -228,9 +230,9 @@ msgid ""
 "    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
 "        Dear <t t-out=\"object.name or ''\">Customer</t>,\n"
 "        <br/><br/>\n"
-"        I am following up on my email of [date] about [subject]. We have not received your response yet.\n"
+"        I am following up on my earlier email, as we have not received your response yet.\n"
 "        <br/><br/>\n"
-"        Could you please let us know [what we need from the customer]?\n"
+"        Could you please get back to us at your earliest convenience? If you need any further information, I will be glad to help.\n"
 "        <br/><br/>\n"
 "        Best regards,\n"
 "        <br/>\n"
@@ -422,6 +424,23 @@ msgid ""
 msgstr ""
 
 #. module: sale_email
+#: model:ir.model.fields,help:sale_email.field_sale_email_type__keep_on_customer
+msgid ""
+"An email of this type is also logged on the customer's record, with its "
+"files: registration certificates and other documents the customer sends are "
+"kept there."
+msgstr ""
+
+#. module: sale_email
+#: model:ir.model.fields,help:sale_email.field_sale_email_type__link_opportunity
+msgid ""
+"An email of this type that names no quotation is linked to the customer's "
+"open opportunity and its quotation, and logged in their history. When the "
+"customer has several open opportunities: the one named in the email's "
+"subject, or none (choose it on the email)."
+msgstr ""
+
+#. module: sale_email
 #: model_terms:ir.ui.view,arch_db:sale_email.sale_email_send_view_form
 msgid "An internal note: the customer doesn't see it."
 msgstr ""
@@ -511,7 +530,9 @@ msgstr ""
 
 #. module: sale_email
 #: model:sale.email.type,description:sale_email.email_type_out_ordering
-msgid "Asks to order the items of a sales order. Choose who orders them."
+msgid ""
+"Asks to order the items of a sales order. Who orders them is set here, in To"
+" Roles and To People; until then, the sender chooses."
 msgstr ""
 
 #. module: sale_email
@@ -865,11 +886,15 @@ msgid "Follow-up for Quotation"
 msgstr ""
 
 #. module: sale_email
+#: model:mail.activity.type,name:sale_email.mail_act_collection_followup
+#: model:mail.activity.type,summary:sale_email.mail_act_collection_followup
 #: model:sale.email.type,name:sale_email.email_type_out_collection
 msgid "Follow-up on Collection"
 msgstr ""
 
 #. module: sale_email
+#: model:mail.activity.type,name:sale_email.mail_act_email_followup
+#: model:mail.activity.type,summary:sale_email.mail_act_email_followup
 #: model:sale.email.type,name:sale_email.email_type_out_email_followup
 msgid "Follow-up on Email Response"
 msgstr ""
@@ -892,6 +917,11 @@ msgstr ""
 #. module: sale_email
 #: model:mail.template,subject:sale_email.mail_template_email_followup
 msgid "Following up on our email"
+msgstr ""
+
+#. module: sale_email
+#: model:ir.model.fields,field_description:sale_email.field_sale_email_type__link_opportunity
+msgid "Follows Up an Opportunity"
 msgstr ""
 
 #. module: sale_email
@@ -1073,6 +1103,11 @@ msgstr ""
 #. module: sale_email
 #: model:ir.model,name:sale_email.model_account_move
 msgid "Journal Entry"
+msgstr ""
+
+#. module: sale_email
+#: model:ir.model.fields,field_description:sale_email.field_sale_email_type__keep_on_customer
+msgid "Kept on the Customer"
 msgstr ""
 
 #. module: sale_email
@@ -1342,7 +1377,9 @@ msgstr ""
 
 #. module: sale_email
 #: model:sale.email.type,description:sale_email.email_type_out_email_followup
-msgid "Reminds the customer of an email waiting for their answer."
+msgid ""
+"Reminds the customer of an email waiting for their answer. To send it later,"
+" schedule the activity of the same name on the customer."
 msgstr ""
 
 #. module: sale_email
@@ -1357,7 +1394,9 @@ msgstr ""
 
 #. module: sale_email
 #: model:sale.email.type,description:sale_email.email_type_out_collection
-msgid "Reminds the customer of an unpaid invoice, with the invoice attached."
+msgid ""
+"Reminds the customer of an unpaid invoice, with the invoice attached. To "
+"send it later, schedule the activity of the same name on the invoice."
 msgstr ""
 
 #. module: sale_email
@@ -1745,7 +1784,9 @@ msgstr ""
 
 #. module: sale_email
 #: model:sale.email.type,description:sale_email.email_type_quotation_followup
-msgid "The customer asks about a quotation they are waiting for."
+msgid ""
+"The customer asks about a quotation they are waiting for. It is logged on "
+"their open opportunity and its quotation."
 msgstr ""
 
 #. module: sale_email
@@ -1794,7 +1835,8 @@ msgstr ""
 #: model:sale.email.type,description:sale_email.email_type_customer_info
 msgid ""
 "The customer sends their details: Certificate of Registration, National "
-"Address, VAT certificate."
+"Address, VAT certificate. The email and its files are kept on the customer's"
+" record."
 msgstr ""
 
 #. module: sale_email
