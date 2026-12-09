@@ -1,4 +1,5 @@
 import re
+from datetime import date
 
 import polib
 
@@ -23,6 +24,9 @@ class TestLoginBranding(HttpCase):
                 'primary_color': '#123456',
                 'secondary_color': '#abcdef',
                 'report_header': '<p>Solutions for tests</p>',
+                'website': 'https://www.branding-test.example/',
+                'email': 'hello@branding-test.example',
+                'phone': '+966 11 000 0000',
             })
 
     def _page(self, url='/web/login', **headers):
@@ -36,7 +40,10 @@ class TestLoginBranding(HttpCase):
         self.assertIn('--o-login-primary: #123456; --o-login-secondary: #abcdef;', page)
         self.assertRegex(page, r'class="o_login_brand_name">Branding Test Company<')
         self.assertIn('Solutions for tests', page)
-        self.assertIn(f'/web/image/res.company/{self.company.id}/logo/0x160', page)
+        # The logo is on the panel; the card's own is hidden.
+        self.assertRegex(page, rf'class="o_login_brand_logo">\s*<img src="/web/image/res.company/{self.company.id}/logo/0x160"')
+        self.assertIn('class="o_login_logo d-none"', page)
+        self.assertIn(f'© {date.today().year} Branding Test Company', page)
         self.assertIn('Welcome', page)
         self.assertIn('Log in to your account', page)
         # Odoo's own form is still whole inside the new layout.
@@ -44,12 +51,26 @@ class TestLoginBranding(HttpCase):
         self.assertIn('name="csrf_token"', page)
         self.assertIn('name="password"', page)
 
-    def test_company_without_colors_or_tagline(self):
-        self.company.write({'primary_color': False, 'secondary_color': False, 'report_header': False})
+    def test_company_contact_on_the_panel(self):
+        page = self._page()
+        self.assertIn('href="https://www.branding-test.example/"', page)
+        self.assertIn('www.branding-test.example<', page)
+        self.assertIn('href="mailto:hello@branding-test.example"', page)
+        self.assertIn('href="tel:+966 11 000 0000"', page)
+
+    def test_company_without_colors_tagline_contact_or_logo(self):
+        self.company.write({
+            'primary_color': False, 'secondary_color': False, 'report_header': False,
+            'website': False, 'email': False, 'phone': False, 'logo': False,
+        })
+        self.assertTrue(self.company.uses_default_logo)
         page = self._page()
         self.assertIn('--o-login-primary: #714B67;', page)
         self.assertNotIn('--o-login-secondary', page)
         self.assertNotIn('o_login_brand_tagline', page)
+        self.assertNotIn('o_login_brand_contact', page)
+        self.assertNotIn('o_login_brand_logo', page)
+        self.assertRegex(page, r'class="o_login_brand_name">Branding Test Company<')
 
     def test_logging_in_through_the_page(self):
         new_test_user(self.env, 'branding_user', password='branding_user_password')

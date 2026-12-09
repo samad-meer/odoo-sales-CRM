@@ -20,6 +20,9 @@ Flows and Roles**.
 
 ## Versions
 
+- **2.3** redesigns the login page: the logo, the company's website, email and
+  phone on the brand panel, the form on a card, and a page that fits the window
+  without a scroll.
 - **2.2** adds `web_login_branding`: the login page in the company's branding.
 - **2.1** logs a customer's follow-up for a quotation on their open opportunity,
   keeps the documents a customer sends about their company on the customer's
@@ -149,17 +152,23 @@ Personnel matters stay outside the sales workflow.
 **The login page** (`web_login_branding`) takes everything from the company, under
 Settings → Companies:
 
-- its **name** (also the browser tab's title) and **logo**;
+- its **name** (also the browser tab's title) and **logo**, shown on a white badge
+  at the top of the panel;
+- its **website**, **email** and **phone**, at the foot of the panel, each only when
+  it is set, beside a "© year name" line;
 - under **Configure Document Layout** (Settings → General Settings → Companies): its
   **Tagline**, shown under the name, translated per language; and its two
-  **Colors**: the first for the panel beside the form, the button and the links, the
-  second for the short line above the name. The same colors and tagline are used
-  on printed quotations.
+  **Colors**: the first for the panel, the button and the links, the second for the
+  short line above the name, the glow in the panel's corner and the dot on its rings.
+  The same colors and tagline are used on printed quotations.
 
-On a wide screen the panel is beside the form; on a phone, a band of the primary
-color tops it. Reset password, sign up and the two-factor code share the layout.
-Without a primary color, the page uses Odoo's. With the Website app installed, the
-Website's login page applies instead.
+On a wide screen the panel is beside the form, and the page is exactly as high as
+the window: no scroll, also on a low laptop screen or with the browser's zoom up
+(the form side scrolls on its own only when the window is lower than the form).
+On a phone, the panel is a band with the logo and name, and the form's card overlaps
+it. Reset password, sign up and the two-factor code share the layout. Without a
+primary color, the page uses Odoo's. With the Website app installed, the Website's
+login page applies instead.
 
 For an internal system, set **Customer Account** to **On invitation** (Settings →
 General Settings → Permissions), so the login page doesn't offer "Don't have an
@@ -400,9 +409,9 @@ Emails.
   one click with two languages (an Arabic user right to left, then an English
   user), and the list with three languages.
 - `web_login_branding/tests/test_login_branding.py` covers the login page in the
-  company's name, logo, tagline and colors, a company without colors or tagline,
-  logging in through the page, the reset password page, the page in Arabic (right to
-  left), and that every text has its Arabic.
+  company's name, logo, tagline, colors, website, email and phone, a company without
+  any of these, logging in through the page, the reset password page, the page in
+  Arabic (right to left), and that every text has its Arabic.
 
 ## Technical notes
 
