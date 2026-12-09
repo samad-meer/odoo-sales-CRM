@@ -353,6 +353,22 @@ class TestSaleFlow(TransactionCase):
         self.assertNotIn(user, self.role_admin.user_ids)
         self.assertIn(user, self.role_marketing.user_ids)
 
+    def test_user_roles_in_the_users_list(self):
+        Users = self.env['res.users']
+        list_view = self.env.ref('base.view_users_tree')
+        arch = Users.get_views([(list_view.id, 'list')])['views']['list']['arch']
+        self.assertIn('name="sale_flow_role_ids"', arch, "Beside Odoo's own Role")
+        user = Users.create({
+            'name': 'New Hire', 'login': 'newhire',
+            'group_ids': [Command.set([self.env.ref('base.group_user').id])],
+        })
+        user.sale_flow_role_ids = self.role_admin | self.role_marketing
+        [row] = Users.web_search_read(
+            [('id', '=', user.id)], {'sale_flow_role_ids': {'fields': {'display_name': {}}}})['records']
+        self.assertEqual(
+            sorted(role['display_name'] for role in row['sale_flow_role_ids']),
+            sorted((self.role_admin | self.role_marketing).mapped('display_name')))
+
     def test_admin_adds_a_role_a_step_and_a_button(self):
         credit_role = self.env['sale.flow.role'].create({
             'name': 'Credit Controller',

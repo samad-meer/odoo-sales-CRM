@@ -13,4 +13,17 @@
             </xpath>
         </field>
     </record>
+
+    <!-- Settings > Users: each user's sales roles beside Odoo's own Role (Light, User,
+         Administrator), which is their level of access, not their sales role. -->
+    <record id="view_users_tree_sale_flow" model="ir.ui.view">
+        <field name="name">res.users.list.sale.flow</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_tree"/>
+        <field name="arch" type="xml">
+            <field name="role" position="after">
+                <field name="sale_flow_role_ids" widget="many2many_tags" readonly="1" optional="show"/>
+            </field>
+        </field>
+    </record>
 </odoo>

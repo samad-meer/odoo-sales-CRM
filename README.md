@@ -21,6 +21,9 @@ Flows and Roles**.
 
 ## Versions
 
+- **2.4.1** shows each user's Sales Roles in the users list (Settings → Users),
+  beside Odoo's own Role (Light, User, Administrator), which is their level of
+  access.
 - **2.4** adds `mail_server_admin`: an administrator connects a salesperson's
   Outlook or Gmail mailbox from the salesperson's user form, and sets which
   Microsoft accounts can sign in (the Outlook app's tenant) in Settings.
@@ -53,7 +56,9 @@ All of this is under **Sales → Configuration → Sales Flows and Roles**.
 **Sales Roles** (managed by users with the Access Rights admin right). A role is a
 real Odoo access group, created with the role. Each role has:
 
-- its **users** (also editable on the user form, under Access Rights → Sales Roles);
+- its **users** (also editable on the user form, under Access Rights → Sales Roles,
+  and shown in the Sales Roles column of the users list; the Role column there is
+  Odoo's own level of access: Light, User or Administrator);
 - the **access rights** it grants, e.g. Sales / User: Own Documents Only or All
   Documents;
 - the **menus** it opens;
@@ -399,7 +404,7 @@ Emails.
   - the starting flow, its roles, price approval, emailing and PO clarification;
   - Send Back and Revise;
   - an admin adding a role, a step and a button;
-  - roles assigned on the user form;
+  - roles assigned on the user form, and shown in the users list;
   - button conditions, a flow without an approval button, and the setup checks.
 - `sale_flow/tests/test_sale_flow_dashboard.py` covers the dashboard's panels and
   menu, and a quotation moving through them as it goes through the flow.

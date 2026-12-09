@@ -1,6 +1,6 @@
 {
     'name': 'Sales Flows',
-    'version': '20.0.2.0.0',
+    'version': '20.0.2.4.1',
     'category': 'Sales/Sales',
     'summary': 'Configurable quotation steps with roles, price and order approvals, and a sales dashboard',
     'description': """
