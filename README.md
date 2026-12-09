@@ -1,6 +1,6 @@
 # Sales Flows and Sales Emails (Odoo 20)
 
-Four Odoo 20 add-ons for a sales department, on top of Odoo Sales and CRM. Nothing
+Five Odoo 20 add-ons for a sales department, on top of Odoo Sales and CRM. Nothing
 in them is specific to one company: the process, the roles, the email types, the
 templates and the branding are records in the database, so each customer's
 administrator sets up their own from the screens, without code.
@@ -11,6 +11,7 @@ administrator sets up their own from the screens, without code.
 | `sale_email` (Sales Emails) | Customer emails sorted by type into mailboxes; sales emails sent by type from templates | `sale_flow` |
 | `web_language_switch` (Language Switch) | The language in one click from the top bar | `web` only: works without the others |
 | `web_login_branding` (Login Page Branding) | The login page in the company's logo, name, tagline and colors | `web` only: works without the others |
+| `mail_server_admin` (Mail Server Administration) | The administrator connects each user's mailbox from the user's form; the Outlook app's tenant in Settings | `mail`, `microsoft_outlook`: works without the others |
 
 On install, `sale_flow` sets up a starting flow, from the customer's request for
 quotation (RFQ) to the approved sales order, with four roles. `sale_email` sets up
@@ -20,6 +21,9 @@ Flows and Roles**.
 
 ## Versions
 
+- **2.4** adds `mail_server_admin`: an administrator connects a salesperson's
+  Outlook or Gmail mailbox from the salesperson's user form, and sets which
+  Microsoft accounts can sign in (the Outlook app's tenant) in Settings.
 - **2.3** redesigns the login page: the logo, the company's website, email and
   phone on the brand panel, the form on a card, and a page that fits the window
   without a scroll.
@@ -174,6 +178,30 @@ For an internal system, set **Customer Account** to **On invitation** (Settings 
 General Settings → Permissions), so the login page doesn't offer "Don't have an
 account?" to outsiders.
 
+**Mail servers** are records in the database, not code or configuration files: an
+administrator adds and changes them from the screens at any time.
+
+- **Settings → General Settings → Emails**: tick **Use Custom Email Servers**; under
+  **Use an Outlook Server**, the **ID** and **Secret** of the company's Microsoft app
+  and its **Tenant** (`mail_server_admin`): `common` for work and personal accounts,
+  `organizations` for work accounts, `consumers` for personal accounts (Outlook.com,
+  Hotmail), or the organization's tenant ID for an app made for it only. On Odoo
+  Community the ID and Secret are required. Gmail works the same way, with a Google
+  app.
+- **A salesperson's own mailbox** (`mail_server_admin`): on their user form
+  (Settings → Users), Preferences tab, **Outgoing Mail Server: Outlook** (or Gmail).
+  The provider's sign-in opens; the salesperson's own account goes in, typed by them
+  or by the administrator. Their emails are then sent from their mailbox and kept in
+  its Sent Items. The salesperson can do the same in their own **My Preferences**,
+  and **Test Connection** checks it. Their Odoo email must be their real address.
+- **The company's mailboxes** (e.g. the sales team's address): Settings → Technical
+  → **Outgoing** and **Incoming Email Servers**, Authentication **Outlook OAuth**,
+  username the mailbox's address, then **Connect your Outlook account**. Incoming
+  servers are read every 5 minutes.
+- **Any other provider** (username and password): Settings → Technical → Outgoing
+  Email Servers, with the person's address (or a whole domain) as **From Filter**:
+  Odoo sends each email through the server whose filter matches its sender.
+
 ## What users see
 
 - The quotation shows a step bar, who it is waiting for, and the step's instructions.
@@ -317,6 +345,8 @@ language Odoo has: only the texts of these add-ons need a translation file.
 5. Customer and Outgoing Email Types: keep the ones the customer uses, archive the
    others, set who handles each and who gets each email to colleagues (who approves
    credit notes, who orders), and adapt the templates' wording.
+6. Mail servers: the customer's Microsoft (or Google) app in Settings, the team's
+   mailbox, and each salesperson's own (see Mail servers above).
 
 ## Running it locally
 
@@ -325,7 +355,7 @@ cp odoo.conf.example odoo.conf   # then set the database and admin passwords
 export TZ=UTC MSYS_NO_PATHCONV=1   # Windows / Git Bash
 PY=F:/samad/rental-mangement-odoo/.venv/Scripts/python.exe
 BIN=F:/samad/rental-mangement-odoo/odoo/odoo-bin
-ADDONS=sale_flow,sale_email,web_language_switch,web_login_branding
+ADDONS=sale_flow,sale_email,web_language_switch,web_login_branding,mail_server_admin
 
 # Dev database in English and Arabic, with demo data (users khalid, omar, noura, faisal, hassan;
 # password in scripts/demo_data.py)
@@ -340,7 +370,7 @@ $PY $BIN -c odoo.conf -d sales_dev -u $ADDONS --stop-after-init
 # Tests (a separate database, and a port of their own so the dev server can stay up;
 # -i the first time, -u after)
 $PY $BIN -c odoo.conf -d sales_test --db-filter='^sales_test$' --http-port=8099 -i $ADDONS \
-    --test-enable --test-tags /sale_flow,/sale_email,/web_language_switch,/web_login_branding \
+    --test-enable --test-tags /sale_flow,/sale_email,/web_language_switch,/web_login_branding,/mail_server_admin \
     --stop-after-init
 ```
 
@@ -412,6 +442,12 @@ Emails.
   company's name, logo, tagline, colors, website, email and phone, a company without
   any of these, logging in through the page, the reset password page, the page in
   Arabic (right to left), and that every text has its Arabic.
+- `mail_server_admin/tests/test_mail_server_admin.py` covers the tenant in Settings
+  (a name, a tenant ID, a whole endpoint, back to common, wrong values) and the
+  Outlook sign-in address it makes; an administrator setting up and testing a
+  salesperson's mail server, users setting up their own, a non-administrator kept
+  from another user's; that every text has its Arabic; and in Chrome, the Outgoing
+  Mail Server editable on a salesperson's form for an administrator.
 
 ## Technical notes
 

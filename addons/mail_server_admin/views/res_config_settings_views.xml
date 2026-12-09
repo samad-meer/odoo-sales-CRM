@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Settings > General Settings > Emails > Use an Outlook Server: the tenant, which
+         decides which Microsoft accounts can sign in, beside the app's ID and secret. -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mail_server_admin</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="microsoft_outlook.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <div id="outlook_client_secret" position="after">
+                <div class="row mt16" id="outlook_tenant">
+                    <label string="Tenant" for="microsoft_outlook_tenant" class="col-lg-3 o_light_label"/>
+                    <field name="microsoft_outlook_tenant" class="ms-2" placeholder="common"/>
+                </div>
+                <div class="text-muted mt8" id="outlook_tenant_help">
+                    Which Microsoft accounts can sign in: common (work and personal),
+                    organizations (work), consumers (personal: Outlook.com, Hotmail),
+                    or your organization's tenant ID.
+                </div>
+            </div>
+        </field>
+    </record>
+</odoo>
