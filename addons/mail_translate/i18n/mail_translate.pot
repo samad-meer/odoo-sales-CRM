@@ -1,0 +1,396 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mail_translate
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 19:21+0000\n"
+"PO-Revision-Date: 2026-12-16 19:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mail_translate
+#: model:ir.module.module,description:base.module_mail_translate
+msgid ""
+"\n"
+"Email translation, subject and body, by a language model of the company's choice.\n"
+"\n"
+"The translation keeps the meaning, the tone and the courtesy of the email rather than\n"
+"its words, and keeps names, codes, numbers, amounts, dates and links as they are.\n"
+"\n"
+"- Reading: Translate on a message in the chatter shows it, subject and body, in the\n"
+"  reader's language. Each message is translated once per language and kept for two\n"
+"  weeks, as Odoo does with its own message translation.\n"
+"- Writing: Translate in the email window turns the subject and body into the language\n"
+"  chosen beside the button, by default the recipients' language. The sender reads it\n"
+"  before sending; Undo Translation brings back what was written.\n"
+"- Other add-ons can offer it on their own records (mail.translation.mixin).\n"
+"\n"
+"Settings > General Settings > Discuss > Translate Emails: the translation service\n"
+"(Claude, from Anthropic, or Gemini, from Google), the API key of the company's own\n"
+"account with it, and the model. Test Translation checks them. The email's text is\n"
+"sent to that service.\n"
+"\n"
+"Claude needs the Python package anthropic on the server; Gemini needs nothing more.\n"
+msgstr ""
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid "API Key"
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "Choose the language to translate into."
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields.selection,name:mail_translate.selection__res_config_settings__mail_translate_provider__anthropic
+msgid "Claude (Anthropic)"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model,name:mail_translate.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_compose_message__translate_original_body
+msgid "Contents Before Translation"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_compose_message__display_name
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__display_name
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translator__display_name
+#: model:ir.model.fields,field_description:mail_translate.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:mail_translate.field_res_users__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "Earlier emails quoted in this one are not translated."
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model,name:mail_translate.model_mail_translator
+#: model:ir.module.module,shortdesc:base.module_mail_translate
+msgid "Email Translation"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model,name:mail_translate.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"Email translation has no API key: enter it in Settings > General Settings > "
+"Discuss."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"Email translation isn't set up: choose a translation service in Settings > "
+"General Settings > Discuss."
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields.selection,name:mail_translate.selection__res_config_settings__mail_translate_provider__google
+msgid "Gemini (Google)"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_compose_message__id
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__id
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translator__id
+#: model:ir.model.fields,field_description:mail_translate.field_res_config_settings__id
+#: model:ir.model.fields,field_description:mail_translate.field_res_users__id
+msgid "ID"
+msgstr ""
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid "Model"
+msgstr ""
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid "Not used"
+msgstr ""
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid "Service"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_compose_message__translate_original_subject
+msgid "Subject Before Translation"
+msgstr ""
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid "Test Translation"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,help:mail_translate.field_res_config_settings__mail_translate_api_key
+msgid ""
+"The API key of the company's own account with the translation service. The "
+"account pays for the translations."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_compose_message.py:0
+msgid "The email is already in %(language)s."
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,help:mail_translate.field_mail_compose_message__translate_lang
+msgid ""
+"The language Translate writes the email in: the recipients' language, unless"
+" another is chosen."
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,help:mail_translate.field_res_config_settings__mail_translate_provider
+msgid ""
+"The service that translates emails. The text of an email is sent to it when "
+"someone translates it."
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,help:mail_translate.field_res_config_settings__mail_translate_model
+msgid ""
+"The service's model that translates. Each service starts with one; change it"
+" to use another."
+msgstr ""
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid ""
+"The text of an email is sent to this service when someone translates it.\n"
+"                            The key is the company's own: its account pays for the translations."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"The translation model %(model)s isn't a model name. Check it in Settings."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"The translation service can't be reached. Check the server's internet "
+"connection."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "The translation service declined to translate this email."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "The translation service failed: %(detail)s"
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"The translation service has no model %(model)s for this API key. Check the "
+"model in Settings."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"The translation service is busy, or the account's limit is reached. Try "
+"again in a moment."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "The translation service refused the API key. Check it in Settings."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "The translation service returned no usable translation. Try again."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "The translation service took too long to answer. Try again."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/res_config_settings.py:0
+msgid "The translation works"
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "There is no text to translate."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_compose_message.py:0
+msgid "This email can't be translated here."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translation_mixin.py:0
+msgid "This email is already in %(language)s."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "This email is too long to translate."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "This message is already in %(language)s."
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"This translation service needs the Python package %(package)s on the server."
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model,name:mail_translate.model_mail_translation_mixin
+msgid "Translatable Email"
+msgstr ""
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.email_compose_message_wizard_form
+msgid "Translate"
+msgstr ""
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid "Translate Emails"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_compose_message__translate_enabled
+msgid "Translate Enabled"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_compose_message__translate_lang
+msgid "Translate Into"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.module.module,summary:base.module_mail_translate
+msgid "Translate emails, subject and body, keeping their meaning and tone"
+msgstr ""
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid ""
+"Translate emails, subject and body, keeping their meaning and tone: on each "
+"message in the chatter, and in the email window before sending."
+msgstr ""
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.email_compose_message_wizard_form
+msgid "Translate the subject and the contents into this language"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__translation_source_lang
+msgid "Translated From"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__translation_lang
+msgid "Translated Into"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__translated_subject
+msgid "Translated Subject"
+msgstr ""
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translation_mixin.py:0
+msgid "Translated from %(source_language)s into %(target_language)s."
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__translated_body
+msgid "Translation"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_res_config_settings__mail_translate_api_key
+msgid "Translation API Key"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__translation_enabled
+msgid "Translation Enabled"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__translation_info
+msgid "Translation Info"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_res_config_settings__mail_translate_model
+msgid "Translation Model"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_res_config_settings__mail_translate_provider
+msgid "Translation Service"
+msgstr ""
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.email_compose_message_wizard_form
+msgid "Undo Translation"
+msgstr ""
+
+#. module: mail_translate
+#: model:ir.model,name:mail_translate.model_res_users
+msgid "User"
+msgstr ""

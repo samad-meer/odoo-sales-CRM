@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The email window: Translate, with the language beside it, and Undo Translation. -->
+    <record id="email_compose_message_wizard_form" model="ir.ui.view">
+        <field name="name">mail.compose.message.form.inherit.mail_translate</field>
+        <field name="model">mail.compose.message</field>
+        <field name="inherit_id" ref="mail.email_compose_message_wizard_form"/>
+        <field name="arch" type="xml">
+            <field name="template_id" position="after">
+                <field name="translate_enabled" invisible="1"/>
+                <field name="translate_original_subject" invisible="1"/>
+                <field name="translate_original_body" invisible="1"/>
+                <div class="d-flex align-items-center gap-1 o_mail_translate" invisible="not translate_enabled">
+                    <field name="translate_lang" nolabel="1" required="translate_enabled" class="w-auto"/>
+                    <button name="action_translate" type="object" string="Translate" icon="fa-language"
+                            class="btn-secondary" title="Translate the subject and the contents into this language"/>
+                    <button name="action_translate_undo" type="object" string="Undo Translation" class="btn-link"
+                            invisible="not translate_original_body and not translate_original_subject"/>
+                </div>
+            </field>
+        </field>
+    </record>
+</odoo>

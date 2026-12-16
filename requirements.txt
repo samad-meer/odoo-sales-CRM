@@ -4,9 +4,9 @@
 #     .venv\Scripts\python.exe -m pip install -r requirements.txt    (Windows)
 #     .venv/bin/python -m pip install -r requirements.txt            (Linux)
 #
-# The add-ons need no package of their own. This is the requirements.txt of
-# Odoo 20.0 (commit 5112412, 2026-09-23) with three lines changed or added,
-# each marked "changed:".
+# Only mail_translate needs a package of its own: anthropic, for translation by
+# Claude. This is the requirements.txt of Odoo 20.0 (commit 5112412, 2026-09-23)
+# with four lines changed or added, each marked "changed:".
 #
 # Not Python, so not installed from here:
 #   - PostgreSQL 16 or later
@@ -81,3 +81,6 @@ zeep==4.3.1 ; python_version >= '3.13'
 
 # changed: for the browser tests, which are skipped without it
 websocket-client==1.9.2
+
+# changed: for email translation by Claude (mail_translate); Gemini needs no package
+anthropic==2.22.0

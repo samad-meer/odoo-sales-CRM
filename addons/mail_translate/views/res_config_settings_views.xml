@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Settings > General Settings > Discuss: the email translation service, after
+         Odoo's own Translate Messages. -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mail_translate</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mail.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <setting id="message_translation_setting" position="after">
+                <setting id="mail_translate_setting" string="Translate Emails"
+                         help="Translate emails, subject and body, keeping their meaning and tone: on each message in the chatter, and in the email window before sending.">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="mail_translate_provider" string="Service" class="col-lg-3 o_light_label"/>
+                            <field name="mail_translate_provider" placeholder="Not used"/>
+                        </div>
+                        <div class="row mt8" invisible="not mail_translate_provider">
+                            <label for="mail_translate_api_key" string="API Key" class="col-lg-3 o_light_label"/>
+                            <field name="mail_translate_api_key" password="True" required="mail_translate_provider"/>
+                        </div>
+                        <div class="row mt8" invisible="not mail_translate_provider">
+                            <label for="mail_translate_model" string="Model" class="col-lg-3 o_light_label"/>
+                            <field name="mail_translate_model" required="mail_translate_provider"/>
+                        </div>
+                        <div class="text-muted mt8" invisible="not mail_translate_provider">
+                            The text of an email is sent to this service when someone translates it.
+                            The key is the company's own: its account pays for the translations.
+                        </div>
+                        <button name="action_mail_translate_test" type="object" string="Test Translation"
+                                icon="fa-language" class="btn-link mt8"
+                                invisible="not mail_translate_provider or not mail_translate_api_key"/>
+                    </div>
+                </setting>
+            </setting>
+        </field>
+    </record>
+</odoo>

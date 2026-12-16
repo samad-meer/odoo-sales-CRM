@@ -1,0 +1,102 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_email_translate
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 19:21+0000\n"
+"PO-Revision-Date: 2026-12-16 19:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: sale_email_translate
+#: model:ir.module.module,description:base.module_sale_email_translate
+msgid ""
+"\n"
+"Translate on a customer email (Sales > Customer Emails): its subject and body in the\n"
+"reader's language, in the Translation tab, with the language it was translated from.\n"
+"The translation stays on the email until the email changes. It uses the translation\n"
+"service set up in Settings (Email Translation).\n"
+"\n"
+"Installed by itself when both Sales Emails and Email Translation are.\n"
+msgstr ""
+"\n"
+"زر \"ترجِم\" على رسالة العميل (المبيعات > رسائل العملاء): يعرض موضوعها ونصها بلغة القارئ\n"
+"في علامة التبويب \"الترجمة\"، مع اللغة التي تُرجمت منها. تبقى الترجمة على الرسالة إلى أن\n"
+"تتغير الرسالة. تستخدم خدمة الترجمة المُعدّة في الإعدادات (ترجمة البريد الإلكتروني).\n"
+"\n"
+"تُثبَّت تلقائياً عند تثبيت رسائل بريد المبيعات وترجمة البريد الإلكتروني معاً.\n"
+
+#. module: sale_email_translate
+#: model:ir.model,name:sale_email_translate.model_sale_email
+msgid "Customer Email"
+msgstr "رسالة العميل"
+
+#. module: sale_email_translate
+#: model:ir.model.fields,field_description:sale_email_translate.field_sale_email__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: sale_email_translate
+#: model:ir.model.fields,field_description:sale_email_translate.field_sale_email__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: sale_email_translate
+#: model:ir.module.module,shortdesc:base.module_sale_email_translate
+msgid "Sales Emails Translation"
+msgstr "ترجمة رسائل بريد المبيعات"
+
+#. module: sale_email_translate
+#: model_terms:ir.ui.view,arch_db:sale_email_translate.sale_email_view_form
+msgid "Show the subject and the email in your language"
+msgstr "اعرض الموضوع والرسالة بلغتك"
+
+#. module: sale_email_translate
+#: model_terms:ir.ui.view,arch_db:sale_email_translate.sale_email_view_form
+msgid "Translate"
+msgstr "ترجِم"
+
+#. module: sale_email_translate
+#: model:ir.module.module,summary:base.module_sale_email_translate
+msgid ""
+"Translate customer emails, subject and body, in the Customer Emails mailbox"
+msgstr "ترجمة رسائل العملاء، موضوعها ونصها، في صندوق رسائل العملاء"
+
+#. module: sale_email_translate
+#: model:ir.model.fields,field_description:sale_email_translate.field_sale_email__translation_source_lang
+msgid "Translated From"
+msgstr "مترجمة من"
+
+#. module: sale_email_translate
+#: model:ir.model.fields,field_description:sale_email_translate.field_sale_email__translation_lang
+msgid "Translated Into"
+msgstr "مترجمة إلى"
+
+#. module: sale_email_translate
+#: model:ir.model.fields,field_description:sale_email_translate.field_sale_email__translated_subject
+msgid "Translated Subject"
+msgstr "الموضوع المترجم"
+
+#. module: sale_email_translate
+#: model:ir.model.fields,field_description:sale_email_translate.field_sale_email__translated_body
+#: model_terms:ir.ui.view,arch_db:sale_email_translate.sale_email_view_form
+msgid "Translation"
+msgstr "الترجمة"
+
+#. module: sale_email_translate
+#: model:ir.model.fields,field_description:sale_email_translate.field_sale_email__translation_enabled
+msgid "Translation Enabled"
+msgstr "الترجمة مفعّلة"
+
+#. module: sale_email_translate
+#: model:ir.model.fields,field_description:sale_email_translate.field_sale_email__translation_info
+msgid "Translation Info"
+msgstr "معلومات الترجمة"

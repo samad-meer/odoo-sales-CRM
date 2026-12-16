@@ -1,0 +1,435 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mail_translate
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 19:21+0000\n"
+"PO-Revision-Date: 2026-12-16 19:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: mail_translate
+#: model:ir.module.module,description:base.module_mail_translate
+msgid ""
+"\n"
+"Email translation, subject and body, by a language model of the company's choice.\n"
+"\n"
+"The translation keeps the meaning, the tone and the courtesy of the email rather than\n"
+"its words, and keeps names, codes, numbers, amounts, dates and links as they are.\n"
+"\n"
+"- Reading: Translate on a message in the chatter shows it, subject and body, in the\n"
+"  reader's language. Each message is translated once per language and kept for two\n"
+"  weeks, as Odoo does with its own message translation.\n"
+"- Writing: Translate in the email window turns the subject and body into the language\n"
+"  chosen beside the button, by default the recipients' language. The sender reads it\n"
+"  before sending; Undo Translation brings back what was written.\n"
+"- Other add-ons can offer it on their own records (mail.translation.mixin).\n"
+"\n"
+"Settings > General Settings > Discuss > Translate Emails: the translation service\n"
+"(Claude, from Anthropic, or Gemini, from Google), the API key of the company's own\n"
+"account with it, and the model. Test Translation checks them. The email's text is\n"
+"sent to that service.\n"
+"\n"
+"Claude needs the Python package anthropic on the server; Gemini needs nothing more.\n"
+msgstr ""
+"\n"
+"ترجمة رسائل البريد الإلكتروني، موضوعها ونصها، بنموذج لغوي تختاره الشركة.\n"
+"\n"
+"تحافظ الترجمة على معنى الرسالة ونبرتها ولباقتها لا على ألفاظها، وتُبقي الأسماء والرموز\n"
+"والأرقام والمبالغ والتواريخ والروابط كما هي.\n"
+"\n"
+"- القراءة: يعرض زر \"ترجِم\" على الرسالة في سجل المحادثة الرسالةَ، موضوعها ونصها، بلغة\n"
+"  القارئ. تُترجَم كل رسالة مرة واحدة لكل لغة وتُحفظ ترجمتها أسبوعين، كما يفعل Odoo\n"
+"  بترجمة الرسائل الخاصة به.\n"
+"- الكتابة: يحوّل زر \"ترجِم\" في نافذة البريد الموضوعَ والنص إلى اللغة المختارة بجانب الزر،\n"
+"  وهي افتراضياً لغة المستلمين. يقرأ المرسل الترجمة قبل الإرسال، ويعيد زر \"التراجع عن\n"
+"  الترجمة\" ما كُتب.\n"
+"- يمكن للإضافات الأخرى أن تتيحها على سجلاتها (mail.translation.mixin).\n"
+"\n"
+"الإعدادات > الإعدادات العامة > المناقشة > ترجمة رسائل البريد الإلكتروني: خدمة الترجمة\n"
+"(Claude من Anthropic، أو Gemini من Google)، ومفتاح الواجهة البرمجية للتطبيق لحساب الشركة\n"
+"نفسها لدى الخدمة، والنموذج. يتحقق منها زر \"اختبار الترجمة\". يُرسَل نص الرسالة إلى تلك الخدمة.\n"
+"\n"
+"تحتاج Claude إلى حزمة Python المسماة anthropic على الخادم، ولا تحتاج Gemini إلى شيء آخر.\n"
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid "API Key"
+msgstr "مفتاح الواجهة البرمجية للتطبيق"
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "Choose the language to translate into."
+msgstr "اختر اللغة التي تُترجَم الرسالة إليها."
+
+#. module: mail_translate
+#: model:ir.model.fields.selection,name:mail_translate.selection__res_config_settings__mail_translate_provider__anthropic
+msgid "Claude (Anthropic)"
+msgstr "Claude (Anthropic)"
+
+#. module: mail_translate
+#: model:ir.model,name:mail_translate.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_compose_message__translate_original_body
+msgid "Contents Before Translation"
+msgstr "المحتوى قبل الترجمة"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_compose_message__display_name
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__display_name
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translator__display_name
+#: model:ir.model.fields,field_description:mail_translate.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:mail_translate.field_res_users__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "Earlier emails quoted in this one are not translated."
+msgstr "لم تُترجَم الرسائل السابقة المقتبسة في هذه الرسالة."
+
+#. module: mail_translate
+#: model:ir.model,name:mail_translate.model_mail_translator
+#: model:ir.module.module,shortdesc:base.module_mail_translate
+msgid "Email Translation"
+msgstr "ترجمة البريد الإلكتروني"
+
+#. module: mail_translate
+#: model:ir.model,name:mail_translate.model_mail_compose_message
+msgid "Email composition wizard"
+msgstr "معالج تأليف رسالة بريد إلكتروني"
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"Email translation has no API key: enter it in Settings > General Settings > "
+"Discuss."
+msgstr ""
+"لا يوجد مفتاح واجهة برمجية لترجمة البريد الإلكتروني: أدخله في الإعدادات > "
+"الإعدادات العامة > المناقشة."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"Email translation isn't set up: choose a translation service in Settings > "
+"General Settings > Discuss."
+msgstr ""
+"ترجمة البريد الإلكتروني غير مُعدّة: اختر خدمة ترجمة في الإعدادات > الإعدادات"
+" العامة > المناقشة."
+
+#. module: mail_translate
+#: model:ir.model.fields.selection,name:mail_translate.selection__res_config_settings__mail_translate_provider__google
+msgid "Gemini (Google)"
+msgstr "Gemini (Google)"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_compose_message__id
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__id
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translator__id
+#: model:ir.model.fields,field_description:mail_translate.field_res_config_settings__id
+#: model:ir.model.fields,field_description:mail_translate.field_res_users__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid "Model"
+msgstr "النموذج"
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid "Not used"
+msgstr "غير مستخدمة"
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid "Service"
+msgstr "الخدمة"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_compose_message__translate_original_subject
+msgid "Subject Before Translation"
+msgstr "الموضوع قبل الترجمة"
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid "Test Translation"
+msgstr "اختبار الترجمة"
+
+#. module: mail_translate
+#: model:ir.model.fields,help:mail_translate.field_res_config_settings__mail_translate_api_key
+msgid ""
+"The API key of the company's own account with the translation service. The "
+"account pays for the translations."
+msgstr ""
+"مفتاح الواجهة البرمجية لحساب الشركة نفسها لدى خدمة الترجمة. يدفع هذا الحساب "
+"ثمن الترجمات."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_compose_message.py:0
+msgid "The email is already in %(language)s."
+msgstr "الرسالة مكتوبة باللغة %(language)s أصلاً."
+
+#. module: mail_translate
+#: model:ir.model.fields,help:mail_translate.field_mail_compose_message__translate_lang
+msgid ""
+"The language Translate writes the email in: the recipients' language, unless"
+" another is chosen."
+msgstr ""
+"اللغة التي يكتب بها زر \"ترجِم\" الرسالة: لغة المستلمين، ما لم تُختر لغة "
+"أخرى."
+
+#. module: mail_translate
+#: model:ir.model.fields,help:mail_translate.field_res_config_settings__mail_translate_provider
+msgid ""
+"The service that translates emails. The text of an email is sent to it when "
+"someone translates it."
+msgstr ""
+"الخدمة التي تترجم رسائل البريد الإلكتروني. يُرسَل إليها نص الرسالة عندما "
+"يترجمها أحد."
+
+#. module: mail_translate
+#: model:ir.model.fields,help:mail_translate.field_res_config_settings__mail_translate_model
+msgid ""
+"The service's model that translates. Each service starts with one; change it"
+" to use another."
+msgstr ""
+"نموذج الخدمة الذي يترجم. لكل خدمة نموذج تبدأ به، غيّره لاستخدام نموذج آخر."
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid ""
+"The text of an email is sent to this service when someone translates it.\n"
+"                            The key is the company's own: its account pays for the translations."
+msgstr ""
+"يُرسَل نص الرسالة إلى هذه الخدمة عندما يترجمها أحد. المفتاح خاص بالشركة: "
+"يدفع حسابها ثمن الترجمات."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"The translation model %(model)s isn't a model name. Check it in Settings."
+msgstr "نموذج الترجمة %(model)s ليس اسم نموذج. تحقق منه في الإعدادات."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"The translation service can't be reached. Check the server's internet "
+"connection."
+msgstr "يتعذر الوصول إلى خدمة الترجمة. تحقق من اتصال الخادم بالإنترنت."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "The translation service declined to translate this email."
+msgstr "رفضت خدمة الترجمة ترجمة هذه الرسالة."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "The translation service failed: %(detail)s"
+msgstr "تعذرت الترجمة على خدمة الترجمة: %(detail)s"
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"The translation service has no model %(model)s for this API key. Check the "
+"model in Settings."
+msgstr ""
+"لا يوجد لدى خدمة الترجمة نموذج %(model)s لمفتاح الواجهة البرمجية هذا. تحقق "
+"من النموذج في الإعدادات."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"The translation service is busy, or the account's limit is reached. Try "
+"again in a moment."
+msgstr "خدمة الترجمة مشغولة، أو بلغ الحساب حدّه. حاول مرة أخرى بعد قليل."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "The translation service refused the API key. Check it in Settings."
+msgstr "رفضت خدمة الترجمة مفتاح الواجهة البرمجية. تحقق منه في الإعدادات."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "The translation service returned no usable translation. Try again."
+msgstr "لم تُرجع خدمة الترجمة ترجمة صالحة. حاول مرة أخرى."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "The translation service took too long to answer. Try again."
+msgstr "استغرقت خدمة الترجمة وقتاً طويلاً في الرد. حاول مرة أخرى."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/res_config_settings.py:0
+msgid "The translation works"
+msgstr "الترجمة تعمل"
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "There is no text to translate."
+msgstr "لا يوجد نص لترجمته."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_compose_message.py:0
+msgid "This email can't be translated here."
+msgstr "لا يمكن ترجمة هذه الرسالة هنا."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translation_mixin.py:0
+msgid "This email is already in %(language)s."
+msgstr "هذه الرسالة مكتوبة باللغة %(language)s أصلاً."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "This email is too long to translate."
+msgstr "هذه الرسالة أطول من أن تُترجَم."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid "This message is already in %(language)s."
+msgstr "هذه الرسالة مكتوبة باللغة %(language)s أصلاً."
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translator.py:0
+msgid ""
+"This translation service needs the Python package %(package)s on the server."
+msgstr ""
+"تحتاج خدمة الترجمة هذه إلى حزمة Python المسماة %(package)s على الخادم."
+
+#. module: mail_translate
+#: model:ir.model,name:mail_translate.model_mail_translation_mixin
+msgid "Translatable Email"
+msgstr "رسالة بريد قابلة للترجمة"
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.email_compose_message_wizard_form
+msgid "Translate"
+msgstr "ترجِم"
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid "Translate Emails"
+msgstr "ترجمة رسائل البريد الإلكتروني"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_compose_message__translate_enabled
+msgid "Translate Enabled"
+msgstr "الترجمة مفعّلة"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_compose_message__translate_lang
+msgid "Translate Into"
+msgstr "الترجمة إلى"
+
+#. module: mail_translate
+#: model:ir.module.module,summary:base.module_mail_translate
+msgid "Translate emails, subject and body, keeping their meaning and tone"
+msgstr ""
+"ترجمة رسائل البريد الإلكتروني، موضوعها ونصها، مع الحفاظ على معناها ونبرتها"
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.res_config_settings_view_form
+msgid ""
+"Translate emails, subject and body, keeping their meaning and tone: on each "
+"message in the chatter, and in the email window before sending."
+msgstr ""
+"ترجمة رسائل البريد الإلكتروني، موضوعها ونصها، مع الحفاظ على معناها ونبرتها: "
+"على كل رسالة في سجل المحادثة، وفي نافذة البريد قبل الإرسال."
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.email_compose_message_wizard_form
+msgid "Translate the subject and the contents into this language"
+msgstr "ترجمة الموضوع والمحتوى إلى هذه اللغة"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__translation_source_lang
+msgid "Translated From"
+msgstr "مترجمة من"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__translation_lang
+msgid "Translated Into"
+msgstr "مترجمة إلى"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__translated_subject
+msgid "Translated Subject"
+msgstr "الموضوع المترجم"
+
+#. module: mail_translate
+#. odoo-python
+#: code:addons/mail_translate/models/mail_translation_mixin.py:0
+msgid "Translated from %(source_language)s into %(target_language)s."
+msgstr "مترجمة من %(source_language)s إلى %(target_language)s."
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__translated_body
+msgid "Translation"
+msgstr "الترجمة"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_res_config_settings__mail_translate_api_key
+msgid "Translation API Key"
+msgstr "مفتاح الواجهة البرمجية للترجمة"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__translation_enabled
+msgid "Translation Enabled"
+msgstr "الترجمة مفعّلة"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_mail_translation_mixin__translation_info
+msgid "Translation Info"
+msgstr "معلومات الترجمة"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_res_config_settings__mail_translate_model
+msgid "Translation Model"
+msgstr "نموذج الترجمة"
+
+#. module: mail_translate
+#: model:ir.model.fields,field_description:mail_translate.field_res_config_settings__mail_translate_provider
+msgid "Translation Service"
+msgstr "خدمة الترجمة"
+
+#. module: mail_translate
+#: model_terms:ir.ui.view,arch_db:mail_translate.email_compose_message_wizard_form
+msgid "Undo Translation"
+msgstr "التراجع عن الترجمة"
+
+#. module: mail_translate
+#: model:ir.model,name:mail_translate.model_res_users
+msgid "User"
+msgstr "المستخدم"

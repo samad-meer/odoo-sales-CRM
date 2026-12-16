@@ -1,6 +1,6 @@
 # Sales Flows and Sales Emails (Odoo 20)
 
-Five Odoo 20 add-ons for a sales department, on top of Odoo Sales and CRM. Nothing
+Seven Odoo 20 add-ons for a sales department, on top of Odoo Sales and CRM. Nothing
 in them is specific to one company: the process, the roles, the email types, the
 templates and the branding are records in the database, so each customer's
 administrator sets up their own from the screens, without code.
@@ -12,6 +12,8 @@ administrator sets up their own from the screens, without code.
 | `web_language_switch` (Language Switch) | The language in one click from the top bar | `web` only: works without the others |
 | `web_login_branding` (Login Page Branding) | The login page in the company's logo, name, tagline and colors | `web` only: works without the others |
 | `mail_server_admin` (Mail Server Administration) | The administrator connects each user's mailbox from the user's form; the Outlook app's tenant in Settings | `mail`, `microsoft_outlook`: works without the others |
+| `mail_translate` (Email Translation) | Emails translated, subject and body, keeping their meaning and tone: on each message in the chatter, and in the email window before sending | `mail`: works without the others |
+| `sale_email_translate` (Sales Emails Translation) | Translate on a customer email, in the Customer Emails mailbox | `sale_email`, `mail_translate`: installed by itself with both |
 
 On install, `sale_flow` sets up a starting flow, from the customer's request for
 quotation (RFQ) to the approved sales order, with four roles. `sale_email` sets up
@@ -21,6 +23,9 @@ Flows and Roles**.
 
 ## Versions
 
+- **2.5** adds `mail_translate` and `sale_email_translate`: an email translated
+  into the reader's language, subject and body, keeping its meaning and tone rather
+  than its words, by a language model the company chooses in Settings.
 - **2.4.1** shows each user's Sales Roles in the users list (Settings → Users),
   beside Odoo's own Role (Light, User, Administrator), which is their level of
   access.
@@ -207,6 +212,21 @@ administrator adds and changes them from the screens at any time.
   Email Servers, with the person's address (or a whole domain) as **From Filter**:
   Odoo sends each email through the server whose filter matches its sender.
 
+**Email translation** (`mail_translate`): Settings → General Settings → Discuss →
+**Translate Emails**.
+
+- **Service:** Claude (from Anthropic) or Gemini (from Google). **Not used** turns
+  translation off; Translate then doesn't show.
+- **API Key:** the key of the company's own account with that service. The account
+  pays for the translations. Claude needs the Python package `anthropic` on the
+  server (in `requirements.txt`); Gemini needs nothing more.
+- **Model:** each service starts with one (`claude-haiku-5-5`, `gemini-3.8-flash`);
+  change it to use another of the service's models.
+- **Test Translation** translates a sample with what is on the screen, saved or
+  not, and shows the result.
+- The text of an email is sent to the service when someone translates it, and to
+  nothing else. Only internal users can translate.
+
 ## What users see
 
 - The quotation shows a step bar, who it is waiting for, and the step's instructions.
@@ -238,6 +258,13 @@ administrator adds and changes them from the screens at any time.
   assigned to the user and those waiting for their role. A rep with "Own Documents
   Only" sees only emails assigned to them or to no one, and the emails of their
   own customers and quotations.
+- **Translate** (with translation set up): on a customer email, the subject and
+  body in the user's language, in the Translation tab, with the language it was
+  translated from; on any message in a chatter (its … menu), the same in place of
+  the message; in the email window, the subject and body turned into the language
+  beside the button (the recipients' by default) before sending, and **Undo
+  Translation** to bring back what was written. Earlier emails quoted in one are
+  left out. Names, numbers, amounts, dates and links stay as they are.
 - Emails forwarded by a colleague are filed under the forwarded email's sender.
   A customer's reply to a done email reopens it.
 - An **RFQ email creates an opportunity** (see The RFQ in CRM below), and the email
@@ -360,7 +387,7 @@ cp odoo.conf.example odoo.conf   # then set the database and admin passwords
 export TZ=UTC MSYS_NO_PATHCONV=1   # Windows / Git Bash
 PY=F:/samad/rental-mangement-odoo/.venv/Scripts/python.exe
 BIN=F:/samad/rental-mangement-odoo/odoo/odoo-bin
-ADDONS=sale_flow,sale_email,web_language_switch,web_login_branding,mail_server_admin
+ADDONS=sale_flow,sale_email,web_language_switch,web_login_branding,mail_server_admin,mail_translate,sale_email_translate
 
 # Dev database in English and Arabic, with demo data (users khalid, omar, noura, faisal, hassan;
 # password in scripts/demo_data.py)
@@ -375,7 +402,7 @@ $PY $BIN -c odoo.conf -d sales_dev -u $ADDONS --stop-after-init
 # Tests (a separate database, and a port of their own so the dev server can stay up;
 # -i the first time, -u after)
 $PY $BIN -c odoo.conf -d sales_test --db-filter='^sales_test$' --http-port=8099 -i $ADDONS \
-    --test-enable --test-tags /sale_flow,/sale_email,/web_language_switch,/web_login_branding,/mail_server_admin \
+    --test-enable --test-tags /sale_flow,/sale_email,/web_language_switch,/web_login_branding,/mail_server_admin,/mail_translate,/sale_email_translate \
     --stop-after-init
 ```
 
@@ -385,7 +412,8 @@ Run the commands from the repository's root: `odoo.conf` names the `addons` and
 `PY` above is the Python environment shared with the rental project. To make one
 for this project instead, run `python -m venv .venv`, then
 `.venv/Scripts/python.exe -m pip install -r requirements.txt`, and point `PY` to
-it. `requirements.txt` is Odoo 20's own list plus what the browser tests need.
+it. `requirements.txt` is Odoo 20's own list plus what the browser tests and email
+translation by Claude need.
 
 `scripts/demo_data.py` creates five users for the four roles, chemical products, a
 price list, three customers and six quotations waiting at different steps.
@@ -453,6 +481,22 @@ Emails.
   salesperson's mail server, users setting up their own, a non-administrator kept
   from another user's; that every text has its Arabic; and in Chrome, the Outgoing
   Mail Server editable on a salesperson's form for an administrator.
+- `mail_translate/tests/test_mail_translate.py` covers, with the service imitated
+  (no request leaves the test):
+  - Translate hidden until set up, the settings, and Test Translation;
+  - the instructions (meaning and tone, names and numbers kept, never following the
+    email's own instructions), emails already in the language, quoted earlier
+    emails left out, embedded images put back, and each error of the services;
+  - the requests sent to Gemini and to Claude, and the service chosen in Settings;
+  - the chatter: Translate for internal users only, each message translated once
+    per language, through Odoo's own translate address;
+  - the email window: into the recipients' language, Undo, a mass email not
+    translated;
+  - an Arabic reader, and that every text has its Arabic.
+- `sale_email_translate/tests/test_sale_email_translate.py` covers a customer
+  email translated into its reader's language and kept until the email changes,
+  one already in the reader's language, an Arabic reader, and that every text has
+  its Arabic.
 
 ## Technical notes
 
@@ -474,6 +518,12 @@ Emails.
   with an email type are tagged on the message (`sale_email_type_id`).
 - `sale_email` hooks into `sale_flow` through overrides only: `sale_flow` knows
   nothing about emails by type, and works without it.
+- Email translation is `mail.translator`; each service is a file in
+  `mail_translate/tools`. The chatter uses Odoo's own Translate action and its
+  cache (`mail.message.translation`). Another add-on offers Translate on its own
+  records with `mail.translation.mixin`, as `sale_email_translate` does on
+  `sale.email`. The settings are system parameters `mail_translate.provider`,
+  `.api_key` and `.model`.
 
 ## Next versions
 
